@@ -42,8 +42,6 @@ author:
     email: leo@vegoda.org
 
 normative:
-
-informative:
   IANA-IPV4:
     title: "IPv4 Multicast Address Space Registry"
     author:
@@ -98,7 +96,7 @@ resolve, as described in {{mcast-net}}.
 
 {::boilerplate bcp14-tagged}
 
-This document uses DNS terminology as defined in {{?RFC9499}}. Domain
+This document uses DNS terminology as defined in {{!RFC9499}}. Domain
 names that appear in the text without a trailing dot are fully
 qualified.
 
