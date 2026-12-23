@@ -5,7 +5,7 @@
 MBONE Deployment                                                J. Abley
 Internet-Draft                                                Cloudflare
 Updates: 3307, 5771, 7346 (if approved)                      T. Wicinski
-Intended status: Standards Track                      Cox Communications
+Intended status: Standards Track                                        
 Expires: 26 June 2027                                            P. Koch
                                                                 DENIC eG
                                                                L. Vegoda
@@ -115,9 +115,12 @@ Table of Contents
      A.6.  Why Ranges Have No Names
      A.7.  Why Labels Are Not Simply Derived from Descriptions
    Appendix B.  Reverse Mapping in December 2026
-   Appendix C.  Proposed Labels for Existing Assignments
-   Appendix D.  Change History
-     D.1.  draft-jabley-multicast-ptr-01
+   Appendix C.  Initial Address Labels
+     C.1.  IPv4 Addresses
+     C.2.  IPv6 Addresses
+   Appendix D.  Example Label Checker
+   Appendix E.  Change History
+     E.1.  draft-jabley-multicast-ptr-01
    Acknowledgments
    Authors' Addresses
 
@@ -148,6 +151,12 @@ Table of Contents
 
 2.  Conventions and Definitions
 
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
    This document uses DNS terminology as defined in [RFC9499].  Domain
    names that appear in the text without a trailing dot are fully
    qualified.
@@ -175,12 +184,12 @@ Table of Contents
 
 3.  Which Addresses Have Names
 
-   Each assigned address has an address label, and has a name
+   Each assigned address MUST have an address label, and has a name
    constructed from it as described in Section 5, with the exceptions
    below.
 
-   The following have no address label, and no name as a result of this
-   document:
+   The following MUST NOT have an address label, and have no name as a
+   result of this document:
 
    *  registrations of more than one address, whether written as a range
       or as a prefix;
@@ -202,39 +211,42 @@ Table of Contents
 
 4.1.  Syntax
 
-   An address label is between 1 and 63 characters long, and consists
-   only of ASCII letters, digits and hyphens.  It neither begins nor
-   ends with a hyphen, following the syntax for host names in [RFC1123],
-   and does not have hyphens in both the third and fourth positions,
-   since such labels are reserved by [RFC5890].  Address labels are
-   compared without regard to case.
+   An address label MUST be between 1 and 63 characters long, and MUST
+   consist only of ASCII letters, digits and hyphens.  It MUST NOT begin
+   or end with a hyphen, following the syntax for host names in
+   [RFC1123], and MUST NOT have hyphens in both the third and fourth
+   positions, since such labels are reserved by [RFC5890].  Address
+   labels are compared without regard to case.
 
 4.2.  Uniqueness
 
-   An IPv4 address label is unique among all the registries in
-   [IANA-IPV4].  It is not the same as any scope label, since IPv4 names
-   and scope labels appear at the same level in MCAST.ARPA, and it does
-   not match an existing name in MCAST.NET that is used for a different
-   address.
+   An IPv4 address label MUST be unique among all the registries in
+   [IANA-IPV4].  It MUST NOT be the same as any scope label, since IPv4
+   names and scope labels appear at the same level in MCAST.ARPA.  If it
+   matches an existing name in MCAST.NET, that name MUST already have
+   the address concerned.
 
-   An IPv6 address label is unique within each scope.  The label of a
-   variable-scope address is used in every scope, and so must differ
-   from the label of every other variable-scope address and of every
-   fixed-scope address.  Fixed-scope addresses with different scopes may
-   share a label.
+   An IPv6 address label MUST be unique within each scope.  The label of
+   a variable-scope address is used in every scope, and so MUST differ
+   from the label of every other variable-scope address and, except as
+   described below, of every fixed-scope address.  Fixed-scope addresses
+   with different scopes MAY share a label.
 
    If a fixed-scope address and a variable-scope address are the same
    address once the scope of the former is substituted for the "X" in
-   the latter, the two registrations have the same address label.
+   the latter, the two registrations MUST have the same address label.
 
    Where IPv4 and IPv6 addresses have been assigned for the same
-   purpose, they should have the same address label.  The exceptions are
+   purpose, they SHOULD have the same address label.  The exceptions are
    described in Section 4.4.
+
+   A program that checks a proposed label against these rules is
+   included in Appendix D.
 
 4.3.  Choosing a Label
 
-   An applicant for a multicast address proposes an address label as
-   part of the application.  The label should be recognisable to
+   An applicant for a multicast address SHOULD propose an address label
+   as part of the application.  The label SHOULD be recognisable to
    somebody who knows the protocol or application concerned, but not the
    address.  If the applicant proposes no label, or one that does not
    meet the requirements of this section, the IANA chooses one in
@@ -242,20 +254,20 @@ Table of Contents
 
    The designated expert checks that the label is not misleading.  A
    label that suggests an association with an unrelated protocol,
-   product or organisation should be refused.
+   product or organisation SHOULD be refused.
 
    Some addresses are assigned by Standards Action or IESG Approval
-   rather than by Expert Review.  A document that requests an assignment
-   should include the address label in its request.  In the absence of a
-   designated expert, those checks are part of the review of the
-   document.
+   rather than by Expert Review.  A document that requests such an
+   assignment MUST include the address label in its request.  In the
+   absence of a designated expert, those checks are part of the review
+   of the document.
 
-   An address label should not be changed once it has been published,
+   An address label SHOULD NOT be changed once it has been published,
    since names constructed from it may have been copied into
-   configuration.  When an assignment is removed, its label should not
-   be used for a different purpose for at least a year.  This is the
-   same as the period in Section 12.2 of [RFC5771] for addresses
-   returned when a temporary assignment ends.
+   configuration.  When an assignment is removed, its label MUST NOT be
+   used for a different purpose for at least a year.  This is the same
+   as the period in Section 12.2 of [RFC5771] for addresses returned
+   when a temporary assignment ends.
 
 4.4.  Aliases
 
@@ -281,23 +293,23 @@ Table of Contents
    alias labels as they do to address labels.
 
    Alias labels exist only to accommodate current practice when the
-   registries are first populated with labels.  No others are to be
-   assigned.  A new assignment has one label.
+   registries are first populated with labels.  Others MUST NOT be
+   assigned.
 
 5.  Naming Scheme
 
 5.1.  IPv4 Multicast Addresses
 
    The name of an IPv4 assigned address is its address label followed by
-   MCAST.ARPA.  An A record at that name contains the address, and a PTR
-   record for the address contains the name.
+   MCAST.ARPA.  There MUST be one A record at that name, containing the
+   address, and one PTR record for the address, containing the name.
 
 5.2.  IPv6 Multicast Addresses
 
    The name of an IPv6 assigned address is its address label, followed
-   by the scope label for its scope, followed by MCAST.ARPA.  An AAAA
-   record at that name contains the address, and a PTR record for the
-   address contains the name.
+   by the scope label for its scope, followed by MCAST.ARPA.  There MUST
+   be one AAAA record at that name, containing the address, and one PTR
+   record for the address, containing the name.
 
    A variable-scope address has one name for each scope that has a scope
    label, since addresses that differ only in their scope identify
@@ -308,27 +320,28 @@ Table of Contents
 5.3.  Names Constructed from Alias Labels
 
    An alias label is used to construct a name in the same way as an
-   address label.  The A or AAAA record at that name contains the same
-   address.  There is no PTR record whose target is a name constructed
-   from an alias label, so each address maps to exactly one name.
+   address label.  There MUST be one A or AAAA record at that name,
+   containing the same address.  A name constructed from an alias label
+   MUST NOT be the target of a PTR record, so each address maps to
+   exactly one name.
 
 5.4.  Existing Names in MCAST.NET
 
    Names in MCAST.NET have been in use for many years, and appear in
    software, configuration and specifications.  For example, SIP user
    agents can register using the name "sip.mcast.net" (Section 10.2.6 of
-   [RFC3261]).  These names continue to resolve, by means of a DNAME
-   record [RFC6672] at MCAST.NET whose target is MCAST.ARPA.  Software
-   that does not understand DNAME records is given a CNAME record that
-   has been synthesised from it.
+   [RFC3261]).  These names MUST continue to resolve, by means of a
+   DNAME record [RFC6672] at MCAST.NET whose target is MCAST.ARPA.
+   Software that does not understand DNAME records is given a CNAME
+   record that has been synthesised from it.
 
    For this to work, every name beneath MCAST.NET needs a counterpart in
    MCAST.ARPA.  Any that do not correspond to a label in the registry
-   are also published in MCAST.ARPA, with the same records, but no new
-   names of that kind are added.
+   MUST also be published in MCAST.ARPA, with the same records, but new
+   names of that kind MUST NOT be added.
 
-   New uses of names in MCAST.NET are discouraged.  This document does
-   not specify a date after which they will stop working.
+   New uses of names in MCAST.NET are NOT RECOMMENDED.  This document
+   does not specify a date after which they will stop working.
 
 6.  Examples
 
@@ -437,22 +450,24 @@ Table of Contents
    empty for registrations that have no address label.  Where there is
    also an alias label, it follows the address label in the same column.
 
-   The IANA is requested to choose address labels for existing assigned
-   addresses in consultation with the designated experts, as follows:
+   The IANA is requested to populate the new column for existing
+   assigned addresses, as follows:
 
    1.  If the address already has a PTR record whose target is a name in
        MCAST.NET, use the first label of that name, provided that it
        meets the requirements of Section 4.
 
-   2.  Otherwise, derive a label from the description in the registry.
-       A description that is not a valid label can often be made into
-       one by replacing each sequence of other characters with a hyphen.
-       Shorten or adjust the result where that makes for a better label,
-       or where it is needed to make the label unique.
+   2.  Otherwise, choose a label that meets those requirements.  The
+       choice is at the discretion of the IANA, which may consult the
+       designated experts.
 
-   There is no need to contact the registrants of existing assignments
-   first.  The IANA is also requested to add the alias labels listed in
-   Section 4.4.  A proposed set of labels is described in Appendix C.
+   3.  Add the alias labels listed in Section 4.4.
+
+   Appendix C lists the existing labels, and suggests labels for the
+   remaining addresses.  The suggestions are intended to save the IANA
+   some work.  They are no more than suggestions, and the IANA is free
+   to choose different labels.  There is no need to contact the
+   registrants of existing assignments first.
 
 9.2.  Scope Labels
 
@@ -482,8 +497,8 @@ Table of Contents
 
                            Table 2: Scope Labels
 
-   A document that assigns a new scope must also specify a scope label
-   for it, which must be unique in the registry, follow the same syntax
+   A document that assigns a new scope MUST also specify a scope label
+   for it, which MUST be unique in the registry, follow the same syntax
    as an address label, and differ from every IPv4 address label and
    alias label.
 
@@ -563,6 +578,11 @@ Table of Contents
               DOI 10.17487/RFC1123, October 1989,
               <https://www.rfc-editor.org/rfc/rfc1123>.
 
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
    [RFC3172]  Huston, G., Ed., "Management Guidelines & Operational
               Requirements for the Address and Routing Parameter Area
               Domain ("arpa")", BCP 52, RFC 3172, DOI 10.17487/RFC3172,
@@ -599,14 +619,11 @@ Table of Contents
               DOI 10.17487/RFC7346, August 2014,
               <https://www.rfc-editor.org/rfc/rfc7346>.
 
-10.2.  Informative References
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-   [I-D.ietf-mboned-mcast-arpa]
-              Koch, P. and L. Vegoda, "Moving MCAST.NET into the ARPA
-              infrastructure top level domain", Work in Progress,
-              Internet-Draft, draft-ietf-mboned-mcast-arpa-03, 5 July
-              2011, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              mboned-mcast-arpa-03>.
+10.2.  Informative References
 
    [IANA-IPV4]
               IANA, "IPv4 Multicast Address Space Registry", n.d.,
@@ -654,8 +671,9 @@ A.1.  Why MCAST.ARPA
    The ARPA domain exists for infrastructure of this kind.  [RFC3172]
    says that infrastructure domains elsewhere in the DNS should be
    considered for migration into ARPA "as and when appropriate", and the
-   move of MCAST.NET was proposed in [I-D.ietf-mboned-mcast-arpa] and in
-   the first version of this document.
+   move of MCAST.NET was proposed in the MBONED working group between
+   2007 and 2011.  That proposal, referred to below as the earlier
+   MBONED proposal, was not published as an RFC.
 
    Names for IPv6 addresses have to be put somewhere, and this document
    changes how names for IPv4 addresses are managed.  This is a good
@@ -681,7 +699,7 @@ A.3.  Why the Scope Is Part of the Name
 
    One consequence is that a name for an IPv4 address does not also have
    an AAAA record, even if an IPv6 address has been assigned for the
-   same purpose.  [I-D.ietf-mboned-mcast-arpa] allowed a name to have
+   same purpose.  The earlier MBONED proposal allowed a name to have
    both, and [RFC3678] suggests that an application might use such a
    name to choose a group.  An application that does this for IPv6 has
    to choose a scope, and the choice is better made in the name than
@@ -689,7 +707,7 @@ A.3.  Why the Scope Is Part of the Name
 
 A.4.  Why Names Are Not Limited to Particular Blocks
 
-   [I-D.ietf-mboned-mcast-arpa] limited names to addresses in
+   The earlier MBONED proposal limited names to addresses in
    224.0.0.0/24 and 224.0.1.0/24 for IPv4, and in FF01::/16 and
    FF02::/16 for IPv6.  This document has no such limit.  The IANA
    registries contain individually assigned addresses in other blocks,
@@ -742,23 +760,732 @@ Appendix B.  Reverse Mapping in December 2026
    The name F.F.IP6.ARPA did not exist, and so there was no reverse
    mapping for any IPv6 multicast address.
 
-Appendix C.  Proposed Labels for Existing Assignments
+Appendix C.  Initial Address Labels
+
+   This appendix is not normative.
+
+   It lists a label for each address that was an assigned address on 23
+   December 2026, for use by the IANA as described in Section 9.1.  The
+   disposition of each label is one of the following:
+
+   existing:  The address already has this name in MCAST.NET.
+
+   matching:  The label is suggested because it is the existing label of
+      the IPv4 address that was assigned for the same purpose.
+
+   proposed:  The label is a suggestion, based on the description of the
+      assignment in the registry.
+
+   alias:  The label is an alias label, specified in Section 4.4.
+
+   In two cases an existing name could not be used.  The name
+   "iapp.mcast.net" has both 224.0.1.65 and 224.0.1.76 as addresses, and
+   those are separate assignments, so a different label is suggested for
+   the second.  The name "dantz.mcast.net" has the address 224.0.1.38,
+   which is unassigned, and so a different label is suggested for
+   224.1.0.38, which is the address that the registry describes as
+   "dantz".
+
+   The list is also available as a CSV file, with the description of
+   each assignment, in the "labels" directory of https://github.com/
+   draft-jabley/draft-jabley-multicast-ptr (https://github.com/draft-
+   jabley/draft-jabley-multicast-ptr).  Comments on it are welcome,
+   especially from registrants.  This paragraph is intended to be
+   removed before publication.
+
+C.1.  IPv4 Addresses
+
+   Address         DNS Label                      Disposition
+   --------------- ------------------------------ -----------
+   224.0.0.1       all-systems                    existing
+   224.0.0.1       all-nodes                      alias
+   224.0.0.2       all-routers                    existing
+   224.0.0.4       dvmrp                          existing
+   224.0.0.5       ospf-all                       existing
+   224.0.0.6       ospf-dsig                      existing
+   224.0.0.7       st-routers                     existing
+   224.0.0.8       st-hosts                       existing
+   224.0.0.9       rip2-routers                   existing
+   224.0.0.10      igrp-routers                   existing
+   224.0.0.11      mobile-agents                  existing
+   224.0.0.12      dhcp-agents                    existing
+   224.0.0.13      pim-routers                    existing
+   224.0.0.14      rsvp-encapsulation             existing
+   224.0.0.15      all-cbt-routers                existing
+   224.0.0.16      designated-sbm                 existing
+   224.0.0.17      all-sbms                       existing
+   224.0.0.18      vrrp                           existing
+   224.0.0.19      ipalll1iss                     existing
+   224.0.0.20      ipalll2iss                     existing
+   224.0.0.21      ipallintermediatesystems       existing
+   224.0.0.22      igmp                           existing
+   224.0.0.23      globecast-id                   proposed
+   224.0.0.24      ospfigp-te                     proposed
+   224.0.0.25      router-to-switch               proposed
+   224.0.0.27      mpp-hello                      proposed
+   224.0.0.28      etc-control                    proposed
+   224.0.0.29      ge-fanuc                       proposed
+   224.0.0.30      indigo-vhdp                    proposed
+   224.0.0.31      shinbroadband                  proposed
+   224.0.0.32      digistar                       proposed
+   224.0.0.33      ff-system-management           proposed
+   224.0.0.34      pt2-discover                   proposed
+   224.0.0.35      dxcluster                      proposed
+   224.0.0.36      dtcp                           proposed
+   224.0.0.69      all-aodv-rpl-nodes             proposed
+   224.0.0.70      xcolink-discovery              proposed
+   224.0.0.101     cisco-nhap                     proposed
+   224.0.0.102     hsrp                           proposed
+   224.0.0.103     mdap                           proposed
+   224.0.0.104     nokia-mc-ch                    proposed
+   224.0.0.105     ff-lr-address                  proposed
+   224.0.0.106     all-snoopers                   proposed
+   224.0.0.107     ptp-pdelay                     proposed
+   224.0.0.108     saratoga                       proposed
+   224.0.0.109     ll-manet-routers               proposed
+   224.0.0.110     igrs                           proposed
+   224.0.0.111     babel                          proposed
+   224.0.0.112     mma-device-discovery           proposed
+   224.0.0.113     alljoyn                        proposed
+   224.0.0.114     rfid-reader                    proposed
+   224.0.0.115     jsdp                           proposed
+   224.0.0.116     comtech-discovery              proposed
+   224.0.0.117     dlep-discovery                 proposed
+   224.0.0.118     maas                           proposed
+   224.0.0.119     all-grasp-neighbors            proposed
+   224.0.0.120     mbms-sach                      proposed
+   224.0.0.121     all-v4-rift-routers            proposed
+   224.0.0.122     nvo-bum                        proposed
+   224.0.0.150     ramp-multicastplus-local       proposed
+   224.0.0.152     wisehome                       proposed
+   224.0.0.251     mdns                           existing
+   224.0.0.252     llmnr                          proposed
+   224.0.0.253     teredo                         proposed
+   224.0.0.254     rfc3692-experiment             proposed
+   224.0.1.0       vmtp-mgr                       existing
+   224.0.1.1       ntp                            existing
+   224.0.1.2       sgi-dog                        existing
+   224.0.1.3       rwhod                          existing
+   224.0.1.4       vnp                            existing
+   224.0.1.5       aviator                        existing
+   224.0.1.6       nss                            existing
+   224.0.1.7       audionews                      existing
+   224.0.1.8       sub-nis                        existing
+   224.0.1.9       mtp                            existing
+   224.0.1.10      ietf-1-low-audio               existing
+   224.0.1.11      ietf-1-audio                   existing
+   224.0.1.12      ietf-1-video                   existing
+   224.0.1.13      ietf-2-low-audio               existing
+   224.0.1.14      ietf-2-audio                   existing
+   224.0.1.15      ietf-2-video                   existing
+   224.0.1.16      music-service                  existing
+   224.0.1.17      seanet-telemetry               existing
+   224.0.1.18      seanet-image                   existing
+   224.0.1.19      mloadd                         existing
+   224.0.1.20      experiment                     existing
+   224.0.1.21      dvmrp-mospf                    existing
+   224.0.1.22      svrloc                         existing
+   224.0.1.23      xingtv                         existing
+   224.0.1.24      microsoft-ds                   existing
+   224.0.1.25      nbc-pro                        existing
+   224.0.1.26      nbc-pfn                        existing
+   224.0.1.27      lmsc-calren-1                  existing
+   224.0.1.28      lmsc-calren-2                  existing
+   224.0.1.29      lmsc-calren-3                  existing
+   224.0.1.30      lmsc-calren-4                  existing
+   224.0.1.31      ampr-info                      existing
+   224.0.1.32      mtrace                         existing
+   224.0.1.33      rsvp-encap-1                   existing
+   224.0.1.34      rsvp-encap-2                   existing
+   224.0.1.35      svrloc-da                      existing
+   224.0.1.36      rln-server                     existing
+   224.0.1.37      proshare-mc                    existing
+   224.0.1.39      cisco-rp-announce              existing
+   224.0.1.40      cisco-rp-discovery             existing
+   224.0.1.41      gatekeeper                     existing
+   224.0.1.42      iberiagames                    existing
+   224.0.1.43      nwn-discovery                  existing
+   224.0.1.44      nwn-adaptor                    existing
+   224.0.1.45      isma-1                         existing
+   224.0.1.46      isma-2                         existing
+   224.0.1.47      telerate                       existing
+   224.0.1.48      ciena                          existing
+   224.0.1.49      dcap-servers                   existing
+   224.0.1.50      dcap-clients                   existing
+   224.0.1.51      mcntp-directory                existing
+   224.0.1.52      mbone-vcr-directory            existing
+   224.0.1.53      heartbeat                      existing
+   224.0.1.54      sun-mc-grp                     existing
+   224.0.1.55      extended-sys                   existing
+   224.0.1.56      pdrncs                         existing
+   224.0.1.57      tns-adv-multi                  existing
+   224.0.1.58      vcals-dmu                      existing
+   224.0.1.59      zuba                           existing
+   224.0.1.60      hp-device-disc                 existing
+   224.0.1.61      tms-production                 existing
+   224.0.1.62      sunscalar                      existing
+   224.0.1.63      mmtp-poll                      existing
+   224.0.1.64      compaq-peer                    existing
+   224.0.1.65      iapp                           existing
+   224.0.1.66      multihasc-com                  existing
+   224.0.1.67      serv-discovery                 existing
+   224.0.1.68      mdhcpdiscover                  existing
+   224.0.1.69      mmp-bundle-discovery1          existing
+   224.0.1.70      mmp-bundle-discovery2          existing
+   224.0.1.71      xypoint-dgps                   existing
+   224.0.1.72      gilatskysurfer                 existing
+   224.0.1.73      shareslive                     existing
+   224.0.1.74      northerndata                   existing
+   224.0.1.75      sip                            existing
+   224.0.1.76      iapp-2                         proposed
+   224.0.1.77      agentview                      existing
+   224.0.1.78      tibco-multicast1               existing
+   224.0.1.79      tibco-multicast2               existing
+   224.0.1.80      msp                            existing
+   224.0.1.81      ott                            existing
+   224.0.1.82      trackticker                    existing
+   224.0.1.83      dtn-mc                         existing
+   224.0.1.84      jini-announcement              existing
+   224.0.1.85      jini-request                   existing
+   224.0.1.86      sde-discovery                  existing
+   224.0.1.87      direcpc-si                     existing
+   224.0.1.88      b1rmonitor                     existing
+   224.0.1.89      3com-amp3-drmon                existing
+   224.0.1.90      imftmsvc                       existing
+   224.0.1.91      nqds4                          existing
+   224.0.1.92      nqds5                          existing
+   224.0.1.93      nqds6                          existing
+   224.0.1.94      nlvl12                         existing
+   224.0.1.95      ntds1                          existing
+   224.0.1.96      ntds2                          existing
+   224.0.1.97      nodsa                          existing
+   224.0.1.98      nodsb                          existing
+   224.0.1.99      nodsc                          existing
+   224.0.1.100     nodsd                          existing
+   224.0.1.101     nqds4r                         existing
+   224.0.1.102     nqds5r                         existing
+   224.0.1.103     nqds6r                         existing
+   224.0.1.104     nlvl12r                        existing
+   224.0.1.105     ntds1r                         existing
+   224.0.1.106     ntds2r                         existing
+   224.0.1.107     nodsar                         existing
+   224.0.1.108     nodsbr                         existing
+   224.0.1.109     nodscr                         existing
+   224.0.1.110     nodsdr                         existing
+   224.0.1.111     mrm                            existing
+   224.0.1.112     tve-file                       existing
+   224.0.1.113     tve-announce                   existing
+   224.0.1.114     mac-srv-loc                    existing
+   224.0.1.115     simple-multicast               existing
+   224.0.1.116     spectralinkgw                  existing
+   224.0.1.117     dieboldmcast                   existing
+   224.0.1.118     tivoli-systems                 existing
+   224.0.1.119     pq-lic-mcast                   existing
+   224.0.1.120     hyperfeed                      existing
+   224.0.1.121     pipesplatform                  existing
+   224.0.1.122     liebdevmgmt-dm                 existing
+   224.0.1.123     tribalvoice                    existing
+   224.0.1.125     polycom-relay1                 existing
+   224.0.1.126     infront-multi1                 existing
+   224.0.1.127     xrx-device-disc                existing
+   224.0.1.128     cnn                            existing
+   224.0.1.129     ptp-primary                    existing
+   224.0.1.130     ptp-alternate1                 existing
+   224.0.1.131     ptp-alternate2                 existing
+   224.0.1.132     ptp-alternate3                 existing
+   224.0.1.133     procast                        existing
+   224.0.1.134     3com-discp                     existing
+   224.0.1.135     csmulticasting                 existing
+   224.0.1.136     ts-mc-1                        existing
+   224.0.1.137     make-source                    existing
+   224.0.1.138     teleborsa                      existing
+   224.0.1.139     sumaconfig                     existing
+   224.0.1.140     capwap-acs                     proposed
+   224.0.1.141     dhcp-servers                   existing
+   224.0.1.142     cn-router-ll                   existing
+   224.0.1.143     emwin                          existing
+   224.0.1.144     alchemy-cluster                existing
+   224.0.1.145     satcast-one                    existing
+   224.0.1.146     satcast-two                    existing
+   224.0.1.147     satcast-three                  existing
+   224.0.1.148     intline                        existing
+   224.0.1.149     8x8-multicast                  existing
+   224.0.1.150     ramp-multicastplus             proposed
+   224.0.1.151     intline-1                      proposed
+   224.0.1.152     intline-2                      proposed
+   224.0.1.153     intline-3                      proposed
+   224.0.1.154     intline-4                      proposed
+   224.0.1.155     intline-5                      proposed
+   224.0.1.156     intline-6                      proposed
+   224.0.1.157     intline-7                      proposed
+   224.0.1.158     intline-8                      proposed
+   224.0.1.159     intline-9                      proposed
+   224.0.1.160     intline-10                     proposed
+   224.0.1.161     intline-11                     proposed
+   224.0.1.162     intline-12                     proposed
+   224.0.1.163     intline-13                     proposed
+   224.0.1.164     intline-14                     proposed
+   224.0.1.165     intline-15                     proposed
+   224.0.1.166     marratech-cc                   proposed
+   224.0.1.167     ems-interdev                   proposed
+   224.0.1.168     itb301                         proposed
+   224.0.1.169     rtv-audio                      proposed
+   224.0.1.170     rtv-video                      proposed
+   224.0.1.171     havi-sim                       proposed
+   224.0.1.172     nokia-cluster                  proposed
+   224.0.1.173     host-request                   proposed
+   224.0.1.174     host-announce                  proposed
+   224.0.1.175     ptk-cluster                    proposed
+   224.0.1.176     proxim-protocol                proposed
+   224.0.1.177     gemtek-systems                 proposed
+   224.0.1.178     ieee-iapp                      proposed
+   224.0.1.179     ieee1451-discovery             proposed
+   224.0.1.180     ieee1451-group-1               proposed
+   224.0.1.181     ieee1451-group-2               proposed
+   224.0.1.182     ieee1451-group-3               proposed
+   224.0.1.183     ieee1451-group-4               proposed
+   224.0.1.184     vfsdp                          proposed
+   224.0.1.185     asap                           proposed
+   224.0.1.186     sl-manet-routers               proposed
+   224.0.1.187     coap                           proposed
+   224.0.1.188     brsdp                          proposed
+   224.0.1.189     amateur-radio-dmr              proposed
+   224.0.1.190     core-rd                        proposed
+   224.0.1.191     gaap                           proposed
+   224.0.2.1       rwho                           existing
+   224.0.2.2       sun-rpc                        existing
+   224.0.2.3       epson-disc-set                 proposed
+   224.0.2.4       all-c1222-nodes                proposed
+   224.0.2.5       monitoring-discovery           proposed
+   224.0.2.6       bitsend-mediastreams           proposed
+   224.0.2.9       datv-streams                   proposed
+   224.0.2.10      swapapp                        proposed
+   224.0.2.11      lda-discovery-service          proposed
+   224.0.2.12      cnp-hd-plc                     proposed
+   224.0.2.13      bse                            proposed
+   224.0.2.14      opc-discovery                  proposed
+   224.0.2.18      vivoh-directory-1              proposed
+   224.0.2.19      vivoh-directory-2              proposed
+   224.0.2.27      pyblox                         proposed
+   224.0.6.144     qdne                           proposed
+   224.0.6.151     canon-device-ctrl              proposed
+   224.0.6.152     ngg-publishing                 proposed
+   224.0.8.0       cell-broadcast                 proposed
+   224.0.23.0      echonet                        proposed
+   224.0.23.1      ricoh-device-ctrl-1            proposed
+   224.0.23.2      ricoh-device-ctrl-2            proposed
+   224.0.23.11     spectratalk                    proposed
+   224.0.23.12     knxnet-ip                      proposed
+   224.0.23.13     tve-announce2                  proposed
+   224.0.23.14     dvbservdisc                    proposed
+   224.0.23.32     norman-mcmp                    proposed
+   224.0.23.33     rrdp                           proposed
+   224.0.23.34     af-na                          proposed
+   224.0.23.35     af-opra-nbbo                   proposed
+   224.0.23.36     af-opra-full                   proposed
+   224.0.23.37     af-news                        proposed
+   224.0.23.38     af-na-chi                      proposed
+   224.0.23.39     af-opra-nbbo-chi               proposed
+   224.0.23.40     af-opra-full-chi               proposed
+   224.0.23.41     af-news-chi                    proposed
+   224.0.23.42     control-for-ip-video           proposed
+   224.0.23.43     acp-discovery                  proposed
+   224.0.23.44     acp-management                 proposed
+   224.0.23.45     acp-data                       proposed
+   224.0.23.46     dof-multicast                  proposed
+   224.0.23.47     af-dob-chi                     proposed
+   224.0.23.48     af-opra-full2-chi              proposed
+   224.0.23.49     af-dob                         proposed
+   224.0.23.50     af-opra-full2                  proposed
+   224.0.23.51     fairview                       proposed
+   224.0.23.52     ice                            proposed
+   224.0.23.53     mcp                            proposed
+   224.0.23.54     servdiscovery                  proposed
+   224.0.23.55     noaaport1                      proposed
+   224.0.23.56     noaaport2                      proposed
+   224.0.23.57     noaaport3                      proposed
+   224.0.23.58     noaaport4                      proposed
+   224.0.23.59     digacip7                       proposed
+   224.0.23.60     atscsvcsig                     proposed
+   224.0.23.61     safetynet-p                    proposed
+   224.0.23.62     bluemoongamesmc                proposed
+   224.0.23.63     iadt                           proposed
+   224.0.23.158    vscp                           proposed
+   224.0.23.159    lxi-event                      proposed
+   224.0.23.160    solera-lmca                    proposed
+   224.0.23.161    vbooster                       proposed
+   224.0.23.162    cajo-discovery                 proposed
+   224.0.23.163    intelliden                     proposed
+   224.0.23.164    iceedcp                        proposed
+   224.0.23.165    omasg                          proposed
+   224.0.23.166    mediastream                    proposed
+   224.0.23.167    systech-mcast                  proposed
+   224.0.23.168    tricon-system-management       proposed
+   224.0.23.169    mnet-discovery                 proposed
+   224.0.23.170    ccnx                           proposed
+   224.0.23.171    llafp                          proposed
+   224.0.23.172    ufmp                           proposed
+   224.0.23.173    philips-health-1               proposed
+   224.0.23.174    philips-health-2               proposed
+   224.0.23.175    qdp                            proposed
+   224.0.23.176    calamp-wcp                     proposed
+   224.0.23.177    aes-discovery                  proposed
+   224.0.23.178    jdp                            proposed
+   224.0.23.179    pixelpusher                    proposed
+   224.0.23.180    network-metronome              proposed
+   224.0.23.181    polaris-video-transport        proposed
+   224.0.23.182    ami-discovery                  proposed
+   224.1.0.38      dantz-2                        proposed
+   224.2.127.254   sap                            existing
+
+C.2.  IPv6 Addresses
+
+   An "X" in an address stands for each scope that has a scope label.
+
+   Address         DNS Label                      Disposition
+   --------------- ------------------------------ -----------
+   FF01::1         all-nodes                      proposed
+   FF01::1         all-systems                    alias
+   FF01::2         all-routers                    matching
+   FF01::FB        mdns                           matching
+   FF02::1         all-nodes                      proposed
+   FF02::1         all-systems                    alias
+   FF02::2         all-routers                    matching
+   FF02::4         dvmrp                          matching
+   FF02::5         ospf-all                       matching
+   FF02::6         ospf-dsig                      matching
+   FF02::7         st-routers                     matching
+   FF02::8         st-hosts                       matching
+   FF02::9         ripng-routers                  proposed
+   FF02::A         igrp-routers                   matching
+   FF02::B         mobile-agents                  matching
+   FF02::C         ssdp                           proposed
+   FF02::D         pim-routers                    matching
+   FF02::E         rsvp-encapsulation             matching
+   FF02::F         upnp-link                      proposed
+   FF02::10        bbf-access-nodes               proposed
+   FF02::11        all-homenet-nodes              proposed
+   FF02::12        vrrp                           matching
+   FF02::13        all-grasp-neighbors            proposed
+   FF02::14        nvo-bum                        proposed
+   FF02::16        mldv2-routers                  proposed
+   FF02::1A        all-rpl-nodes                  proposed
+   FF02::6A        all-snoopers                   proposed
+   FF02::6B        ptp-pdelay                     proposed
+   FF02::6C        saratoga                       proposed
+   FF02::6D        ll-manet-routers               proposed
+   FF02::6E        igrs                           proposed
+   FF02::6F        iadt                           proposed
+   FF02::FB        mdns                           matching
+   FF02::A1F7      all-v6-rift-routers            proposed
+   FF02::1:1       link-name                      proposed
+   FF02::1:2       dhcp-agents                    proposed
+   FF02::1:3       llmnr                          proposed
+   FF02::1:4       dtcp                           proposed
+   FF02::1:5       afore-vdp                      proposed
+   FF02::1:6       babel                          proposed
+   FF02::1:7       dlep-discovery                 proposed
+   FF05::2         all-routers                    matching
+   FF05::FB        mdns                           matching
+   FF05::1:3       dhcp-servers                   proposed
+   FF05::1:5       sl-manet-routers               proposed
+   FF0X::C         ssdp                           proposed
+   FF0X::FA        matter                         proposed
+   FF0X::FB        mdns                           matching
+   FF0X::FC        all-mpl-forwarders             proposed
+   FF0X::FD        coap                           proposed
+   FF0X::FE        core-rd                        proposed
+   FF0X::100       vmtp-mgr                       matching
+   FF0X::101       ntp                            matching
+   FF0X::102       sgi-dog                        matching
+   FF0X::103       rwhod                          matching
+   FF0X::104       vnp                            matching
+   FF0X::105       aviator                        matching
+   FF0X::106       nss                            matching
+   FF0X::107       audionews                      matching
+   FF0X::108       sub-nis                        matching
+   FF0X::109       mtp                            matching
+   FF0X::10A       ietf-1-low-audio               matching
+   FF0X::10B       ietf-1-audio                   matching
+   FF0X::10C       ietf-1-video                   matching
+   FF0X::10D       ietf-2-low-audio               matching
+   FF0X::10E       ietf-2-audio                   matching
+   FF0X::10F       ietf-2-video                   matching
+   FF0X::110       music-service                  matching
+   FF0X::111       seanet-telemetry               matching
+   FF0X::112       seanet-image                   matching
+   FF0X::113       mloadd                         matching
+   FF0X::114       experiment                     matching
+   FF0X::115       dvmrp-mospf                    matching
+   FF0X::116       svrloc                         matching
+   FF0X::117       xingtv                         matching
+   FF0X::118       microsoft-ds                   matching
+   FF0X::119       nbc-pro                        matching
+   FF0X::11A       nbc-pfn                        matching
+   FF0X::11B       lmsc-calren-1                  matching
+   FF0X::11C       lmsc-calren-2                  matching
+   FF0X::11D       lmsc-calren-3                  matching
+   FF0X::11E       lmsc-calren-4                  matching
+   FF0X::11F       ampr-info                      matching
+   FF0X::120       mtrace                         matching
+   FF0X::121       rsvp-encap-1                   matching
+   FF0X::122       rsvp-encap-2                   matching
+   FF0X::123       svrloc-da                      matching
+   FF0X::124       rln-server                     matching
+   FF0X::125       proshare-mc                    matching
+   FF0X::126       dantz                          proposed
+   FF0X::127       cisco-rp-announce              matching
+   FF0X::128       cisco-rp-discovery             matching
+   FF0X::129       gatekeeper                     matching
+   FF0X::12A       iberiagames                    matching
+   FF0X::12B       x-display                      proposed
+   FF0X::12C       dof-multicast                  proposed
+   FF0X::12D       dvbservdisc                    proposed
+   FF0X::12E       ricoh-device-ctrl-1            proposed
+   FF0X::12F       ricoh-device-ctrl-2            proposed
+   FF0X::130       upnp                           proposed
+   FF0X::131       systech-mcast                  proposed
+   FF0X::132       omasg                          proposed
+   FF0X::133       asap                           proposed
+   FF0X::134       unserding                      proposed
+   FF0X::135       philips-health-1               proposed
+   FF0X::136       philips-health-2               proposed
+   FF0X::137       niagara                        proposed
+   FF0X::138       lxi-event                      proposed
+   FF0X::139       lancom-discover                proposed
+   FF0X::13A       alljoyn                        proposed
+   FF0X::13B       gnunet                         proposed
+   FF0X::13C       fos4xdevices                   proposed
+   FF0X::13D       usnames-net-mc                 proposed
+   FF0X::13E       hp-msm-discover                proposed
+   FF0X::13F       sanyo-denki                    proposed
+   FF0X::150       an-adj-disc                    proposed
+   FF0X::151       canon-device-ctrl              proposed
+   FF0X::152       tinymessage                    proposed
+   FF0X::153       zigbee-nan-ds                  proposed
+   FF0X::154       zigbee-nan-di                  proposed
+   FF0X::155       jini-announcement              matching
+   FF0X::156       jini-request                   matching
+   FF0X::157       hbmdevices                     proposed
+   FF0X::158       all-ocf-nodes                  proposed
+   FF0X::159       crestron-discovery             proposed
+   FF0X::15A       maas                           proposed
+   FF0X::15B       swapapp                        proposed
+   FF0X::15C       gluon-mesh-vxlan               proposed
+   FF0X::15D       all-fhcd-nodes                 proposed
+   FF0X::15E       cnp-hd-plc                     proposed
+   FF0X::15F       ufmp                           proposed
+   FF0X::170       nix-caches                     proposed
+   FF0X::171       gnodes                         proposed
+   FF0X::172       sentrypeer                     proposed
+   FF0X::173       eggshell                       proposed
+   FF0X::174       iot42                          proposed
+   FF0X::175       sip                            matching
+   FF0X::176       hdhomerun-discovery            proposed
+   FF0X::177       mbms-sach                      proposed
+   FF0X::178       ifd-service                    proposed
+   FF0X::179       gaap                           proposed
+   FF0X::17A       xcolink-discovery              proposed
+   FF0X::181       ptp-primary                    matching
+   FF0X::182       ptp-alternate1                 matching
+   FF0X::183       ptp-alternate2                 matching
+   FF0X::184       ptp-alternate3                 matching
+   FF0X::18C       capwap-acs                     proposed
+   FF0X::201       rwho                           matching
+   FF0X::202       sun-rpc                        matching
+   FF0X::204       all-c1222-nodes                proposed
+   FF0X::205       hexabus                        proposed
+   FF0X::206       multicast-chat                 proposed
+   FF0X::300       mbus                           proposed
+   FF0X::400       cell-broadcast                 proposed
+   FF0X::3486      ifsf-heartbeat                 proposed
+   FF0X::BAC0      bacnet                         proposed
+   FF0X::2:7FFE    sap                            matching
+
+Appendix D.  Example Label Checker
+
+   This appendix is not normative.
+
+   The following script, written in Python 3 using only its standard
+   library, checks a label proposed for a new assignment.  It retrieves
+   the current contents of [IANA-IPV4] and [IANA-IPV6], including the
+   scopes, and applies the rules for syntax and uniqueness in Section 4.
+   It uses the DNS to find out whether a label for an IPv4 address
+   matches an existing name in MCAST.NET.
+
+   The script reads labels from the "DNS Label" column described in
+   Section 9.1.  Until the registries have that column, labels can be
+   read from a file instead.
+
+   Some of the requirements call for judgement and are not checked:
+   whether a label is recognisable, whether it is misleading, and
+   whether addresses that share a label were assigned for the same
+   purpose.  The script prints a note if a label is also used in the
+   other address family.  It also has no way of knowing about labels of
+   assignments that have been removed.
+
+   <CODE BEGINS> file "check-label.py"
+   #!/usr/bin/env python3
+   #
+   # Check a DNS label proposed for a new multicast address assignment
+   # against the rules in draft-jabley-multicast-ptr, using the current
+   # contents of the IANA registries.
+   #
+   # usage: check-label.py [-l labels.csv] address label
+   #
+   # The address is written as in the registry, e.g. 224.0.1.1 or
+   # FF0X::101. The -l option names a file with "Address", "DNS Label"
+   # and "Alias" columns, for addresses with no label in the registry.
+
+   import argparse
+   import csv
+   import ipaddress
+   import re
+   import socket
+   import sys
+   import urllib.request
+
+   IANA = "https://www.iana.org/assignments/"
+   # 10 is for SSM, and 13 is for relative addresses
+   IPV4 = ["multicast-addresses/multicast-addresses-%d" % n
+           for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12)]
+   IPV6 = ["ipv6-multicast-addresses/" + name for name in
+           ("node-local", "link-local", "site-local", "variable")]
+   SCOPES = "ipv6-multicast-addresses/ipv6-scope"
+   SKIP = re.compile(r"unassigned|reserved|deprecated|variable scope"
+                     r"|.*\((reserved|deprecated)", re.I)
+
+
+   def rows(name):
+       with urllib.request.urlopen(IANA + name + ".csv") as f:
+           return list(csv.DictReader(f.read().decode().splitlines()))
+
+
+   def parse(text):
+       # return (scope, address); scope is "" for IPv4, "X" for variable
+       text = text.strip().upper()
+       if ":" not in text:
+           ip = ipaddress.IPv4Address(text)
+           if not ip.is_multicast:
+               raise ValueError("%s is not a multicast address" % text)
+           return "", int(ip)
+       m = re.fullmatch("FF0([0-9A-FX])(:.*)", text)
+       if not m:
+           raise ValueError("%s is not FF00::/12 or FF0X::" % text)
+       return m[1], int(ipaddress.IPv6Address("FF00" + m[2]))
+
+
+   def known_labels(extra):
+       # return {address: (text, [address label, alias label, ...])}
+       known, missing = {}, []
+       for row in [r for name in IPV4 + IPV6 for r in rows(name)]:
+           text = row["Address(es)"]
+           if re.search("[-/]", text) or SKIP.match(row["Description"]):
+               continue
+           key = parse(text)
+           labels = (row.get("DNS Label") or "").lower().split()
+           labels = labels or extra.get(key, [])
+           if labels:
+               known[key] = (text, labels)
+           else:
+               missing.append(text)
+       return known, missing
+
+
+   def in_mcast_net(label):
+       try:
+           found = socket.getaddrinfo(label + ".mcast.net.", None,
+                                      socket.AF_INET)
+       except socket.gaierror:
+           # make sure that this is not because the DNS is unavailable
+           if label == "ntp" or not in_mcast_net("ntp"):
+               sys.exit("cannot look up names in MCAST.NET")
+           return set()
+       return {int(ipaddress.IPv4Address(f[4][0])) for f in found}
+
+
+   def check(address, label, known, scopes):
+       # yield a description of each rule that is broken
+       scope, ip = address
+       if not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", label):
+           yield "not 1 to 63 letters, digits and interior hyphens"
+           return
+       if label[2:4] == "--":
+           yield "hyphens in both the third and fourth positions"
+       if address in known and known[address][1][0] != label:
+           yield "the address has the label " + known[address][1][0]
+       if not scope:
+           if label in scopes:
+               yield "the same as a scope label"
+           if ip not in (in_mcast_net(label) or {ip}):
+               yield "used in MCAST.NET for a different address"
+       for (other_scope, other_ip), (text, labels) in known.items():
+           if (other_scope, other_ip) == address:
+               continue
+           if other_scope != scope and (
+                   "X" not in (scope, other_scope)
+                   or "" in (scope, other_scope)):
+               continue  # different address families or fixed scopes
+           if other_ip != ip and label in labels:
+               yield "already used for " + text
+           if other_ip == ip and label != labels[0]:
+               yield "%s is the same address, with the label %s" % (
+                   text, labels[0])
+
+
+   def main():
+       ap = argparse.ArgumentParser()
+       ap.add_argument("-l", metavar="labels.csv")
+       ap.add_argument("address", type=parse)
+       ap.add_argument("label", type=str.lower)
+       args = ap.parse_args()
+
+       extra = {}
+       if args.l:
+           with open(args.l, newline="") as f:
+               for r in csv.DictReader(f):
+                   labels = r["DNS Label"] + " " + r["Alias"]
+                   extra[parse(r["Address"])] = labels.lower().split()
+       known, missing = known_labels(extra)
+       scopes = {(r.get("DNS Label") or r["Name"].replace(" scope", ""))
+                 .lower() for r in rows(SCOPES)
+                 if r["Name"].endswith(" scope")}
+
+       if missing:
+           print("warning: no label known for", ", ".join(missing))
+       for text, labels in known.values():
+           if args.label in labels and \
+                   (":" in text) != bool(args.address[0]):
+               print("note: also used for %s, which should have the "
+                     "same purpose" % text)
+       problems = list(check(args.address, args.label, known, scopes))
+       for problem in problems:
+           print("not acceptable:", problem)
+       if not problems:
+           print("acceptable")
+       return bool(problems)
+
+
+   if __name__ == "__main__":
+       sys.exit(main())
+   <CODE ENDS>
+
+   For example, using the labels in Appendix C, the label "babel" can be
+   used for a new site-local address, but not for a variable-scope
+   address:
+
+   $ check-label.py -l proposed-labels.csv FF05::200 babel
+   note: also used for 224.0.0.111, which should have the same purpose
+   acceptable
+   $ check-label.py -l proposed-labels.csv FF0X::200 babel
+   note: also used for 224.0.0.111, which should have the same purpose
+   not acceptable: already used for FF02:0:0:0:0:0:1:6
+
+Appendix E.  Change History
 
    This section is intended to be removed before publication.
 
-   A proposed address label for each existing assigned address, chosen
-   according to Section 9.1, can be found in the "labels" directory of
-   https://github.com/draft-jabley/draft-jabley-multicast-ptr
-   (https://github.com/draft-jabley/draft-jabley-multicast-ptr).  The
-   list is intended to show that the request is practical and to save
-   the IANA some work.  Comments on it are welcome, especially from
-   registrants.
-
-Appendix D.  Change History
-
-   This section is intended to be removed before publication.
-
-D.1.  draft-jabley-multicast-ptr-01
+E.1.  draft-jabley-multicast-ptr-01
 
    Changed the title, which was "DNS Reverse Mapping for Multicast
    Addresses", and rewrote most of the text to make it shorter.
@@ -768,6 +1495,8 @@ D.1.  draft-jabley-multicast-ptr-01
    continue to resolve by means of a DNAME record, and those that do not
    correspond to a label in the registry are preserved.
 
+   The rules for names now use the key words in BCP 14.
+
    The IPv6 multicast scope registry that this document proposed was
    created by RFC 7346 in 2014, so this document now adds a column to
    it.  Scope labels follow the names in that registry.
@@ -775,12 +1504,16 @@ D.1.  draft-jabley-multicast-ptr-01
    Specified which registrations have names, and that ranges do not.
    Added rules for the syntax, uniqueness and choice of labels, which
    had been left to the discretion of the IANA.  The all-systems and
-   all-nodes addresses have aliases, but no others do.  Added a pointer
-   to a list of proposed labels for existing assignments.
+   all-nodes addresses have aliases, but no others do.
+
+   Added a list of labels for existing assignments.  Those that are not
+   already in use are suggestions, and the choice is left to the IANA.
 
    Now updates RFC 3307, RFC 5771 and RFC 7346.  Changed the intended
    status to Standards Track, since RFC 3172 expects a Standards Track
    document for a new domain under ARPA.
+
+   Added a script that checks a proposed label against the rules.
 
    Added Operational Considerations, Security Considerations with some
    content, a design rationale and a description of the current state of
@@ -790,20 +1523,20 @@ D.1.  draft-jabley-multicast-ptr-01
 
 Acknowledgments
 
-   This document follows [I-D.ietf-mboned-mcast-arpa], which made names
-   in the DNS a mandatory part of some IPv4 multicast address
-   assignments, and left reverse mapping for IPv6 to a separate
-   document.
+   This document follows earlier work in the MBONED working group by
+   Peter Koch and Leo Vegoda, which proposed the MCAST.ARPA domain, and
+   would have made names in the DNS a mandatory part of some IPv4
+   multicast address assignments.
 
    This document was prepared with the help of two AI tools.  Claude
    Code (Claude Opus 5.6, Anthropic) was used to explore ideas, to
    research prior work, to check statements about other documents and
    IANA registries, and to check the document for internal consistency.
    Lumo (Lumo Max 2.0, Proton) was used for an independent review of the
-   document before submission.  The text was written and edited by the
-   authors and by both tools, and it is difficult to assess precisely
-   how much each contributed.  The authors reviewed the final text and
-   are responsible for its content.
+   document before submission.  The text and example code were written
+   and edited by the authors and by both tools, and it is difficult to
+   assess precisely how much each contributed.  The authors reviewed the
+   final text and are responsible for its content.
 
 Authors' Addresses
 
@@ -813,7 +1546,6 @@ Authors' Addresses
 
 
    Tim Wicinski
-   Cox Communications
    Email: tjw.ietf@gmail.com
 
 

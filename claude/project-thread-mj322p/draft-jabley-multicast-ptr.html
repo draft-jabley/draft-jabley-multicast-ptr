@@ -1088,7 +1088,6 @@ svg {
 </div>
 <div class="author">
       <div class="author-name">T. Wicinski</div>
-<div class="org">Cox Communications</div>
 </div>
 <div class="author">
       <div class="author-name">P. Koch</div>
@@ -1300,21 +1299,32 @@ This document updates RFC 3307, RFC 5771 and RFC 7346.<a href="#section-abstract
             <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-reverse-mapping-in-december" class="internal xref">Reverse Mapping in December 2026</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-proposed-labels-for-existin" class="internal xref">Proposed Labels for Existing Assignments</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-initial-address-labels" class="internal xref">Initial Address Labels</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1">
-                <p id="section-toc.1-1.14.2.1.1"><a href="#appendix-D.1" class="auto internal xref">D.1</a>.  <a href="#name-draft-jabley-multicast-ptr-" class="internal xref">draft-jabley-multicast-ptr-01</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
+                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-C.1" class="auto internal xref">C.1</a>.  <a href="#name-ipv4-addresses" class="internal xref">IPv4 Addresses</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
+                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-C.2" class="auto internal xref">C.2</a>.  <a href="#name-ipv6-addresses" class="internal xref">IPv6 Addresses</a></p>
 </li>
             </ul>
 </li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-example-label-checker" class="internal xref">Example Label Checker</a></p>
+</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref">Appendix E</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
+                <p id="section-toc.1-1.15.2.1.1"><a href="#appendix-E.1" class="auto internal xref">E.1</a>.  <a href="#name-draft-jabley-multicast-ptr-" class="internal xref">draft-jabley-multicast-ptr-01</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
-            <p id="section-toc.1-1.16.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.16.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
+            <p id="section-toc.1-1.17.1"><a href="#appendix-G" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1351,42 +1361,46 @@ resolve, as described in <a href="#mcast-net" class="auto internal xref">Section
       <h2 id="name-conventions-and-definitions">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
       </h2>
-<p id="section-2-1">This document uses DNS terminology as defined in <span>[<a href="#RFC9499" class="cite xref">RFC9499</a>]</span>. Domain
+<p id="section-2-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
+"<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
+described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
+appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">This document uses DNS terminology as defined in <span>[<a href="#RFC9499" class="cite xref">RFC9499</a>]</span>. Domain
 names that appear in the text without a trailing dot are fully
-qualified.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<span class="break"></span><dl class="dlParallel" id="section-2-2">
-        <dt id="section-2-2.1">Assigned address:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.2">
-          <p id="section-2-2.2.1">A single multicast address recorded in <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> or <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span> as
+qualified.<a href="#section-2-2" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-3">
+        <dt id="section-2-3.1">Assigned address:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-3.2">
+          <p id="section-2-3.2.1">A single multicast address recorded in <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> or <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span> as
 assigned for a particular purpose. Addresses that are recorded as
-reserved, unassigned or deprecated are not assigned addresses.<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
+reserved, unassigned or deprecated are not assigned addresses.<a href="#section-2-3.2.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.3">Address label:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.4">
-          <p id="section-2-2.4.1">The DNS label recorded in a registry for an assigned address.<a href="#section-2-2.4.1" class="pilcrow">¶</a></p>
+<dt id="section-2-3.3">Address label:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-3.4">
+          <p id="section-2-3.4.1">The DNS label recorded in a registry for an assigned address.<a href="#section-2-3.4.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.5">Alias label:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.6">
-          <p id="section-2-2.6.1">A second DNS label recorded in a registry for an assigned address, as
-described in <a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#section-2-2.6.1" class="pilcrow">¶</a></p>
+<dt id="section-2-3.5">Alias label:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-3.6">
+          <p id="section-2-3.6.1">A second DNS label recorded in a registry for an assigned address, as
+described in <a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#section-2-3.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.7">Scope label:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.8">
-          <p id="section-2-2.8.1">The DNS label recorded in a registry for an IPv6 multicast scope.<a href="#section-2-2.8.1" class="pilcrow">¶</a></p>
+<dt id="section-2-3.7">Scope label:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-3.8">
+          <p id="section-2-3.8.1">The DNS label recorded in a registry for an IPv6 multicast scope.<a href="#section-2-3.8.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.9">Fixed-scope address:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.10">
-          <p id="section-2-2.10.1">An IPv6 assigned address whose registration specifies one scope.<a href="#section-2-2.10.1" class="pilcrow">¶</a></p>
+<dt id="section-2-3.9">Fixed-scope address:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-3.10">
+          <p id="section-2-3.10.1">An IPv6 assigned address whose registration specifies one scope.<a href="#section-2-3.10.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="section-2-2.11">Variable-scope address:</dt>
-        <dd style="margin-left: 1.5em" id="section-2-2.12">
-          <p id="section-2-2.12.1">An IPv6 assigned address whose registration is valid in all scopes,
-written with an "X" in place of the scope value, as in FF0X::101.<a href="#section-2-2.12.1" class="pilcrow">¶</a></p>
+<dt id="section-2-3.11">Variable-scope address:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-3.12">
+          <p id="section-2-3.12.1">An IPv6 assigned address whose registration is valid in all scopes,
+written with an "X" in place of the scope value, as in FF0X::101.<a href="#section-2-3.12.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
 </dl>
@@ -1397,10 +1411,10 @@ written with an "X" in place of the scope value, as in FF0X::101.<a href="#secti
       <h2 id="name-which-addresses-have-names">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-which-addresses-have-names" class="section-name selfRef">Which Addresses Have Names</a>
       </h2>
-<p id="section-3-1">Each assigned address has an address label, and has a name constructed
-from it as described in <a href="#naming" class="auto internal xref">Section 5</a>, with the exceptions below.<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">The following have no address label, and no name as a result of this
-document:<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-1">Each assigned address <span class="bcp14">MUST</span> have an address label, and has a name
+constructed from it as described in <a href="#naming" class="auto internal xref">Section 5</a>, with the exceptions below.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">The following <span class="bcp14">MUST NOT</span> have an address label, and have no name as a result
+of this document:<a href="#section-3-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3-3.1">
           <p id="section-3-3.1.1">registrations of more than one address, whether written as a range or
@@ -1436,9 +1450,9 @@ publishing a name would be undesirable.<a href="#section-3-3.5.1" class="pilcrow
         <h3 id="name-syntax">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-syntax" class="section-name selfRef">Syntax</a>
         </h3>
-<p id="section-4.1-1">An address label is between 1 and 63 characters long, and consists only
-of ASCII letters, digits and hyphens. It neither begins nor ends with a
-hyphen, following the syntax for host names in <span>[<a href="#RFC1123" class="cite xref">RFC1123</a>]</span>, and does not
+<p id="section-4.1-1">An address label <span class="bcp14">MUST</span> be between 1 and 63 characters long, and <span class="bcp14">MUST</span> consist
+only of ASCII letters, digits and hyphens. It <span class="bcp14">MUST NOT</span> begin or end with a
+hyphen, following the syntax for host names in <span>[<a href="#RFC1123" class="cite xref">RFC1123</a>]</span>, and <span class="bcp14">MUST NOT</span>
 have hyphens in both the third and fourth positions, since such labels
 are reserved by <span>[<a href="#RFC5890" class="cite xref">RFC5890</a>]</span>. Address labels are compared without regard
 to case.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
@@ -1449,20 +1463,24 @@ to case.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
         <h3 id="name-uniqueness">
 <a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-uniqueness" class="section-name selfRef">Uniqueness</a>
         </h3>
-<p id="section-4.2-1">An IPv4 address label is unique among all the registries in
-<span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span>. It is not the same as any scope label, since IPv4 names and
-scope labels appear at the same level in MCAST.ARPA, and it does not match
-an existing name in MCAST.NET that is used for a different address.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.2-2">An IPv6 address label is unique within each scope. The label of a
-variable-scope address is used in every scope, and so must differ from
-the label of every other variable-scope address and of every fixed-scope
-address. Fixed-scope addresses with different scopes may share a label.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-1">An IPv4 address label <span class="bcp14">MUST</span> be unique among all the registries in
+<span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span>. It <span class="bcp14">MUST NOT</span> be the same as any scope label, since IPv4 names
+and scope labels appear at the same level in MCAST.ARPA. If it matches an
+existing name in MCAST.NET, that name <span class="bcp14">MUST</span> already have the address
+concerned.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">An IPv6 address label <span class="bcp14">MUST</span> be unique within each scope. The label of a
+variable-scope address is used in every scope, and so <span class="bcp14">MUST</span> differ from
+the label of every other variable-scope address and, except as described
+below, of every fixed-scope address. Fixed-scope addresses with different
+scopes <span class="bcp14">MAY</span> share a label.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
 <p id="section-4.2-3">If a fixed-scope address and a variable-scope address are the same address
 once the scope of the former is substituted for the "X" in the latter,
-the two registrations have the same address label.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+the two registrations <span class="bcp14">MUST</span> have the same address label.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
 <p id="section-4.2-4">Where IPv4 and IPv6 addresses have been assigned for the same purpose,
-they should have the same address label. The exceptions are described in
+they <span class="bcp14">SHOULD</span> have the same address label. The exceptions are described in
 <a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
+<p id="section-4.2-5">A program that checks a proposed label against these rules is included in
+<a href="#checker" class="auto internal xref">Appendix D</a>.<a href="#section-4.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="choosing">
@@ -1470,22 +1488,22 @@ they should have the same address label. The exceptions are described in
         <h3 id="name-choosing-a-label">
 <a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-choosing-a-label" class="section-name selfRef">Choosing a Label</a>
         </h3>
-<p id="section-4.3-1">An applicant for a multicast address proposes an address label as part
-of the application. The label should be recognisable to somebody who
+<p id="section-4.3-1">An applicant for a multicast address <span class="bcp14">SHOULD</span> propose an address label as
+part of the application. The label <span class="bcp14">SHOULD</span> be recognisable to somebody who
 knows the protocol or application concerned, but not the address. If the
 applicant proposes no label, or one that does not meet the requirements
 of this section, the IANA chooses one in consultation with the
 designated expert.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
 <p id="section-4.3-2">The designated expert checks that the label is not misleading. A label
 that suggests an association with an unrelated protocol, product or
-organisation should be refused.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+organisation <span class="bcp14">SHOULD</span> be refused.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
 <p id="section-4.3-3">Some addresses are assigned by Standards Action or IESG Approval rather
-than by Expert Review. A document that requests an assignment should
+than by Expert Review. A document that requests such an assignment <span class="bcp14">MUST</span>
 include the address label in its request. In the absence of a designated
 expert, those checks are part of the review of the document.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
-<p id="section-4.3-4">An address label should not be changed once it has been published, since
+<p id="section-4.3-4">An address label <span class="bcp14">SHOULD NOT</span> be changed once it has been published, since
 names constructed from it may have been copied into configuration. When an
-assignment is removed, its label should not be used for a different
+assignment is removed, its label <span class="bcp14">MUST NOT</span> be used for a different
 purpose for at least a year. This is the same as the period in <span><a href="https://rfc-editor.org/rfc/rfc5771#section-12.2" class="relref">Section 12.2</a> of [<a href="#RFC5771" class="cite xref">RFC5771</a>]</span> for addresses returned when a temporary assignment
 ends.<a href="#section-4.3-4" class="pilcrow">¶</a></p>
 </section>
@@ -1533,8 +1551,7 @@ name as an alias label:<a href="#section-4.4-1" class="pilcrow">¶</a></p>
 <p id="section-4.4-3">The requirements for syntax and uniqueness in this section apply to alias
 labels as they do to address labels.<a href="#section-4.4-3" class="pilcrow">¶</a></p>
 <p id="section-4.4-4">Alias labels exist only to accommodate current practice when the registries
-are first populated with labels. No others are to be assigned. A new
-assignment has one label.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+are first populated with labels. Others <span class="bcp14">MUST NOT</span> be assigned.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1550,8 +1567,8 @@ assignment has one label.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
 <a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-ipv4-multicast-addresses" class="section-name selfRef">IPv4 Multicast Addresses</a>
         </h3>
 <p id="section-5.1-1">The name of an IPv4 assigned address is its address label followed by
-MCAST.ARPA. An A record at that name contains the address, and a PTR
-record for the address contains the name.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+MCAST.ARPA. There <span class="bcp14">MUST</span> be one A record at that name, containing the
+address, and one PTR record for the address, containing the name.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="naming6">
@@ -1560,9 +1577,9 @@ record for the address contains the name.<a href="#section-5.1-1" class="pilcrow
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-ipv6-multicast-addresses" class="section-name selfRef">IPv6 Multicast Addresses</a>
         </h3>
 <p id="section-5.2-1">The name of an IPv6 assigned address is its address label, followed by
-the scope label for its scope, followed by MCAST.ARPA. An AAAA record at
-that name contains the address, and a PTR record for the address contains
-the name.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+the scope label for its scope, followed by MCAST.ARPA. There <span class="bcp14">MUST</span> be one
+AAAA record at that name, containing the address, and one PTR record for
+the address, containing the name.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 <p id="section-5.2-2">A variable-scope address has one name for each scope that has a scope
 label, since addresses that differ only in their scope identify different
 groups <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
@@ -1575,9 +1592,9 @@ groups <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>.<a href="
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-names-constructed-from-alia" class="section-name selfRef">Names Constructed from Alias Labels</a>
         </h3>
 <p id="section-5.3-1">An alias label is used to construct a name in the same way as an address
-label. The A or AAAA record at that name contains the same address. There
-is no PTR record whose target is a name constructed from an alias label,
-so each address maps to exactly one name.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+label. There <span class="bcp14">MUST</span> be one A or AAAA record at that name, containing the same
+address. A name constructed from an alias label <span class="bcp14">MUST NOT</span> be the target of
+a PTR record, so each address maps to exactly one name.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="mcast-net">
@@ -1587,15 +1604,15 @@ so each address maps to exactly one name.<a href="#section-5.3-1" class="pilcrow
         </h3>
 <p id="section-5.4-1">Names in MCAST.NET have been in use for many years, and appear in
 software, configuration and specifications. For example, SIP user agents
-can register using the name "sip.mcast.net" (<span><a href="https://rfc-editor.org/rfc/rfc3261#section-10.2.6" class="relref">Section 10.2.6</a> of [<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>). These names continue to resolve, by means of a DNAME record
+can register using the name "sip.mcast.net" (<span><a href="https://rfc-editor.org/rfc/rfc3261#section-10.2.6" class="relref">Section 10.2.6</a> of [<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>). These names <span class="bcp14">MUST</span> continue to resolve, by means of a DNAME record
 <span>[<a href="#RFC6672" class="cite xref">RFC6672</a>]</span> at MCAST.NET whose target is MCAST.ARPA. Software that does
 not understand DNAME records is given a CNAME record that has been
 synthesised from it.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
 <p id="section-5.4-2">For this to work, every name beneath MCAST.NET needs a counterpart in
-MCAST.ARPA. Any that do not correspond to a label in the registry are also
-published in MCAST.ARPA, with the same records, but no new names of that
-kind are added.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
-<p id="section-5.4-3">New uses of names in MCAST.NET are discouraged. This document does not
+MCAST.ARPA. Any that do not correspond to a label in the registry <span class="bcp14">MUST</span> also
+be published in MCAST.ARPA, with the same records, but new names of that
+kind <span class="bcp14">MUST NOT</span> be added.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.4-3">New uses of names in MCAST.NET are <span class="bcp14">NOT RECOMMENDED</span>. This document does not
 specify a date after which they will stop working.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1738,8 +1755,8 @@ are otherwise unchanged.<a href="#section-9.1-1" class="pilcrow">¶</a></p>
 add a corresponding field to its application forms. The column is empty
 for registrations that have no address label. Where there is also an alias
 label, it follows the address label in the same column.<a href="#section-9.1-2" class="pilcrow">¶</a></p>
-<p id="section-9.1-3">The IANA is requested to choose address labels for existing assigned
-addresses in consultation with the designated experts, as follows:<a href="#section-9.1-3" class="pilcrow">¶</a></p>
+<p id="section-9.1-3">The IANA is requested to populate the new column for existing assigned
+addresses, as follows:<a href="#section-9.1-3" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-9.1-4">
 <li id="section-9.1-4.1">
             <p id="section-9.1-4.1.1">If the address already has a PTR record whose target is a name in
@@ -1747,16 +1764,18 @@ MCAST.NET, use the first label of that name, provided that it meets
 the requirements of <a href="#labels" class="auto internal xref">Section 4</a>.<a href="#section-9.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-9.1-4.2">
-            <p id="section-9.1-4.2.1">Otherwise, derive a label from the description in the registry. A
-description that is not a valid label can often be made into one by
-replacing each sequence of other characters with a hyphen. Shorten or
-adjust the result where that makes for a better label, or where it is
-needed to make the label unique.<a href="#section-9.1-4.2.1" class="pilcrow">¶</a></p>
+            <p id="section-9.1-4.2.1">Otherwise, choose a label that meets those requirements. The choice is
+at the discretion of the IANA, which may consult the designated experts.<a href="#section-9.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-9.1-4.3">
+            <p id="section-9.1-4.3.1">Add the alias labels listed in <a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#section-9.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-9.1-5">There is no need to contact the registrants of existing assignments
-first. The IANA is also requested to add the alias labels listed in
-<a href="#aliases" class="auto internal xref">Section 4.4</a>. A proposed set of labels is described in <a href="#proposed" class="auto internal xref">Appendix C</a>.<a href="#section-9.1-5" class="pilcrow">¶</a></p>
+<p id="section-9.1-5"><a href="#initial" class="auto internal xref">Appendix C</a> lists the existing labels, and suggests labels for the
+remaining addresses. The suggestions are intended to save the IANA some
+work. They are no more than suggestions, and the IANA is free to choose
+different labels. There is no need to contact the registrants of existing
+assignments first.<a href="#section-9.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="scope-labels">
@@ -1818,8 +1837,8 @@ column is empty for scopes that are reserved or unassigned.<a href="#section-9.2
             </tr>
           </tbody>
         </table>
-<p id="section-9.2-3">A document that assigns a new scope must also specify a scope label for
-it, which must be unique in the registry, follow the same syntax as an
+<p id="section-9.2-3">A document that assigns a new scope <span class="bcp14">MUST</span> also specify a scope label for
+it, which <span class="bcp14">MUST</span> be unique in the registry, follow the same syntax as an
 address label, and differ from every IPv4 address label and alias label.<a href="#section-9.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1934,6 +1953,10 @@ MCAST.ARPA and to this document.<a href="#section-9.5-4" class="pilcrow">¶</a><
         <dd>
 <span class="refAuthor">Braden, R., Ed.</span>, <span class="refTitle">"Requirements for Internet Hosts - Application and Support"</span>, <span class="seriesInfo">STD 3</span>, <span class="seriesInfo">RFC 1123</span>, <span class="seriesInfo">DOI 10.17487/RFC1123</span>, <time datetime="1989-10" class="refDate">October 1989</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc1123">https://www.rfc-editor.org/rfc/rfc1123</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC3172">[RFC3172]</dt>
         <dd>
 <span class="refAuthor">Huston, G., Ed.</span>, <span class="refTitle">"Management Guidelines &amp; Operational Requirements for the Address and Routing Parameter Area Domain ("arpa")"</span>, <span class="seriesInfo">BCP 52</span>, <span class="seriesInfo">RFC 3172</span>, <span class="seriesInfo">DOI 10.17487/RFC3172</span>, <time datetime="2001-09" class="refDate">September 2001</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3172">https://www.rfc-editor.org/rfc/rfc3172</a>&gt;</span>. </dd>
@@ -1963,8 +1986,12 @@ MCAST.ARPA and to this document.<a href="#section-9.5-4" class="pilcrow">¶</a><
 <span class="refAuthor">Rose, S.</span> and <span class="refAuthor">W. Wijngaards</span>, <span class="refTitle">"DNAME Redirection in the DNS"</span>, <span class="seriesInfo">RFC 6672</span>, <span class="seriesInfo">DOI 10.17487/RFC6672</span>, <time datetime="2012-06" class="refDate">June 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6672">https://www.rfc-editor.org/rfc/rfc6672</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7346">[RFC7346]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Droms, R.</span>, <span class="refTitle">"IPv6 Multicast Address Scopes"</span>, <span class="seriesInfo">RFC 7346</span>, <span class="seriesInfo">DOI 10.17487/RFC7346</span>, <time datetime="2014-08" class="refDate">August 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7346">https://www.rfc-editor.org/rfc/rfc7346</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+      <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1975,10 +2002,6 @@ MCAST.ARPA and to this document.<a href="#section-9.5-4" class="pilcrow">¶</a><
 <a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
-<dt id="I-D.ietf-mboned-mcast-arpa">[I-D.ietf-mboned-mcast-arpa]</dt>
-        <dd>
-<span class="refAuthor">Koch, P.</span> and <span class="refAuthor">L. Vegoda</span>, <span class="refTitle">"Moving MCAST.NET into the ARPA infrastructure top level domain"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mboned-mcast-arpa-03</span>, <time datetime="2011-07-05" class="refDate">5 July 2011</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mboned-mcast-arpa-03">https://datatracker.ietf.org/doc/html/draft-ietf-mboned-mcast-arpa-03</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="IANA-IPV4">[IANA-IPV4]</dt>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"IPv4 Multicast Address Space Registry"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.iana.org/assignments/multicast-addresses">https://www.iana.org/assignments/multicast-addresses</a>&gt;</span>. </dd>
@@ -2030,8 +2053,9 @@ MCAST.ARPA and to this document.<a href="#section-9.5-4" class="pilcrow">¶</a><
 <p id="appendix-A.1-1">The ARPA domain exists for infrastructure of this kind. <span>[<a href="#RFC3172" class="cite xref">RFC3172</a>]</span> says
 that infrastructure domains elsewhere in the DNS should be considered for
 migration into ARPA "as and when appropriate", and the move of MCAST.NET
-was proposed in <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> and in the first version
-of this document.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+was proposed in the MBONED working group between 2007 and 2011. That
+proposal, referred to below as the earlier MBONED proposal, was not
+published as an RFC.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
 <p id="appendix-A.1-2">Names for IPv6 addresses have to be put somewhere, and this document
 changes how names for IPv4 addresses are managed. This is a good
 opportunity to put them all in the right place, and the DNAME record means
@@ -2061,7 +2085,7 @@ scopes would also have the same target, hiding a distinction that matters
 to somebody trying to work out where a packet might go.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
 <p id="appendix-A.3-2">One consequence is that a name for an IPv4 address does not also have an
 AAAA record, even if an IPv6 address has been assigned for the same
-purpose. <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> allowed a name to have both, and
+purpose. The earlier MBONED proposal allowed a name to have both, and
 <span>[<a href="#RFC3678" class="cite xref">RFC3678</a>]</span> suggests that an application might use such a name to choose
 a group. An application that does this for IPv6 has to choose a scope, and
 the choice is better made in the name than left to the order of records in
@@ -2073,7 +2097,7 @@ a response.<a href="#appendix-A.3-2" class="pilcrow">¶</a></p>
         <h3 id="name-why-names-are-not-limited-t">
 <a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-names-are-not-limited-t" class="section-name selfRef">Why Names Are Not Limited to Particular Blocks</a>
         </h3>
-<p id="appendix-A.4-1"><span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> limited names to addresses in 224.0.0.0/24
+<p id="appendix-A.4-1">The earlier MBONED proposal limited names to addresses in 224.0.0.0/24
 and 224.0.1.0/24 for IPv4, and in FF01::/16 and FF02::/16 for IPv6. This
 document has no such limit. The IANA registries contain individually
 assigned addresses in other blocks, including every variable-scope IPv6
@@ -2139,75 +2163,820 @@ no PTR record were 224.0.0.102 (HSRP), 224.0.0.111 (Babel), 224.0.0.252
 for any IPv6 multicast address.<a href="#appendix-B-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="proposed">
+<div id="initial">
 <section id="appendix-C">
-      <h2 id="name-proposed-labels-for-existin">
-<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-proposed-labels-for-existin" class="section-name selfRef">Proposed Labels for Existing Assignments</a>
+      <h2 id="name-initial-address-labels">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-initial-address-labels" class="section-name selfRef">Initial Address Labels</a>
       </h2>
-<p id="appendix-C-1">This section is intended to be removed before publication.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<p id="appendix-C-2">A proposed address label for each existing assigned address, chosen
-according to <a href="#iana-labels" class="auto internal xref">Section 9.1</a>, can be found in the "labels" directory of
-<a href="https://github.com/draft-jabley/draft-jabley-multicast-ptr">https://github.com/draft-jabley/draft-jabley-multicast-ptr</a>.
-The list is intended to show that the request is practical and to save the
-IANA some work. Comments on it are welcome, especially from registrants.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">This appendix is not normative.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">It lists a label for each address that was an assigned address on 23
+December 2026, for use by the IANA as described in <a href="#iana-labels" class="auto internal xref">Section 9.1</a>. The
+disposition of each label is one of the following:<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="appendix-C-3">
+        <dt id="appendix-C-3.1">existing:</dt>
+        <dd style="margin-left: 1.5em" id="appendix-C-3.2">
+          <p id="appendix-C-3.2.1">The address already has this name in MCAST.NET.<a href="#appendix-C-3.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-C-3.3">matching:</dt>
+        <dd style="margin-left: 1.5em" id="appendix-C-3.4">
+          <p id="appendix-C-3.4.1">The label is suggested because it is the existing label of the IPv4
+address that was assigned for the same purpose.<a href="#appendix-C-3.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-C-3.5">proposed:</dt>
+        <dd style="margin-left: 1.5em" id="appendix-C-3.6">
+          <p id="appendix-C-3.6.1">The label is a suggestion, based on the description of the assignment in
+the registry.<a href="#appendix-C-3.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-C-3.7">alias:</dt>
+        <dd style="margin-left: 1.5em" id="appendix-C-3.8">
+          <p id="appendix-C-3.8.1">The label is an alias label, specified in <a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#appendix-C-3.8.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="appendix-C-4">In two cases an existing name could not be used. The name "iapp.mcast.net"
+has both 224.0.1.65 and 224.0.1.76 as addresses, and those are separate
+assignments, so a different label is suggested for the second. The name
+"dantz.mcast.net" has the address 224.0.1.38, which is unassigned, and so
+a different label is suggested for 224.1.0.38, which is the address that
+the registry describes as "dantz".<a href="#appendix-C-4" class="pilcrow">¶</a></p>
+<p id="appendix-C-5">The list is also available as a CSV file, with the description of each
+assignment, in the "labels" directory of
+<a href="https://github.com/draft-jabley/draft-jabley-multicast-ptr">https://github.com/draft-jabley/draft-jabley-multicast-ptr</a>. Comments on
+it are welcome, especially from registrants. This paragraph is intended to
+be removed before publication.<a href="#appendix-C-5" class="pilcrow">¶</a></p>
+<div id="ipv4-addresses">
+<section id="appendix-C.1">
+        <h3 id="name-ipv4-addresses">
+<a href="#appendix-C.1" class="section-number selfRef">C.1. </a><a href="#name-ipv4-addresses" class="section-name selfRef">IPv4 Addresses</a>
+        </h3>
+<div class="alignLeft art-text artwork" id="appendix-C.1-1">
+<pre>
+Address         DNS Label                      Disposition
+--------------- ------------------------------ -----------
+224.0.0.1       all-systems                    existing
+224.0.0.1       all-nodes                      alias
+224.0.0.2       all-routers                    existing
+224.0.0.4       dvmrp                          existing
+224.0.0.5       ospf-all                       existing
+224.0.0.6       ospf-dsig                      existing
+224.0.0.7       st-routers                     existing
+224.0.0.8       st-hosts                       existing
+224.0.0.9       rip2-routers                   existing
+224.0.0.10      igrp-routers                   existing
+224.0.0.11      mobile-agents                  existing
+224.0.0.12      dhcp-agents                    existing
+224.0.0.13      pim-routers                    existing
+224.0.0.14      rsvp-encapsulation             existing
+224.0.0.15      all-cbt-routers                existing
+224.0.0.16      designated-sbm                 existing
+224.0.0.17      all-sbms                       existing
+224.0.0.18      vrrp                           existing
+224.0.0.19      ipalll1iss                     existing
+224.0.0.20      ipalll2iss                     existing
+224.0.0.21      ipallintermediatesystems       existing
+224.0.0.22      igmp                           existing
+224.0.0.23      globecast-id                   proposed
+224.0.0.24      ospfigp-te                     proposed
+224.0.0.25      router-to-switch               proposed
+224.0.0.27      mpp-hello                      proposed
+224.0.0.28      etc-control                    proposed
+224.0.0.29      ge-fanuc                       proposed
+224.0.0.30      indigo-vhdp                    proposed
+224.0.0.31      shinbroadband                  proposed
+224.0.0.32      digistar                       proposed
+224.0.0.33      ff-system-management           proposed
+224.0.0.34      pt2-discover                   proposed
+224.0.0.35      dxcluster                      proposed
+224.0.0.36      dtcp                           proposed
+224.0.0.69      all-aodv-rpl-nodes             proposed
+224.0.0.70      xcolink-discovery              proposed
+224.0.0.101     cisco-nhap                     proposed
+224.0.0.102     hsrp                           proposed
+224.0.0.103     mdap                           proposed
+224.0.0.104     nokia-mc-ch                    proposed
+224.0.0.105     ff-lr-address                  proposed
+224.0.0.106     all-snoopers                   proposed
+224.0.0.107     ptp-pdelay                     proposed
+224.0.0.108     saratoga                       proposed
+224.0.0.109     ll-manet-routers               proposed
+224.0.0.110     igrs                           proposed
+224.0.0.111     babel                          proposed
+224.0.0.112     mma-device-discovery           proposed
+224.0.0.113     alljoyn                        proposed
+224.0.0.114     rfid-reader                    proposed
+224.0.0.115     jsdp                           proposed
+224.0.0.116     comtech-discovery              proposed
+224.0.0.117     dlep-discovery                 proposed
+224.0.0.118     maas                           proposed
+224.0.0.119     all-grasp-neighbors            proposed
+224.0.0.120     mbms-sach                      proposed
+224.0.0.121     all-v4-rift-routers            proposed
+224.0.0.122     nvo-bum                        proposed
+224.0.0.150     ramp-multicastplus-local       proposed
+224.0.0.152     wisehome                       proposed
+224.0.0.251     mdns                           existing
+224.0.0.252     llmnr                          proposed
+224.0.0.253     teredo                         proposed
+224.0.0.254     rfc3692-experiment             proposed
+224.0.1.0       vmtp-mgr                       existing
+224.0.1.1       ntp                            existing
+224.0.1.2       sgi-dog                        existing
+224.0.1.3       rwhod                          existing
+224.0.1.4       vnp                            existing
+224.0.1.5       aviator                        existing
+224.0.1.6       nss                            existing
+224.0.1.7       audionews                      existing
+224.0.1.8       sub-nis                        existing
+224.0.1.9       mtp                            existing
+224.0.1.10      ietf-1-low-audio               existing
+224.0.1.11      ietf-1-audio                   existing
+224.0.1.12      ietf-1-video                   existing
+224.0.1.13      ietf-2-low-audio               existing
+224.0.1.14      ietf-2-audio                   existing
+224.0.1.15      ietf-2-video                   existing
+224.0.1.16      music-service                  existing
+224.0.1.17      seanet-telemetry               existing
+224.0.1.18      seanet-image                   existing
+224.0.1.19      mloadd                         existing
+224.0.1.20      experiment                     existing
+224.0.1.21      dvmrp-mospf                    existing
+224.0.1.22      svrloc                         existing
+224.0.1.23      xingtv                         existing
+224.0.1.24      microsoft-ds                   existing
+224.0.1.25      nbc-pro                        existing
+224.0.1.26      nbc-pfn                        existing
+224.0.1.27      lmsc-calren-1                  existing
+224.0.1.28      lmsc-calren-2                  existing
+224.0.1.29      lmsc-calren-3                  existing
+224.0.1.30      lmsc-calren-4                  existing
+224.0.1.31      ampr-info                      existing
+224.0.1.32      mtrace                         existing
+224.0.1.33      rsvp-encap-1                   existing
+224.0.1.34      rsvp-encap-2                   existing
+224.0.1.35      svrloc-da                      existing
+224.0.1.36      rln-server                     existing
+224.0.1.37      proshare-mc                    existing
+224.0.1.39      cisco-rp-announce              existing
+224.0.1.40      cisco-rp-discovery             existing
+224.0.1.41      gatekeeper                     existing
+224.0.1.42      iberiagames                    existing
+224.0.1.43      nwn-discovery                  existing
+224.0.1.44      nwn-adaptor                    existing
+224.0.1.45      isma-1                         existing
+224.0.1.46      isma-2                         existing
+224.0.1.47      telerate                       existing
+224.0.1.48      ciena                          existing
+224.0.1.49      dcap-servers                   existing
+224.0.1.50      dcap-clients                   existing
+224.0.1.51      mcntp-directory                existing
+224.0.1.52      mbone-vcr-directory            existing
+224.0.1.53      heartbeat                      existing
+224.0.1.54      sun-mc-grp                     existing
+224.0.1.55      extended-sys                   existing
+224.0.1.56      pdrncs                         existing
+224.0.1.57      tns-adv-multi                  existing
+224.0.1.58      vcals-dmu                      existing
+224.0.1.59      zuba                           existing
+224.0.1.60      hp-device-disc                 existing
+224.0.1.61      tms-production                 existing
+224.0.1.62      sunscalar                      existing
+224.0.1.63      mmtp-poll                      existing
+224.0.1.64      compaq-peer                    existing
+224.0.1.65      iapp                           existing
+224.0.1.66      multihasc-com                  existing
+224.0.1.67      serv-discovery                 existing
+224.0.1.68      mdhcpdiscover                  existing
+224.0.1.69      mmp-bundle-discovery1          existing
+224.0.1.70      mmp-bundle-discovery2          existing
+224.0.1.71      xypoint-dgps                   existing
+224.0.1.72      gilatskysurfer                 existing
+224.0.1.73      shareslive                     existing
+224.0.1.74      northerndata                   existing
+224.0.1.75      sip                            existing
+224.0.1.76      iapp-2                         proposed
+224.0.1.77      agentview                      existing
+224.0.1.78      tibco-multicast1               existing
+224.0.1.79      tibco-multicast2               existing
+224.0.1.80      msp                            existing
+224.0.1.81      ott                            existing
+224.0.1.82      trackticker                    existing
+224.0.1.83      dtn-mc                         existing
+224.0.1.84      jini-announcement              existing
+224.0.1.85      jini-request                   existing
+224.0.1.86      sde-discovery                  existing
+224.0.1.87      direcpc-si                     existing
+224.0.1.88      b1rmonitor                     existing
+224.0.1.89      3com-amp3-drmon                existing
+224.0.1.90      imftmsvc                       existing
+224.0.1.91      nqds4                          existing
+224.0.1.92      nqds5                          existing
+224.0.1.93      nqds6                          existing
+224.0.1.94      nlvl12                         existing
+224.0.1.95      ntds1                          existing
+224.0.1.96      ntds2                          existing
+224.0.1.97      nodsa                          existing
+224.0.1.98      nodsb                          existing
+224.0.1.99      nodsc                          existing
+224.0.1.100     nodsd                          existing
+224.0.1.101     nqds4r                         existing
+224.0.1.102     nqds5r                         existing
+224.0.1.103     nqds6r                         existing
+224.0.1.104     nlvl12r                        existing
+224.0.1.105     ntds1r                         existing
+224.0.1.106     ntds2r                         existing
+224.0.1.107     nodsar                         existing
+224.0.1.108     nodsbr                         existing
+224.0.1.109     nodscr                         existing
+224.0.1.110     nodsdr                         existing
+224.0.1.111     mrm                            existing
+224.0.1.112     tve-file                       existing
+224.0.1.113     tve-announce                   existing
+224.0.1.114     mac-srv-loc                    existing
+224.0.1.115     simple-multicast               existing
+224.0.1.116     spectralinkgw                  existing
+224.0.1.117     dieboldmcast                   existing
+224.0.1.118     tivoli-systems                 existing
+224.0.1.119     pq-lic-mcast                   existing
+224.0.1.120     hyperfeed                      existing
+224.0.1.121     pipesplatform                  existing
+224.0.1.122     liebdevmgmt-dm                 existing
+224.0.1.123     tribalvoice                    existing
+224.0.1.125     polycom-relay1                 existing
+224.0.1.126     infront-multi1                 existing
+224.0.1.127     xrx-device-disc                existing
+224.0.1.128     cnn                            existing
+224.0.1.129     ptp-primary                    existing
+224.0.1.130     ptp-alternate1                 existing
+224.0.1.131     ptp-alternate2                 existing
+224.0.1.132     ptp-alternate3                 existing
+224.0.1.133     procast                        existing
+224.0.1.134     3com-discp                     existing
+224.0.1.135     csmulticasting                 existing
+224.0.1.136     ts-mc-1                        existing
+224.0.1.137     make-source                    existing
+224.0.1.138     teleborsa                      existing
+224.0.1.139     sumaconfig                     existing
+224.0.1.140     capwap-acs                     proposed
+224.0.1.141     dhcp-servers                   existing
+224.0.1.142     cn-router-ll                   existing
+224.0.1.143     emwin                          existing
+224.0.1.144     alchemy-cluster                existing
+224.0.1.145     satcast-one                    existing
+224.0.1.146     satcast-two                    existing
+224.0.1.147     satcast-three                  existing
+224.0.1.148     intline                        existing
+224.0.1.149     8x8-multicast                  existing
+224.0.1.150     ramp-multicastplus             proposed
+224.0.1.151     intline-1                      proposed
+224.0.1.152     intline-2                      proposed
+224.0.1.153     intline-3                      proposed
+224.0.1.154     intline-4                      proposed
+224.0.1.155     intline-5                      proposed
+224.0.1.156     intline-6                      proposed
+224.0.1.157     intline-7                      proposed
+224.0.1.158     intline-8                      proposed
+224.0.1.159     intline-9                      proposed
+224.0.1.160     intline-10                     proposed
+224.0.1.161     intline-11                     proposed
+224.0.1.162     intline-12                     proposed
+224.0.1.163     intline-13                     proposed
+224.0.1.164     intline-14                     proposed
+224.0.1.165     intline-15                     proposed
+224.0.1.166     marratech-cc                   proposed
+224.0.1.167     ems-interdev                   proposed
+224.0.1.168     itb301                         proposed
+224.0.1.169     rtv-audio                      proposed
+224.0.1.170     rtv-video                      proposed
+224.0.1.171     havi-sim                       proposed
+224.0.1.172     nokia-cluster                  proposed
+224.0.1.173     host-request                   proposed
+224.0.1.174     host-announce                  proposed
+224.0.1.175     ptk-cluster                    proposed
+224.0.1.176     proxim-protocol                proposed
+224.0.1.177     gemtek-systems                 proposed
+224.0.1.178     ieee-iapp                      proposed
+224.0.1.179     ieee1451-discovery             proposed
+224.0.1.180     ieee1451-group-1               proposed
+224.0.1.181     ieee1451-group-2               proposed
+224.0.1.182     ieee1451-group-3               proposed
+224.0.1.183     ieee1451-group-4               proposed
+224.0.1.184     vfsdp                          proposed
+224.0.1.185     asap                           proposed
+224.0.1.186     sl-manet-routers               proposed
+224.0.1.187     coap                           proposed
+224.0.1.188     brsdp                          proposed
+224.0.1.189     amateur-radio-dmr              proposed
+224.0.1.190     core-rd                        proposed
+224.0.1.191     gaap                           proposed
+224.0.2.1       rwho                           existing
+224.0.2.2       sun-rpc                        existing
+224.0.2.3       epson-disc-set                 proposed
+224.0.2.4       all-c1222-nodes                proposed
+224.0.2.5       monitoring-discovery           proposed
+224.0.2.6       bitsend-mediastreams           proposed
+224.0.2.9       datv-streams                   proposed
+224.0.2.10      swapapp                        proposed
+224.0.2.11      lda-discovery-service          proposed
+224.0.2.12      cnp-hd-plc                     proposed
+224.0.2.13      bse                            proposed
+224.0.2.14      opc-discovery                  proposed
+224.0.2.18      vivoh-directory-1              proposed
+224.0.2.19      vivoh-directory-2              proposed
+224.0.2.27      pyblox                         proposed
+224.0.6.144     qdne                           proposed
+224.0.6.151     canon-device-ctrl              proposed
+224.0.6.152     ngg-publishing                 proposed
+224.0.8.0       cell-broadcast                 proposed
+224.0.23.0      echonet                        proposed
+224.0.23.1      ricoh-device-ctrl-1            proposed
+224.0.23.2      ricoh-device-ctrl-2            proposed
+224.0.23.11     spectratalk                    proposed
+224.0.23.12     knxnet-ip                      proposed
+224.0.23.13     tve-announce2                  proposed
+224.0.23.14     dvbservdisc                    proposed
+224.0.23.32     norman-mcmp                    proposed
+224.0.23.33     rrdp                           proposed
+224.0.23.34     af-na                          proposed
+224.0.23.35     af-opra-nbbo                   proposed
+224.0.23.36     af-opra-full                   proposed
+224.0.23.37     af-news                        proposed
+224.0.23.38     af-na-chi                      proposed
+224.0.23.39     af-opra-nbbo-chi               proposed
+224.0.23.40     af-opra-full-chi               proposed
+224.0.23.41     af-news-chi                    proposed
+224.0.23.42     control-for-ip-video           proposed
+224.0.23.43     acp-discovery                  proposed
+224.0.23.44     acp-management                 proposed
+224.0.23.45     acp-data                       proposed
+224.0.23.46     dof-multicast                  proposed
+224.0.23.47     af-dob-chi                     proposed
+224.0.23.48     af-opra-full2-chi              proposed
+224.0.23.49     af-dob                         proposed
+224.0.23.50     af-opra-full2                  proposed
+224.0.23.51     fairview                       proposed
+224.0.23.52     ice                            proposed
+224.0.23.53     mcp                            proposed
+224.0.23.54     servdiscovery                  proposed
+224.0.23.55     noaaport1                      proposed
+224.0.23.56     noaaport2                      proposed
+224.0.23.57     noaaport3                      proposed
+224.0.23.58     noaaport4                      proposed
+224.0.23.59     digacip7                       proposed
+224.0.23.60     atscsvcsig                     proposed
+224.0.23.61     safetynet-p                    proposed
+224.0.23.62     bluemoongamesmc                proposed
+224.0.23.63     iadt                           proposed
+224.0.23.158    vscp                           proposed
+224.0.23.159    lxi-event                      proposed
+224.0.23.160    solera-lmca                    proposed
+224.0.23.161    vbooster                       proposed
+224.0.23.162    cajo-discovery                 proposed
+224.0.23.163    intelliden                     proposed
+224.0.23.164    iceedcp                        proposed
+224.0.23.165    omasg                          proposed
+224.0.23.166    mediastream                    proposed
+224.0.23.167    systech-mcast                  proposed
+224.0.23.168    tricon-system-management       proposed
+224.0.23.169    mnet-discovery                 proposed
+224.0.23.170    ccnx                           proposed
+224.0.23.171    llafp                          proposed
+224.0.23.172    ufmp                           proposed
+224.0.23.173    philips-health-1               proposed
+224.0.23.174    philips-health-2               proposed
+224.0.23.175    qdp                            proposed
+224.0.23.176    calamp-wcp                     proposed
+224.0.23.177    aes-discovery                  proposed
+224.0.23.178    jdp                            proposed
+224.0.23.179    pixelpusher                    proposed
+224.0.23.180    network-metronome              proposed
+224.0.23.181    polaris-video-transport        proposed
+224.0.23.182    ami-discovery                  proposed
+224.1.0.38      dantz-2                        proposed
+224.2.127.254   sap                            existing
+</pre><a href="#appendix-C.1-1" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="ipv6-addresses">
+<section id="appendix-C.2">
+        <h3 id="name-ipv6-addresses">
+<a href="#appendix-C.2" class="section-number selfRef">C.2. </a><a href="#name-ipv6-addresses" class="section-name selfRef">IPv6 Addresses</a>
+        </h3>
+<p id="appendix-C.2-1">An "X" in an address stands for each scope that has a scope label.<a href="#appendix-C.2-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-C.2-2">
+<pre>
+Address         DNS Label                      Disposition
+--------------- ------------------------------ -----------
+FF01::1         all-nodes                      proposed
+FF01::1         all-systems                    alias
+FF01::2         all-routers                    matching
+FF01::FB        mdns                           matching
+FF02::1         all-nodes                      proposed
+FF02::1         all-systems                    alias
+FF02::2         all-routers                    matching
+FF02::4         dvmrp                          matching
+FF02::5         ospf-all                       matching
+FF02::6         ospf-dsig                      matching
+FF02::7         st-routers                     matching
+FF02::8         st-hosts                       matching
+FF02::9         ripng-routers                  proposed
+FF02::A         igrp-routers                   matching
+FF02::B         mobile-agents                  matching
+FF02::C         ssdp                           proposed
+FF02::D         pim-routers                    matching
+FF02::E         rsvp-encapsulation             matching
+FF02::F         upnp-link                      proposed
+FF02::10        bbf-access-nodes               proposed
+FF02::11        all-homenet-nodes              proposed
+FF02::12        vrrp                           matching
+FF02::13        all-grasp-neighbors            proposed
+FF02::14        nvo-bum                        proposed
+FF02::16        mldv2-routers                  proposed
+FF02::1A        all-rpl-nodes                  proposed
+FF02::6A        all-snoopers                   proposed
+FF02::6B        ptp-pdelay                     proposed
+FF02::6C        saratoga                       proposed
+FF02::6D        ll-manet-routers               proposed
+FF02::6E        igrs                           proposed
+FF02::6F        iadt                           proposed
+FF02::FB        mdns                           matching
+FF02::A1F7      all-v6-rift-routers            proposed
+FF02::1:1       link-name                      proposed
+FF02::1:2       dhcp-agents                    proposed
+FF02::1:3       llmnr                          proposed
+FF02::1:4       dtcp                           proposed
+FF02::1:5       afore-vdp                      proposed
+FF02::1:6       babel                          proposed
+FF02::1:7       dlep-discovery                 proposed
+FF05::2         all-routers                    matching
+FF05::FB        mdns                           matching
+FF05::1:3       dhcp-servers                   proposed
+FF05::1:5       sl-manet-routers               proposed
+FF0X::C         ssdp                           proposed
+FF0X::FA        matter                         proposed
+FF0X::FB        mdns                           matching
+FF0X::FC        all-mpl-forwarders             proposed
+FF0X::FD        coap                           proposed
+FF0X::FE        core-rd                        proposed
+FF0X::100       vmtp-mgr                       matching
+FF0X::101       ntp                            matching
+FF0X::102       sgi-dog                        matching
+FF0X::103       rwhod                          matching
+FF0X::104       vnp                            matching
+FF0X::105       aviator                        matching
+FF0X::106       nss                            matching
+FF0X::107       audionews                      matching
+FF0X::108       sub-nis                        matching
+FF0X::109       mtp                            matching
+FF0X::10A       ietf-1-low-audio               matching
+FF0X::10B       ietf-1-audio                   matching
+FF0X::10C       ietf-1-video                   matching
+FF0X::10D       ietf-2-low-audio               matching
+FF0X::10E       ietf-2-audio                   matching
+FF0X::10F       ietf-2-video                   matching
+FF0X::110       music-service                  matching
+FF0X::111       seanet-telemetry               matching
+FF0X::112       seanet-image                   matching
+FF0X::113       mloadd                         matching
+FF0X::114       experiment                     matching
+FF0X::115       dvmrp-mospf                    matching
+FF0X::116       svrloc                         matching
+FF0X::117       xingtv                         matching
+FF0X::118       microsoft-ds                   matching
+FF0X::119       nbc-pro                        matching
+FF0X::11A       nbc-pfn                        matching
+FF0X::11B       lmsc-calren-1                  matching
+FF0X::11C       lmsc-calren-2                  matching
+FF0X::11D       lmsc-calren-3                  matching
+FF0X::11E       lmsc-calren-4                  matching
+FF0X::11F       ampr-info                      matching
+FF0X::120       mtrace                         matching
+FF0X::121       rsvp-encap-1                   matching
+FF0X::122       rsvp-encap-2                   matching
+FF0X::123       svrloc-da                      matching
+FF0X::124       rln-server                     matching
+FF0X::125       proshare-mc                    matching
+FF0X::126       dantz                          proposed
+FF0X::127       cisco-rp-announce              matching
+FF0X::128       cisco-rp-discovery             matching
+FF0X::129       gatekeeper                     matching
+FF0X::12A       iberiagames                    matching
+FF0X::12B       x-display                      proposed
+FF0X::12C       dof-multicast                  proposed
+FF0X::12D       dvbservdisc                    proposed
+FF0X::12E       ricoh-device-ctrl-1            proposed
+FF0X::12F       ricoh-device-ctrl-2            proposed
+FF0X::130       upnp                           proposed
+FF0X::131       systech-mcast                  proposed
+FF0X::132       omasg                          proposed
+FF0X::133       asap                           proposed
+FF0X::134       unserding                      proposed
+FF0X::135       philips-health-1               proposed
+FF0X::136       philips-health-2               proposed
+FF0X::137       niagara                        proposed
+FF0X::138       lxi-event                      proposed
+FF0X::139       lancom-discover                proposed
+FF0X::13A       alljoyn                        proposed
+FF0X::13B       gnunet                         proposed
+FF0X::13C       fos4xdevices                   proposed
+FF0X::13D       usnames-net-mc                 proposed
+FF0X::13E       hp-msm-discover                proposed
+FF0X::13F       sanyo-denki                    proposed
+FF0X::150       an-adj-disc                    proposed
+FF0X::151       canon-device-ctrl              proposed
+FF0X::152       tinymessage                    proposed
+FF0X::153       zigbee-nan-ds                  proposed
+FF0X::154       zigbee-nan-di                  proposed
+FF0X::155       jini-announcement              matching
+FF0X::156       jini-request                   matching
+FF0X::157       hbmdevices                     proposed
+FF0X::158       all-ocf-nodes                  proposed
+FF0X::159       crestron-discovery             proposed
+FF0X::15A       maas                           proposed
+FF0X::15B       swapapp                        proposed
+FF0X::15C       gluon-mesh-vxlan               proposed
+FF0X::15D       all-fhcd-nodes                 proposed
+FF0X::15E       cnp-hd-plc                     proposed
+FF0X::15F       ufmp                           proposed
+FF0X::170       nix-caches                     proposed
+FF0X::171       gnodes                         proposed
+FF0X::172       sentrypeer                     proposed
+FF0X::173       eggshell                       proposed
+FF0X::174       iot42                          proposed
+FF0X::175       sip                            matching
+FF0X::176       hdhomerun-discovery            proposed
+FF0X::177       mbms-sach                      proposed
+FF0X::178       ifd-service                    proposed
+FF0X::179       gaap                           proposed
+FF0X::17A       xcolink-discovery              proposed
+FF0X::181       ptp-primary                    matching
+FF0X::182       ptp-alternate1                 matching
+FF0X::183       ptp-alternate2                 matching
+FF0X::184       ptp-alternate3                 matching
+FF0X::18C       capwap-acs                     proposed
+FF0X::201       rwho                           matching
+FF0X::202       sun-rpc                        matching
+FF0X::204       all-c1222-nodes                proposed
+FF0X::205       hexabus                        proposed
+FF0X::206       multicast-chat                 proposed
+FF0X::300       mbus                           proposed
+FF0X::400       cell-broadcast                 proposed
+FF0X::3486      ifsf-heartbeat                 proposed
+FF0X::BAC0      bacnet                         proposed
+FF0X::2:7FFE    sap                            matching
+</pre><a href="#appendix-C.2-2" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="checker">
+<section id="appendix-D">
+      <h2 id="name-example-label-checker">
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-example-label-checker" class="section-name selfRef">Example Label Checker</a>
+      </h2>
+<p id="appendix-D-1">This appendix is not normative.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-D-2">The following script, written in Python 3 using only its standard library,
+checks a label proposed for a new assignment. It retrieves the current
+contents of <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> and <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span>, including the scopes, and
+applies the rules for syntax and uniqueness in <a href="#labels" class="auto internal xref">Section 4</a>. It uses the DNS
+to find out whether a label for an IPv4 address matches an existing name in
+MCAST.NET.<a href="#appendix-D-2" class="pilcrow">¶</a></p>
+<p id="appendix-D-3">The script reads labels from the "DNS Label" column described in
+<a href="#iana-labels" class="auto internal xref">Section 9.1</a>. Until the registries have that column, labels can be read
+from a file instead.<a href="#appendix-D-3" class="pilcrow">¶</a></p>
+<p id="appendix-D-4">Some of the requirements call for judgement and are not checked: whether a
+label is recognisable, whether it is misleading, and whether addresses that
+share a label were assigned for the same purpose. The script prints a note
+if a label is also used in the other address family. It also has no way of
+knowing about labels of assignments that have been removed.<a href="#appendix-D-4" class="pilcrow">¶</a></p>
+<div class="breakable lang-python sourcecode" id="appendix-D-5">
+<pre>&lt;CODE BEGINS&gt; file "check-label.py"
+
+#!/usr/bin/env python3
+#
+# Check a DNS label proposed for a new multicast address assignment
+# against the rules in draft-jabley-multicast-ptr, using the current
+# contents of the IANA registries.
+#
+# usage: check-label.py [-l labels.csv] address label
+#
+# The address is written as in the registry, e.g. 224.0.1.1 or
+# FF0X::101. The -l option names a file with "Address", "DNS Label"
+# and "Alias" columns, for addresses with no label in the registry.
+
+import argparse
+import csv
+import ipaddress
+import re
+import socket
+import sys
+import urllib.request
+
+IANA = "https://www.iana.org/assignments/"
+# 10 is for SSM, and 13 is for relative addresses
+IPV4 = ["multicast-addresses/multicast-addresses-%d" % n
+        for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12)]
+IPV6 = ["ipv6-multicast-addresses/" + name for name in
+        ("node-local", "link-local", "site-local", "variable")]
+SCOPES = "ipv6-multicast-addresses/ipv6-scope"
+SKIP = re.compile(r"unassigned|reserved|deprecated|variable scope"
+                  r"|.*\((reserved|deprecated)", re.I)
+
+
+def rows(name):
+    with urllib.request.urlopen(IANA + name + ".csv") as f:
+        return list(csv.DictReader(f.read().decode().splitlines()))
+
+
+def parse(text):
+    # return (scope, address); scope is "" for IPv4, "X" for variable
+    text = text.strip().upper()
+    if ":" not in text:
+        ip = ipaddress.IPv4Address(text)
+        if not ip.is_multicast:
+            raise ValueError("%s is not a multicast address" % text)
+        return "", int(ip)
+    m = re.fullmatch("FF0([0-9A-FX])(:.*)", text)
+    if not m:
+        raise ValueError("%s is not FF00::/12 or FF0X::" % text)
+    return m[1], int(ipaddress.IPv6Address("FF00" + m[2]))
+
+
+def known_labels(extra):
+    # return {address: (text, [address label, alias label, ...])}
+    known, missing = {}, []
+    for row in [r for name in IPV4 + IPV6 for r in rows(name)]:
+        text = row["Address(es)"]
+        if re.search("[-/]", text) or SKIP.match(row["Description"]):
+            continue
+        key = parse(text)
+        labels = (row.get("DNS Label") or "").lower().split()
+        labels = labels or extra.get(key, [])
+        if labels:
+            known[key] = (text, labels)
+        else:
+            missing.append(text)
+    return known, missing
+
+
+def in_mcast_net(label):
+    try:
+        found = socket.getaddrinfo(label + ".mcast.net.", None,
+                                   socket.AF_INET)
+    except socket.gaierror:
+        # make sure that this is not because the DNS is unavailable
+        if label == "ntp" or not in_mcast_net("ntp"):
+            sys.exit("cannot look up names in MCAST.NET")
+        return set()
+    return {int(ipaddress.IPv4Address(f[4][0])) for f in found}
+
+
+def check(address, label, known, scopes):
+    # yield a description of each rule that is broken
+    scope, ip = address
+    if not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", label):
+        yield "not 1 to 63 letters, digits and interior hyphens"
+        return
+    if label[2:4] == "--":
+        yield "hyphens in both the third and fourth positions"
+    if address in known and known[address][1][0] != label:
+        yield "the address has the label " + known[address][1][0]
+    if not scope:
+        if label in scopes:
+            yield "the same as a scope label"
+        if ip not in (in_mcast_net(label) or {ip}):
+            yield "used in MCAST.NET for a different address"
+    for (other_scope, other_ip), (text, labels) in known.items():
+        if (other_scope, other_ip) == address:
+            continue
+        if other_scope != scope and (
+                "X" not in (scope, other_scope)
+                or "" in (scope, other_scope)):
+            continue  # different address families or fixed scopes
+        if other_ip != ip and label in labels:
+            yield "already used for " + text
+        if other_ip == ip and label != labels[0]:
+            yield "%s is the same address, with the label %s" % (
+                text, labels[0])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("-l", metavar="labels.csv")
+    ap.add_argument("address", type=parse)
+    ap.add_argument("label", type=str.lower)
+    args = ap.parse_args()
+
+    extra = {}
+    if args.l:
+        with open(args.l, newline="") as f:
+            for r in csv.DictReader(f):
+                labels = r["DNS Label"] + " " + r["Alias"]
+                extra[parse(r["Address"])] = labels.lower().split()
+    known, missing = known_labels(extra)
+    scopes = {(r.get("DNS Label") or r["Name"].replace(" scope", ""))
+              .lower() for r in rows(SCOPES)
+              if r["Name"].endswith(" scope")}
+
+    if missing:
+        print("warning: no label known for", ", ".join(missing))
+    for text, labels in known.values():
+        if args.label in labels and \
+                (":" in text) != bool(args.address[0]):
+            print("note: also used for %s, which should have the "
+                  "same purpose" % text)
+    problems = list(check(args.address, args.label, known, scopes))
+    for problem in problems:
+        print("not acceptable:", problem)
+    if not problems:
+        print("acceptable")
+    return bool(problems)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+&lt;CODE ENDS&gt;</pre><a href="#appendix-D-5" class="pilcrow">¶</a>
+</div>
+<p id="appendix-D-6">For example, using the labels in <a href="#initial" class="auto internal xref">Appendix C</a>, the label
+"babel" can be used for a new site-local address, but not for a
+variable-scope address:<a href="#appendix-D-6" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-D-7">
+<pre>
+$ check-label.py -l proposed-labels.csv FF05::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+acceptable
+$ check-label.py -l proposed-labels.csv FF0X::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+not acceptable: already used for FF02:0:0:0:0:0:1:6
+</pre><a href="#appendix-D-7" class="pilcrow">¶</a>
+</div>
 </section>
 </div>
 <div id="change-history">
-<section id="appendix-D">
+<section id="appendix-E">
       <h2 id="name-change-history">
-<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
+<a href="#appendix-E" class="section-number selfRef">Appendix E. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
       </h2>
-<p id="appendix-D-1">This section is intended to be removed before publication.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-E-1">This section is intended to be removed before publication.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
 <div id="draft-jabley-multicast-ptr-01">
-<section id="appendix-D.1">
+<section id="appendix-E.1">
         <h3 id="name-draft-jabley-multicast-ptr-">
-<a href="#appendix-D.1" class="section-number selfRef">D.1. </a><a href="#name-draft-jabley-multicast-ptr-" class="section-name selfRef">draft-jabley-multicast-ptr-01</a>
+<a href="#appendix-E.1" class="section-number selfRef">E.1. </a><a href="#name-draft-jabley-multicast-ptr-" class="section-name selfRef">draft-jabley-multicast-ptr-01</a>
         </h3>
-<p id="appendix-D.1-1">Changed the title, which was "DNS Reverse Mapping for Multicast
-Addresses", and rewrote most of the text to make it shorter.<a href="#appendix-D.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-2">Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
+<p id="appendix-E.1-1">Changed the title, which was "DNS Reverse Mapping for Multicast
+Addresses", and rewrote most of the text to make it shorter.<a href="#appendix-E.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-2">Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
 and MCAST6.ARPA is no longer proposed. Names in MCAST.NET now continue
 to resolve by means of a DNAME record, and those that do not correspond
-to a label in the registry are preserved.<a href="#appendix-D.1-2" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-3">The IPv6 multicast scope registry that this document proposed was created
+to a label in the registry are preserved.<a href="#appendix-E.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-3">The rules for names now use the key words in BCP 14.<a href="#appendix-E.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-4">The IPv6 multicast scope registry that this document proposed was created
 by RFC 7346 in 2014, so this document now adds a column to it. Scope
-labels follow the names in that registry.<a href="#appendix-D.1-3" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-4">Specified which registrations have names, and that ranges do not. Added
+labels follow the names in that registry.<a href="#appendix-E.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-5">Specified which registrations have names, and that ranges do not. Added
 rules for the syntax, uniqueness and choice of labels, which had been left
 to the discretion of the IANA. The all-systems and all-nodes addresses have
-aliases, but no others do. Added a pointer to a list of proposed labels
-for existing assignments.<a href="#appendix-D.1-4" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-5">Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
+aliases, but no others do.<a href="#appendix-E.1-5" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-6">Added a list of labels for existing assignments. Those that are not already
+in use are suggestions, and the choice is left to the IANA.<a href="#appendix-E.1-6" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-7">Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for
-a new domain under ARPA.<a href="#appendix-D.1-5" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-6">Added Operational Considerations, Security Considerations with some
+a new domain under ARPA.<a href="#appendix-E.1-7" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-8">Added a script that checks a proposed label against the rules.<a href="#appendix-E.1-8" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-9">Added Operational Considerations, Security Considerations with some
 content, a design rationale and a description of the current state of the
-DNS.<a href="#appendix-D.1-6" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-7">Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.<a href="#appendix-D.1-7" class="pilcrow">¶</a></p>
+DNS.<a href="#appendix-E.1-9" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-10">Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.<a href="#appendix-E.1-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="acknowledgments">
-<section id="appendix-E">
+<section id="appendix-F">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-E-1">This document follows <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span>, which made names
-in the DNS a mandatory part of some IPv4 multicast address assignments,
-and left reverse mapping for IPv6 to a separate document.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
-<p id="appendix-E-2">This document was prepared with the help of two AI tools. Claude Code
+<p id="appendix-F-1">This document follows earlier work in the MBONED working group by Peter
+Koch and Leo Vegoda, which proposed the MCAST.ARPA domain, and would have
+made names in the DNS a mandatory part of some IPv4 multicast address
+assignments.<a href="#appendix-F-1" class="pilcrow">¶</a></p>
+<p id="appendix-F-2">This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.6, Anthropic) was used to explore ideas, to research prior
 work, to check statements about other documents and IANA registries, and
 to check the document for internal consistency. Lumo (Lumo Max 2.0,
 Proton) was used for an independent review of the document before
-submission. The text was written and edited by the authors and by both
+submission. The text and example code were written and edited by the authors and by both
 tools, and it is difficult to assess precisely how much each contributed.
-The authors reviewed the final text and are responsible for its content.<a href="#appendix-E-2" class="pilcrow">¶</a></p>
+The authors reviewed the final text and are responsible for its content.<a href="#appendix-F-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-F">
+<section id="appendix-G">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
@@ -2221,7 +2990,6 @@ The authors reviewed the final text and are responsible for its content.<a href=
 </address>
 <address class="vcard">
         <div dir="auto" class="left"><span class="fn nameRole">Tim Wicinski</span></div>
-<div dir="auto" class="left"><span class="org">Cox Communications</span></div>
 <div class="email">
 <span>Email:</span>
 <a href="mailto:tjw.ietf@gmail.com" class="email">tjw.ietf@gmail.com</a>
