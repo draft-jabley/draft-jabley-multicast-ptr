@@ -37,6 +37,13 @@ The "Source" column says where each label came from:
 * "description": the description in the registry, converted mechanically
 * "adjusted": chosen by hand
 
+The tables in the draft are made from the list by
+[labels/make-appendix.py](labels/make-appendix.py), which has to be run
+again if the list changes.
+
+[labels/check-label.py](labels/check-label.py) checks a label proposed for
+a new assignment, and is included in the draft as an example.
+
 ## Contributing
 
 See the

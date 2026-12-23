@@ -32,7 +32,6 @@ author:
     email: jabley@cloudflare.com
  -
     fullname: Tim Wicinski
-    organization: Cox Communications
     email: tjw.ietf@gmail.com
  -
     fullname: Peter Koch
@@ -97,6 +96,8 @@ resolve, as described in {{mcast-net}}.
 
 # Conventions and Definitions
 
+{::boilerplate bcp14-tagged}
+
 This document uses DNS terminology as defined in {{?RFC9499}}. Domain
 names that appear in the text without a trailing dot are fully
 qualified.
@@ -125,11 +126,11 @@ Variable-scope address:
 
 # Which Addresses Have Names {#eligible}
 
-Each assigned address has an address label, and has a name constructed
-from it as described in {{naming}}, with the exceptions below.
+Each assigned address MUST have an address label, and has a name
+constructed from it as described in {{naming}}, with the exceptions below.
 
-The following have no address label, and no name as a result of this
-document:
+The following MUST NOT have an address label, and have no name as a result
+of this document:
 
 - registrations of more than one address, whether written as a range or
   as a prefix;
@@ -151,37 +152,42 @@ document:
 
 ## Syntax
 
-An address label is between 1 and 63 characters long, and consists only
-of ASCII letters, digits and hyphens. It neither begins nor ends with a
-hyphen, following the syntax for host names in {{!RFC1123}}, and does not
+An address label MUST be between 1 and 63 characters long, and MUST consist
+only of ASCII letters, digits and hyphens. It MUST NOT begin or end with a
+hyphen, following the syntax for host names in {{!RFC1123}}, and MUST NOT
 have hyphens in both the third and fourth positions, since such labels
 are reserved by {{!RFC5890}}. Address labels are compared without regard
 to case.
 
 ## Uniqueness
 
-An IPv4 address label is unique among all the registries in
-{{IANA-IPV4}}. It is not the same as any scope label, since IPv4 names and
-scope labels appear at the same level in MCAST.ARPA, and it does not match
-an existing name in MCAST.NET that is used for a different address.
+An IPv4 address label MUST be unique among all the registries in
+{{IANA-IPV4}}. It MUST NOT be the same as any scope label, since IPv4 names
+and scope labels appear at the same level in MCAST.ARPA. If it matches an
+existing name in MCAST.NET, that name MUST already have the address
+concerned.
 
-An IPv6 address label is unique within each scope. The label of a
-variable-scope address is used in every scope, and so must differ from
-the label of every other variable-scope address and of every fixed-scope
-address. Fixed-scope addresses with different scopes may share a label.
+An IPv6 address label MUST be unique within each scope. The label of a
+variable-scope address is used in every scope, and so MUST differ from
+the label of every other variable-scope address and, except as described
+below, of every fixed-scope address. Fixed-scope addresses with different
+scopes MAY share a label.
 
 If a fixed-scope address and a variable-scope address are the same address
 once the scope of the former is substituted for the "X" in the latter,
-the two registrations have the same address label.
+the two registrations MUST have the same address label.
 
 Where IPv4 and IPv6 addresses have been assigned for the same purpose,
-they should have the same address label. The exceptions are described in
+they SHOULD have the same address label. The exceptions are described in
 {{aliases}}.
+
+A program that checks a proposed label against these rules is included in
+{{checker}}.
 
 ## Choosing a Label {#choosing}
 
-An applicant for a multicast address proposes an address label as part
-of the application. The label should be recognisable to somebody who
+An applicant for a multicast address SHOULD propose an address label as
+part of the application. The label SHOULD be recognisable to somebody who
 knows the protocol or application concerned, but not the address. If the
 applicant proposes no label, or one that does not meet the requirements
 of this section, the IANA chooses one in consultation with the
@@ -189,16 +195,16 @@ designated expert.
 
 The designated expert checks that the label is not misleading. A label
 that suggests an association with an unrelated protocol, product or
-organisation should be refused.
+organisation SHOULD be refused.
 
 Some addresses are assigned by Standards Action or IESG Approval rather
-than by Expert Review. A document that requests an assignment should
+than by Expert Review. A document that requests such an assignment MUST
 include the address label in its request. In the absence of a designated
 expert, those checks are part of the review of the document.
 
-An address label should not be changed once it has been published, since
+An address label SHOULD NOT be changed once it has been published, since
 names constructed from it may have been copied into configuration. When an
-assignment is removed, its label should not be used for a different
+assignment is removed, its label MUST NOT be used for a different
 purpose for at least a year. This is the same as the period in {{Section
 12.2 of !RFC5771}} for addresses returned when a temporary assignment
 ends.
@@ -222,23 +228,22 @@ The requirements for syntax and uniqueness in this section apply to alias
 labels as they do to address labels.
 
 Alias labels exist only to accommodate current practice when the registries
-are first populated with labels. No others are to be assigned. A new
-assignment has one label.
+are first populated with labels. Others MUST NOT be assigned.
 
 # Naming Scheme {#naming}
 
 ## IPv4 Multicast Addresses
 
 The name of an IPv4 assigned address is its address label followed by
-MCAST.ARPA. An A record at that name contains the address, and a PTR
-record for the address contains the name.
+MCAST.ARPA. There MUST be one A record at that name, containing the
+address, and one PTR record for the address, containing the name.
 
 ## IPv6 Multicast Addresses {#naming6}
 
 The name of an IPv6 assigned address is its address label, followed by
-the scope label for its scope, followed by MCAST.ARPA. An AAAA record at
-that name contains the address, and a PTR record for the address contains
-the name.
+the scope label for its scope, followed by MCAST.ARPA. There MUST be one
+AAAA record at that name, containing the address, and one PTR record for
+the address, containing the name.
 
 A variable-scope address has one name for each scope that has a scope
 label, since addresses that differ only in their scope identify different
@@ -249,26 +254,26 @@ Scope labels are specified in {{scope-labels}}.
 ## Names Constructed from Alias Labels {#alias-names}
 
 An alias label is used to construct a name in the same way as an address
-label. The A or AAAA record at that name contains the same address. There
-is no PTR record whose target is a name constructed from an alias label,
-so each address maps to exactly one name.
+label. There MUST be one A or AAAA record at that name, containing the same
+address. A name constructed from an alias label MUST NOT be the target of
+a PTR record, so each address maps to exactly one name.
 
 ## Existing Names in MCAST.NET {#mcast-net}
 
 Names in MCAST.NET have been in use for many years, and appear in
 software, configuration and specifications. For example, SIP user agents
 can register using the name "sip.mcast.net" ({{Section 10.2.6 of
-?RFC3261}}). These names continue to resolve, by means of a DNAME record
+?RFC3261}}). These names MUST continue to resolve, by means of a DNAME record
 {{!RFC6672}} at MCAST.NET whose target is MCAST.ARPA. Software that does
 not understand DNAME records is given a CNAME record that has been
 synthesised from it.
 
 For this to work, every name beneath MCAST.NET needs a counterpart in
-MCAST.ARPA. Any that do not correspond to a label in the registry are also
-published in MCAST.ARPA, with the same records, but no new names of that
-kind are added.
+MCAST.ARPA. Any that do not correspond to a label in the registry MUST also
+be published in MCAST.ARPA, with the same records, but new names of that
+kind MUST NOT be added.
 
-New uses of names in MCAST.NET are discouraged. This document does not
+New uses of names in MCAST.NET are NOT RECOMMENDED. This document does not
 specify a date after which they will stop working.
 
 # Examples {#examples}
@@ -383,22 +388,23 @@ add a corresponding field to its application forms. The column is empty
 for registrations that have no address label. Where there is also an alias
 label, it follows the address label in the same column.
 
-The IANA is requested to choose address labels for existing assigned
-addresses in consultation with the designated experts, as follows:
+The IANA is requested to populate the new column for existing assigned
+addresses, as follows:
 
 1. If the address already has a PTR record whose target is a name in
    MCAST.NET, use the first label of that name, provided that it meets
    the requirements of {{labels}}.
 
-2. Otherwise, derive a label from the description in the registry. A
-   description that is not a valid label can often be made into one by
-   replacing each sequence of other characters with a hyphen. Shorten or
-   adjust the result where that makes for a better label, or where it is
-   needed to make the label unique.
+2. Otherwise, choose a label that meets those requirements. The choice is
+   at the discretion of the IANA, which may consult the designated experts.
 
-There is no need to contact the registrants of existing assignments
-first. The IANA is also requested to add the alias labels listed in
-{{aliases}}. A proposed set of labels is described in {{proposed}}.
+3. Add the alias labels listed in {{aliases}}.
+
+{{initial}} lists the existing labels, and suggests labels for the
+remaining addresses. The suggestions are intended to save the IANA some
+work. They are no more than suggestions, and the IANA is free to choose
+different labels. There is no need to contact the registrants of existing
+assignments first.
 
 ## Scope Labels {#scope-labels}
 
@@ -418,8 +424,8 @@ column is empty for scopes that are reserved or unassigned.
 | E     | Global scope             | global             |
 {: title="Scope Labels"}
 
-A document that assigns a new scope must also specify a scope label for
-it, which must be unique in the registry, follow the same syntax as an
+A document that assigns a new scope MUST also specify a scope label for
+it, which MUST be unique in the registry, follow the same syntax as an
 address label, and differ from every IPv4 address label and alias label.
 
 ## The MCAST.ARPA Domain {#mcast-arpa}
@@ -578,15 +584,93 @@ no PTR record were 224.0.0.102 (HSRP), 224.0.0.111 (Babel), 224.0.0.252
 The name F.F.IP6.ARPA did not exist, and so there was no reverse mapping
 for any IPv6 multicast address.
 
-# Proposed Labels for Existing Assignments {#proposed}
+# Initial Address Labels {#initial}
 
-This section is intended to be removed before publication.
+This appendix is not normative.
 
-A proposed address label for each existing assigned address, chosen
-according to {{iana-labels}}, can be found in the "labels" directory of
-<https://github.com/draft-jabley/draft-jabley-multicast-ptr>.
-The list is intended to show that the request is practical and to save the
-IANA some work. Comments on it are welcome, especially from registrants.
+It lists a label for each address that was an assigned address on 23
+December 2026, for use by the IANA as described in {{iana-labels}}. The
+disposition of each label is one of the following:
+
+existing:
+: The address already has this name in MCAST.NET.
+
+matching:
+: The label is suggested because it is the existing label of the IPv4
+  address that was assigned for the same purpose.
+
+proposed:
+: The label is a suggestion, based on the description of the assignment in
+  the registry.
+
+alias:
+: The label is an alias label, specified in {{aliases}}.
+
+In two cases an existing name could not be used. The name "iapp.mcast.net"
+has both 224.0.1.65 and 224.0.1.76 as addresses, and those are separate
+assignments, so a different label is suggested for the second. The name
+"dantz.mcast.net" has the address 224.0.1.38, which is unassigned, and so
+a different label is suggested for 224.1.0.38, which is the address that
+the registry describes as "dantz".
+
+The list is also available as a CSV file, with the description of each
+assignment, in the "labels" directory of
+<https://github.com/draft-jabley/draft-jabley-multicast-ptr>. Comments on
+it are welcome, especially from registrants. This paragraph is intended to
+be removed before publication.
+
+## IPv4 Addresses
+
+~~~
+{::include labels/initial-ipv4.table}
+~~~
+
+## IPv6 Addresses
+
+An "X" in an address stands for each scope that has a scope label.
+
+~~~
+{::include labels/initial-ipv6.table}
+~~~
+
+# Example Label Checker {#checker}
+
+This appendix is not normative.
+
+The following script, written in Python 3 using only its standard library,
+checks a label proposed for a new assignment. It retrieves the current
+contents of {{IANA-IPV4}} and {{IANA-IPV6}}, including the scopes, and
+applies the rules for syntax and uniqueness in {{labels}}. It uses the DNS
+to find out whether a label for an IPv4 address matches an existing name in
+MCAST.NET.
+
+The script reads labels from the "DNS Label" column described in
+{{iana-labels}}. Until the registries have that column, labels can be read
+from a file instead.
+
+Some of the requirements call for judgement and are not checked: whether a
+label is recognisable, whether it is misleading, and whether addresses that
+share a label were assigned for the same purpose. The script prints a note
+if a label is also used in the other address family. It also has no way of
+knowing about labels of assignments that have been removed.
+
+~~~ python
+{::include labels/check-label.py}
+~~~
+{: sourcecode-markers="true" sourcecode-name="check-label.py"}
+
+For example, using the labels in {{initial}}, the label
+"babel" can be used for a new site-local address, but not for a
+variable-scope address:
+
+~~~
+$ check-label.py -l proposed-labels.csv FF05::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+acceptable
+$ check-label.py -l proposed-labels.csv FF0X::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+not acceptable: already used for FF02:0:0:0:0:0:1:6
+~~~
 
 # Change History
 
@@ -602,6 +686,8 @@ and MCAST6.ARPA is no longer proposed. Names in MCAST.NET now continue
 to resolve by means of a DNAME record, and those that do not correspond
 to a label in the registry are preserved.
 
+The rules for names now use the key words in BCP 14.
+
 The IPv6 multicast scope registry that this document proposed was created
 by RFC 7346 in 2014, so this document now adds a column to it. Scope
 labels follow the names in that registry.
@@ -609,12 +695,16 @@ labels follow the names in that registry.
 Specified which registrations have names, and that ranges do not. Added
 rules for the syntax, uniqueness and choice of labels, which had been left
 to the discretion of the IANA. The all-systems and all-nodes addresses have
-aliases, but no others do. Added a pointer to a list of proposed labels
-for existing assignments.
+aliases, but no others do.
+
+Added a list of labels for existing assignments. Those that are not already
+in use are suggestions, and the choice is left to the IANA.
 
 Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for
 a new domain under ARPA.
+
+Added a script that checks a proposed label against the rules.
 
 Added Operational Considerations, Security Considerations with some
 content, a design rationale and a description of the current state of the
@@ -635,6 +725,6 @@ This document was prepared with the help of two AI tools. Claude Code
 work, to check statements about other documents and IANA registries, and
 to check the document for internal consistency. Lumo (Lumo Max 2.0,
 Proton) was used for an independent review of the document before
-submission. The text was written and edited by the authors and by both
+submission. The text and example code were written and edited by the authors and by both
 tools, and it is difficult to assess precisely how much each contributed.
 The authors reviewed the final text and are responsible for its content.
