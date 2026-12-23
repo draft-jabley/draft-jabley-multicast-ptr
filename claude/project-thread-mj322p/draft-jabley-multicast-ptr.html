@@ -1302,18 +1302,21 @@ This document updates RFC 3307, RFC 5771 and RFC 7346.<a href="#section-abstract
             <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-proposed-labels-for-existin" class="internal xref">Proposed Labels for Existing Assignments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-example-label-checker" class="internal xref">Example Label Checker</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref">Appendix E</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1">
-                <p id="section-toc.1-1.14.2.1.1"><a href="#appendix-D.1" class="auto internal xref">D.1</a>.  <a href="#name-draft-jabley-multicast-ptr-" class="internal xref">draft-jabley-multicast-ptr-01</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
+                <p id="section-toc.1-1.15.2.1.1"><a href="#appendix-E.1" class="auto internal xref">E.1</a>.  <a href="#name-draft-jabley-multicast-ptr-" class="internal xref">draft-jabley-multicast-ptr-01</a></p>
 </li>
             </ul>
 </li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
-</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
-            <p id="section-toc.1-1.16.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.16.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
+            <p id="section-toc.1-1.17.1"><a href="#appendix-G" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1454,8 +1457,9 @@ to case.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
         </h3>
 <p id="section-4.2-1">An IPv4 address label <span class="bcp14">MUST</span> be unique among all the registries in
 <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span>. It <span class="bcp14">MUST NOT</span> be the same as any scope label, since IPv4 names
-and scope labels appear at the same level in MCAST.ARPA, and <span class="bcp14">MUST NOT</span> match
-an existing name in MCAST.NET that is used for a different address.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+and scope labels appear at the same level in MCAST.ARPA. If it matches an
+existing name in MCAST.NET, that name <span class="bcp14">MUST</span> already have the address
+concerned.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.2-2">An IPv6 address label <span class="bcp14">MUST</span> be unique within each scope. The label of a
 variable-scope address is used in every scope, and so <span class="bcp14">MUST</span> differ from
 the label of every other variable-scope address and, except as described
@@ -1467,6 +1471,8 @@ the two registrations <span class="bcp14">MUST</span> have the same address labe
 <p id="section-4.2-4">Where IPv4 and IPv6 addresses have been assigned for the same purpose,
 they <span class="bcp14">SHOULD</span> have the same address label. The exceptions are described in
 <a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
+<p id="section-4.2-5">A program that checks a proposed label against these rules is included in
+<a href="#checker" class="auto internal xref">Appendix D</a>.<a href="#section-4.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="choosing">
@@ -2163,64 +2169,249 @@ The list is intended to show that the request is practical and to save the
 IANA some work. Comments on it are welcome, especially from registrants.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="change-history">
+<div id="checker">
 <section id="appendix-D">
-      <h2 id="name-change-history">
-<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
+      <h2 id="name-example-label-checker">
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-example-label-checker" class="section-name selfRef">Example Label Checker</a>
       </h2>
-<p id="appendix-D-1">This section is intended to be removed before publication.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-D-1">This appendix is not normative.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-D-2">The following script, written in Python 3 using only its standard library,
+checks a label proposed for a new assignment. It retrieves the current
+contents of <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> and <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span>, including the scopes, and
+applies the rules for syntax and uniqueness in <a href="#labels" class="auto internal xref">Section 4</a>. It uses the DNS
+to find out whether a label for an IPv4 address matches an existing name in
+MCAST.NET.<a href="#appendix-D-2" class="pilcrow">¶</a></p>
+<p id="appendix-D-3">The script reads labels from the "DNS Label" column described in
+<a href="#iana-labels" class="auto internal xref">Section 9.1</a>. Until the registries have that column, labels can be read
+from a file instead.<a href="#appendix-D-3" class="pilcrow">¶</a></p>
+<p id="appendix-D-4">Some of the requirements call for judgement and are not checked: whether a
+label is recognisable, whether it is misleading, and whether addresses that
+share a label were assigned for the same purpose. The script prints a note
+if a label is also used in the other address family. It also has no way of
+knowing about labels of assignments that have been removed.<a href="#appendix-D-4" class="pilcrow">¶</a></p>
+<div class="breakable lang-python sourcecode" id="appendix-D-5">
+<pre>&lt;CODE BEGINS&gt; file "check-label.py"
+
+#!/usr/bin/env python3
+#
+# Check a DNS label proposed for a new multicast address assignment
+# against the rules in draft-jabley-multicast-ptr, using the current
+# contents of the IANA registries.
+#
+# usage: check-label.py [-l labels.csv] address label
+#
+# The address is written as in the registry, e.g. 224.0.1.1 or
+# FF0X::101. The -l option names a file with "Address", "DNS Label"
+# and "Alias" columns, for addresses with no label in the registry.
+
+import argparse
+import csv
+import ipaddress
+import re
+import socket
+import sys
+import urllib.request
+
+IANA = "https://www.iana.org/assignments/"
+# 10 is for SSM, and 13 is for relative addresses
+IPV4 = ["multicast-addresses/multicast-addresses-%d" % n
+        for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12)]
+IPV6 = ["ipv6-multicast-addresses/" + name for name in
+        ("node-local", "link-local", "site-local", "variable")]
+SCOPES = "ipv6-multicast-addresses/ipv6-scope"
+SKIP = re.compile(r"unassigned|reserved|deprecated|variable scope"
+                  r"|.*\((reserved|deprecated)", re.I)
+
+
+def rows(name):
+    with urllib.request.urlopen(IANA + name + ".csv") as f:
+        return list(csv.DictReader(f.read().decode().splitlines()))
+
+
+def parse(text):
+    # return (scope, address); scope is "" for IPv4, "X" for variable
+    text = text.strip().upper()
+    if ":" not in text:
+        ip = ipaddress.IPv4Address(text)
+        if not ip.is_multicast:
+            raise ValueError("%s is not a multicast address" % text)
+        return "", int(ip)
+    m = re.fullmatch("FF0([0-9A-FX])(:.*)", text)
+    if not m:
+        raise ValueError("%s is not FF00::/12 or FF0X::" % text)
+    return m[1], int(ipaddress.IPv6Address("FF00" + m[2]))
+
+
+def known_labels(extra):
+    # return {address: (text, [address label, alias label, ...])}
+    known, missing = {}, []
+    for row in [r for name in IPV4 + IPV6 for r in rows(name)]:
+        text = row["Address(es)"]
+        if re.search("[-/]", text) or SKIP.match(row["Description"]):
+            continue
+        key = parse(text)
+        labels = (row.get("DNS Label") or "").lower().split()
+        labels = labels or extra.get(key, [])
+        if labels:
+            known[key] = (text, labels)
+        else:
+            missing.append(text)
+    return known, missing
+
+
+def in_mcast_net(label):
+    try:
+        found = socket.getaddrinfo(label + ".mcast.net.", None,
+                                   socket.AF_INET)
+    except socket.gaierror as e:
+        if e.errno in (socket.EAI_NONAME,
+                       getattr(socket, "EAI_NODATA", None)):
+            return set()
+        raise
+    return {int(ipaddress.IPv4Address(f[4][0])) for f in found}
+
+
+def check(address, label, known, scopes):
+    # yield a description of each rule that is broken
+    scope, ip = address
+    if not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", label):
+        yield "not 1 to 63 letters, digits and interior hyphens"
+        return
+    if label[2:4] == "--":
+        yield "hyphens in both the third and fourth positions"
+    if address in known and known[address][1][0] != label:
+        yield "the address has the label " + known[address][1][0]
+    if not scope:
+        if label in scopes:
+            yield "the same as a scope label"
+        if ip not in (in_mcast_net(label) or {ip}):
+            yield "used in MCAST.NET for a different address"
+    for (other_scope, other_ip), (text, labels) in known.items():
+        if (other_scope, other_ip) == address:
+            continue
+        if other_scope != scope and (
+                "X" not in (scope, other_scope)
+                or "" in (scope, other_scope)):
+            continue  # different address families or fixed scopes
+        if other_ip != ip and label in labels:
+            yield "already used for " + text
+        if other_ip == ip and label != labels[0]:
+            yield "%s is the same address, with the label %s" % (
+                text, labels[0])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("-l", metavar="labels.csv")
+    ap.add_argument("address", type=parse)
+    ap.add_argument("label", type=str.lower)
+    args = ap.parse_args()
+
+    extra = {}
+    if args.l:
+        with open(args.l, newline="") as f:
+            for r in csv.DictReader(f):
+                labels = r["DNS Label"] + " " + r["Alias"]
+                extra[parse(r["Address"])] = labels.lower().split()
+    known, missing = known_labels(extra)
+    scopes = {(r.get("DNS Label") or r["Name"].replace(" scope", ""))
+              .lower() for r in rows(SCOPES)
+              if r["Name"].endswith(" scope")}
+
+    if missing:
+        print("warning: no label known for", ", ".join(missing))
+    for text, labels in known.values():
+        if args.label in labels and \
+                (":" in text) != bool(args.address[0]):
+            print("note: also used for %s, which should have the "
+                  "same purpose" % text)
+    problems = list(check(args.address, args.label, known, scopes))
+    for problem in problems:
+        print("not acceptable:", problem)
+    if not problems:
+        print("acceptable")
+    return bool(problems)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+&lt;CODE ENDS&gt;</pre><a href="#appendix-D-5" class="pilcrow">¶</a>
+</div>
+<p id="appendix-D-6">For example, using the proposed labels described in <a href="#proposed" class="auto internal xref">Appendix C</a>, the
+label "babel" can be used for a new site-local address, but not for a
+variable-scope address:<a href="#appendix-D-6" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-D-7">
+<pre>
+$ check-label.py -l proposed-labels.csv FF05::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+acceptable
+$ check-label.py -l proposed-labels.csv FF0X::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+not acceptable: already used for FF02:0:0:0:0:0:1:6
+</pre><a href="#appendix-D-7" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="change-history">
+<section id="appendix-E">
+      <h2 id="name-change-history">
+<a href="#appendix-E" class="section-number selfRef">Appendix E. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
+      </h2>
+<p id="appendix-E-1">This section is intended to be removed before publication.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
 <div id="draft-jabley-multicast-ptr-01">
-<section id="appendix-D.1">
+<section id="appendix-E.1">
         <h3 id="name-draft-jabley-multicast-ptr-">
-<a href="#appendix-D.1" class="section-number selfRef">D.1. </a><a href="#name-draft-jabley-multicast-ptr-" class="section-name selfRef">draft-jabley-multicast-ptr-01</a>
+<a href="#appendix-E.1" class="section-number selfRef">E.1. </a><a href="#name-draft-jabley-multicast-ptr-" class="section-name selfRef">draft-jabley-multicast-ptr-01</a>
         </h3>
-<p id="appendix-D.1-1">Changed the title, which was "DNS Reverse Mapping for Multicast
-Addresses", and rewrote most of the text to make it shorter.<a href="#appendix-D.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-2">Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
+<p id="appendix-E.1-1">Changed the title, which was "DNS Reverse Mapping for Multicast
+Addresses", and rewrote most of the text to make it shorter.<a href="#appendix-E.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-2">Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
 and MCAST6.ARPA is no longer proposed. Names in MCAST.NET now continue
 to resolve by means of a DNAME record, and those that do not correspond
-to a label in the registry are preserved.<a href="#appendix-D.1-2" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-3">The rules for names now use the key words in BCP 14.<a href="#appendix-D.1-3" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-4">The IPv6 multicast scope registry that this document proposed was created
+to a label in the registry are preserved.<a href="#appendix-E.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-3">The rules for names now use the key words in BCP 14.<a href="#appendix-E.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-4">The IPv6 multicast scope registry that this document proposed was created
 by RFC 7346 in 2014, so this document now adds a column to it. Scope
-labels follow the names in that registry.<a href="#appendix-D.1-4" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-5">Specified which registrations have names, and that ranges do not. Added
+labels follow the names in that registry.<a href="#appendix-E.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-5">Specified which registrations have names, and that ranges do not. Added
 rules for the syntax, uniqueness and choice of labels, which had been left
 to the discretion of the IANA. The all-systems and all-nodes addresses have
 aliases, but no others do. Added a pointer to a list of proposed labels
-for existing assignments.<a href="#appendix-D.1-5" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-6">Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
+for existing assignments.<a href="#appendix-E.1-5" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-6">Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for
-a new domain under ARPA.<a href="#appendix-D.1-6" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-7">Added Operational Considerations, Security Considerations with some
+a new domain under ARPA.<a href="#appendix-E.1-6" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-7">Added a script that checks a proposed label against the rules.<a href="#appendix-E.1-7" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-8">Added Operational Considerations, Security Considerations with some
 content, a design rationale and a description of the current state of the
-DNS.<a href="#appendix-D.1-7" class="pilcrow">¶</a></p>
-<p id="appendix-D.1-8">Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.<a href="#appendix-D.1-8" class="pilcrow">¶</a></p>
+DNS.<a href="#appendix-E.1-8" class="pilcrow">¶</a></p>
+<p id="appendix-E.1-9">Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.<a href="#appendix-E.1-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="acknowledgments">
-<section id="appendix-E">
+<section id="appendix-F">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-E-1">This document follows <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span>, which made names
+<p id="appendix-F-1">This document follows <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span>, which made names
 in the DNS a mandatory part of some IPv4 multicast address assignments,
 and left reverse mapping for IPv6 to a separate document. Michael
-Richardson contributed to a revision of this document in 2014.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
-<p id="appendix-E-2">This document was prepared with the help of two AI tools. Claude Code
+Richardson contributed to a revision of this document in 2014.<a href="#appendix-F-1" class="pilcrow">¶</a></p>
+<p id="appendix-F-2">This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.6, Anthropic) was used to explore ideas, to research prior
 work, to check statements about other documents and IANA registries, and
 to check the document for internal consistency. Lumo (Lumo Max 2.0,
 Proton) was used for an independent review of the document before
-submission. The text was written and edited by the authors and by both
+submission. The text and example code were written and edited by the authors and by both
 tools, and it is difficult to assess precisely how much each contributed.
-The authors reviewed the final text and are responsible for its content.<a href="#appendix-E-2" class="pilcrow">¶</a></p>
+The authors reviewed the final text and are responsible for its content.<a href="#appendix-F-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-F">
+<section id="appendix-G">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
