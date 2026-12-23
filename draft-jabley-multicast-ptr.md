@@ -109,6 +109,10 @@ Assigned address:
 Address label:
 : The DNS label recorded in a registry for an assigned address.
 
+Alias label:
+: A second DNS label recorded in a registry for an assigned address, as
+  described in {{aliases}}.
+
 Scope label:
 : The DNS label recorded in a registry for an IPv6 multicast scope.
 
@@ -171,9 +175,8 @@ once the scope of the former is substituted for the "X" in the latter,
 the two registrations have the same address label.
 
 Where IPv4 and IPv6 addresses have been assigned for the same purpose,
-they should have the same address label, unless the addresses are commonly
-known by different names. For example, "all-systems" is a good label for
-224.0.0.1, but "all-nodes" is a better one for FF02::1.
+they should have the same address label. The exceptions are described in
+{{aliases}}.
 
 ## Choosing a Label {#choosing}
 
@@ -200,6 +203,28 @@ purpose for at least a year. This is the same as the period in {{Section
 12.2 of !RFC5771}} for addresses returned when a temporary assignment
 ends.
 
+## Aliases {#aliases}
+
+The IPv4 address 224.0.0.1 and the IPv6 addresses FF01::1 and FF02::1 were
+assigned for the same purpose, but are commonly known by different names:
+"all-systems" for IPv4 and "all-nodes" for IPv6. Each of these addresses
+has the name that its users expect as its address label, and the other
+name as an alias label:
+
+| Address   | Address Label | Alias Label |
+|:----------|:--------------|:------------|
+| 224.0.0.1 | all-systems   | all-nodes   |
+| FF01::1   | all-nodes     | all-systems |
+| FF02::1   | all-nodes     | all-systems |
+{: title="Alias Labels"}
+
+The requirements for syntax and uniqueness in this section apply to alias
+labels as they do to address labels.
+
+Alias labels exist only to accommodate current practice when the registries
+are first populated with labels. No others are to be assigned. A new
+assignment has one label.
+
 # Naming Scheme {#naming}
 
 ## IPv4 Multicast Addresses
@@ -221,6 +246,13 @@ groups {{!RFC4291}}.
 
 Scope labels are specified in {{scope-labels}}.
 
+## Names Constructed from Alias Labels {#alias-names}
+
+An alias label is used to construct a name in the same way as an address
+label. The A or AAAA record at that name contains the same address. There
+is no PTR record whose target is a name constructed from an alias label,
+so each address maps to exactly one name.
+
 ## Existing Names in MCAST.NET {#mcast-net}
 
 Names in MCAST.NET have been in use for many years, and appear in
@@ -232,7 +264,7 @@ not understand DNAME records is given a CNAME record that has been
 synthesised from it.
 
 For this to work, every name beneath MCAST.NET needs a counterpart in
-MCAST.ARPA. Any that do not correspond to an address label are also
+MCAST.ARPA. Any that do not correspond to a label in the registry are also
 published in MCAST.ARPA, with the same records, but no new names of that
 kind are added.
 
@@ -348,7 +380,8 @@ are otherwise unchanged.
 The IANA is requested to add a "DNS Label" column to each registry in
 {{IANA-IPV4}} and {{IANA-IPV6}} that contains assigned addresses, and to
 add a corresponding field to its application forms. The column is empty
-for registrations that have no address label.
+for registrations that have no address label. Where there is also an alias
+label, it follows the address label in the same column.
 
 The IANA is requested to choose address labels for existing assigned
 addresses in consultation with the designated experts, as follows:
@@ -364,7 +397,8 @@ addresses in consultation with the designated experts, as follows:
    needed to make the label unique.
 
 There is no need to contact the registrants of existing assignments
-first. A proposed set of labels is described in {{proposed}}.
+first. The IANA is also requested to add the alias labels listed in
+{{aliases}}. A proposed set of labels is described in {{proposed}}.
 
 ## Scope Labels {#scope-labels}
 
@@ -386,7 +420,7 @@ column is empty for scopes that are reserved or unassigned.
 
 A document that assigns a new scope must also specify a scope label for
 it, which must be unique in the registry, follow the same syntax as an
-address label, and differ from every IPv4 address label.
+address label, and differ from every IPv4 address label and alias label.
 
 ## The MCAST.ARPA Domain {#mcast-arpa}
 
@@ -501,6 +535,18 @@ assigned addresses in other blocks, including every variable-scope IPv6
 address, and those are no less useful to somebody reading a packet
 capture. The registration is what matters, not the block it is in.
 
+## Why There Are Aliases, but Only a Few
+
+Somebody who knows the IPv6 all-nodes address by that name should not be
+surprised by what the DNS calls it, and nor should somebody who knows that
+224.0.0.1 is called "all-systems", which is the name that it already has.
+Publishing both names in both address families lets either be used.
+
+More than one name for an address makes it less obvious that two people are
+talking about the same thing, and invites arguments about which name should
+be the target of the PTR record. New assignments have no existing practice
+to accommodate, and so no need for an alias.
+
 ## Why Ranges Have No Names
 
 Some registrations cover tens of thousands of addresses, or more, and in
@@ -554,7 +600,7 @@ Addresses", and rewrote most of the text to make it shorter.
 Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
 and MCAST6.ARPA is no longer proposed. Names in MCAST.NET now continue
 to resolve by means of a DNAME record, and those that do not correspond
-to an address label are preserved.
+to a label in the registry are preserved.
 
 The IPv6 multicast scope registry that this document proposed was created
 by RFC 7346 in 2014, so this document now adds a column to it. Scope
@@ -562,8 +608,9 @@ labels follow the names in that registry.
 
 Specified which registrations have names, and that ranges do not. Added
 rules for the syntax, uniqueness and choice of labels, which had been left
-to the discretion of the IANA. Added a pointer to a list of proposed
-labels for existing assignments.
+to the discretion of the IANA. The all-systems and all-nodes addresses have
+aliases, but no others do. Added a pointer to a list of proposed labels
+for existing assignments.
 
 Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for

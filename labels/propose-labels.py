@@ -116,6 +116,13 @@ ADDRESS = {
     "FF0X:0:0:0:0:0:0:136": "philips-health-2",
 }
 
+# Alias labels, as listed in the draft.
+ALIAS = {
+    "224.0.0.1": "all-nodes",
+    "FF01:0:0:0:0:0:0:1": "all-systems",
+    "FF02:0:0:0:0:0:0:1": "all-systems",
+}
+
 NOTE = {
     "224.0.1.65": "iapp.mcast.net has the addresses 224.0.1.65 and 224.0.1.76",
     "224.0.1.76": "iapp.mcast.net has the addresses 224.0.1.65 and 224.0.1.76",
@@ -222,8 +229,11 @@ def main():
                      *choose(address, description, name, "IPv4 name"),
                      description, NOTE.get(address, "")])
 
+    labels = [row[:3] for row in rows]
+    labels += [[row[0], row[1], ALIAS[row[1]]] for row in rows
+               if row[1] in ALIAS]
     used = {}
-    for family, address, label, *_ in rows:
+    for family, address, label in labels:
         if not re.fullmatch(r"[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", label) \
                 or label[2:4] == "--":
             errors.append(f"{address}: bad syntax: {label}")
@@ -244,7 +254,8 @@ def main():
                               f"{used[(family, name)]}")
 
     # A new IPv4 label must not match an existing name for another address.
-    new = [r for r in rows if r[0] == "IPv4" and r[3] != "MCAST.NET"]
+    new = [r for r in labels
+           if r[0] == "IPv4" and r[2] != published[r[1]]]
     with ThreadPoolExecutor(8) as pool:
         found = pool.map(lambda r: lookup(f"{r[2]}.mcast.net", "A"), new)
         for row, data in zip(new, found):
@@ -252,9 +263,10 @@ def main():
                 errors.append(f"{row[1]}: {row[2]}.mcast.net is {data}")
 
     out = csv.writer(sys.stdout, lineterminator="\n")
-    out.writerow(["Family", "Address", "DNS Label", "Source", "Description",
-                  "Note"])
-    out.writerows(rows)
+    out.writerow(["Family", "Address", "DNS Label", "Alias", "Source",
+                  "Description", "Note"])
+    for row in rows:
+        out.writerow(row[:3] + [ALIAS.get(row[1], "")] + row[3:])
     for error in errors:
         print(error, file=sys.stderr)
     return bool(errors)
