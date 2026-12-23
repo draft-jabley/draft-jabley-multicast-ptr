@@ -547,11 +547,12 @@ This section is intended to be removed before publication.
 ## draft-jabley-multicast-ptr-01
 
 Changed the title, which was "DNS Reverse Mapping for Multicast
-Addresses".
+Addresses", and rewrote most of the text to make it shorter.
 
 Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
-and MCAST6.ARPA is no longer proposed. Names in MCAST.NET that do not
-correspond to an address label are preserved.
+and MCAST6.ARPA is no longer proposed. Names in MCAST.NET now continue
+to resolve by means of a DNAME record, and those that do not correspond
+to an address label are preserved.
 
 The IPv6 multicast scope registry that this document proposed was created
 by RFC 7346 in 2014, so this document now adds a column to it. Scope
@@ -559,7 +560,8 @@ labels follow the names in that registry.
 
 Specified which registrations have names, and that ranges do not. Added
 rules for the syntax, uniqueness and choice of labels, which had been left
-to the discretion of the IANA.
+to the discretion of the IANA. Added a pointer to a list of proposed
+labels for existing assignments.
 
 Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for
