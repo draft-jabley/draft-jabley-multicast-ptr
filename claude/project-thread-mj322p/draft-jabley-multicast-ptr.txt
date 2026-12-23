@@ -565,6 +565,15 @@ Table of Contents
 
 10.1.  Normative References
 
+   [IANA-IPV4]
+              IANA, "IPv4 Multicast Address Space Registry", n.d.,
+              <https://www.iana.org/assignments/multicast-addresses>.
+
+   [IANA-IPV6]
+              IANA, "IPv6 Multicast Address Space Registry", n.d.,
+              <https://www.iana.org/assignments/ipv6-multicast-
+              addresses>.
+
    [RFC1034]  Mockapetris, P., "Domain names - concepts and facilities",
               STD 13, RFC 1034, DOI 10.17487/RFC1034, November 1987,
               <https://www.rfc-editor.org/rfc/rfc1034>.
@@ -624,15 +633,6 @@ Table of Contents
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
 10.2.  Informative References
-
-   [IANA-IPV4]
-              IANA, "IPv4 Multicast Address Space Registry", n.d.,
-              <https://www.iana.org/assignments/multicast-addresses>.
-
-   [IANA-IPV6]
-              IANA, "IPv6 Multicast Address Space Registry", n.d.,
-              <https://www.iana.org/assignments/ipv6-multicast-
-              addresses>.
 
    [RFC3180]  Meyer, D. and P. Lothberg, "GLOP Addressing in 233/8",
               BCP 53, RFC 3180, DOI 10.17487/RFC3180, September 2001,
