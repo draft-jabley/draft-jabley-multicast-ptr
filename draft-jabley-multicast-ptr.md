@@ -186,8 +186,17 @@ The designated expert checks that the label is not misleading. A label
 that suggests an association with an unrelated protocol, product or
 organisation should be refused.
 
+Some addresses are assigned by Standards Action or IESG Approval rather
+than by Expert Review. A document that requests an assignment should
+include the address label in its request. In the absence of a designated
+expert, those checks are part of the review of the document.
+
 An address label should not be changed once it has been published, since
-names constructed from it may have been copied into configuration.
+names constructed from it may have been copied into configuration. When an
+assignment is removed, its label should not be used for a different
+purpose for at least a year. This is the same as the period in {{Section
+12.2 of !RFC5771}} for addresses returned when a temporary assignment
+ends.
 
 # Naming Scheme {#naming}
 
@@ -212,9 +221,13 @@ Scope labels are specified in {{scope-labels}}.
 
 ## Existing Names in MCAST.NET {#mcast-net}
 
-Names in MCAST.NET have been in use for many years, and may appear in
-software and configuration. They continue to resolve, by means of a DNAME
-record {{!RFC6672}} at MCAST.NET whose target is MCAST.ARPA.
+Names in MCAST.NET have been in use for many years, and appear in
+software, configuration and specifications. For example, SIP user agents
+can register using the name "sip.mcast.net" ({{Section 10.2.6 of
+?RFC3261}}). These names continue to resolve, by means of a DNAME record
+{{!RFC6672}} at MCAST.NET whose target is MCAST.ARPA. Software that does
+not understand DNAME records is given a CNAME record that has been
+synthesised from it.
 
 For this to work, every name beneath MCAST.NET needs a counterpart in
 MCAST.ARPA. Any that do not correspond to an address label are also
@@ -278,9 +291,11 @@ $ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.5.0.f.f.ip6.arpa.
 
 # Operational Considerations
 
-The names specified in this document are for the convenience of people.
-Protocols and applications that use assigned multicast addresses are
-expected to continue to use the addresses, and not to look them up.
+The names specified in this document are intended mainly for the
+convenience of people. Protocols and applications that use assigned
+multicast addresses are generally better served by using the addresses
+directly, since doing so does not depend on the DNS. Those that already
+use names in MCAST.NET are not affected.
 
 Zones generated from the registries should be small. In December 2026
 the registries contained around 340 IPv4 addresses and around 830 IPv6
@@ -297,6 +312,10 @@ A name obtained from a PTR record describes what an address was assigned
 for. It says nothing about who is sending traffic to the group, or
 whether that traffic is what the name suggests, and is not suitable as
 the basis of a security policy.
+
+Software that looks up a name to find out which group to join relies on
+the integrity of the answer. An attacker who can change the answer can
+direct the software to a different group.
 
 The zones involved are signed using DNSSEC {{?RFC9364}}, which allows a
 validating resolver to detect names that have been tampered with.
@@ -399,7 +418,11 @@ The IANA is requested to:
 - publish PTR records for IPv6 assigned addresses beneath
   0.F.F.IP6.ARPA, which corresponds to FF00::/12 and so to every
   permanently assigned IPv6 multicast address, in such a way that they
-  can be validated using DNSSEC; and
+  can be validated using DNSSEC;
+
+- leave in place any delegations beneath 233.IN-ADDR.ARPA for reverse
+  mapping of GLOP addresses {{?RFC3180}}, which are the responsibility of
+  the operators to whom those addresses belong; and
 
 - update all of these zones promptly when the corresponding
   registrations are added, changed or removed.
@@ -420,6 +443,10 @@ mcast.net.      IN  DNAME  mcast.arpa.
 Other records at MCAST.NET itself are not affected. The IANA is requested
 to retain the registration of MCAST.NET, and to continue to sign and
 serve the zone.
+
+The IANA is also requested to change the note in {{IANA-IPV4}} that says
+that addresses are listed in the DNS under MCAST.NET, so that it refers to
+MCAST.ARPA and to this document.
 
 --- back
 
@@ -454,6 +481,23 @@ every scope, and anybody who used the name would be given addresses in
 scopes that they did not want. PTR records for addresses in different
 scopes would also have the same target, hiding a distinction that matters
 to somebody trying to work out where a packet might go.
+
+One consequence is that a name for an IPv4 address does not also have an
+AAAA record, even if an IPv6 address has been assigned for the same
+purpose. {{I-D.ietf-mboned-mcast-arpa}} allowed a name to have both, and
+{{?RFC3678}} suggests that an application might use such a name to choose
+a group. An application that does this for IPv6 has to choose a scope, and
+the choice is better made in the name than left to the order of records in
+a response.
+
+## Why Names Are Not Limited to Particular Blocks
+
+{{I-D.ietf-mboned-mcast-arpa}} limited names to addresses in 224.0.0.0/24
+and 224.0.1.0/24 for IPv4, and in FF01::/16 and FF02::/16 for IPv6. This
+document has no such limit. The IANA registries contain individually
+assigned addresses in other blocks, including every variable-scope IPv6
+address, and those are no less useful to somebody reading a packet
+capture. The registration is what matters, not the block it is in.
 
 ## Why Ranges Have No Names
 
