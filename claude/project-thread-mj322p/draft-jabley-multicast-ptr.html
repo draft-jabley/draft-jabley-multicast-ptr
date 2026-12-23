@@ -2263,11 +2263,11 @@ def in_mcast_net(label):
     try:
         found = socket.getaddrinfo(label + ".mcast.net.", None,
                                    socket.AF_INET)
-    except socket.gaierror as e:
-        if e.errno in (socket.EAI_NONAME,
-                       getattr(socket, "EAI_NODATA", None)):
-            return set()
-        raise
+    except socket.gaierror:
+        # make sure that this is not because the DNS is unavailable
+        if label == "ntp" or not in_mcast_net("ntp"):
+            sys.exit("cannot look up names in MCAST.NET")
+        return set()
     return {int(ipaddress.IPv4Address(f[4][0])) for f in found}
 
 
