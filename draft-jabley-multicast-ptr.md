@@ -64,8 +64,9 @@ multicast addresses there is none at all.
 
 This document adds a DNS label to the IANA's multicast address
 registries, and specifies how those labels are used to publish names for
-individually assigned multicast addresses in both address families. It
-updates RFC 3307, RFC 5771 and RFC 7346.
+individually assigned multicast addresses in both address families. The
+names are published in a new domain, MCAST.ARPA, which replaces MCAST.NET.
+This document updates RFC 3307, RFC 5771 and RFC 7346.
 
 --- middle
 
@@ -90,7 +91,9 @@ situation in December 2026 is described in {{current}}.
 
 This document makes the name part of the assignment. Each individually
 assigned address has a DNS label in the registry, and the DNS is
-populated from the registry.
+populated from the registry. Names for both address families are
+published in a new domain, MCAST.ARPA. Names in MCAST.NET continue to
+resolve, as described in {{mcast-net}}.
 
 # Conventions and Definitions
 
@@ -154,8 +157,9 @@ to case.
 ## Uniqueness
 
 An IPv4 address label is unique among all the registries in
-{{IANA-IPV4}}, and does not match an existing name in MCAST.NET that is
-used for a different address.
+{{IANA-IPV4}}. It is not the same as any scope label, since IPv4 names and
+scope labels appear at the same level in MCAST.ARPA, and it does not match
+an existing name in MCAST.NET that is used for a different address.
 
 An IPv6 address label is unique within each scope. The label of a
 variable-scope address is used in every scope, and so must differ from
@@ -190,13 +194,13 @@ names constructed from it may have been copied into configuration.
 ## IPv4 Multicast Addresses
 
 The name of an IPv4 assigned address is its address label followed by
-MCAST.NET. An A record at that name contains the address, and a PTR
+MCAST.ARPA. An A record at that name contains the address, and a PTR
 record for the address contains the name.
 
 ## IPv6 Multicast Addresses {#naming6}
 
 The name of an IPv6 assigned address is its address label, followed by
-the scope label for its scope, followed by MCAST6.ARPA. An AAAA record at
+the scope label for its scope, followed by MCAST.ARPA. An AAAA record at
 that name contains the address, and a PTR record for the address contains
 the name.
 
@@ -206,6 +210,20 @@ groups {{!RFC4291}}.
 
 Scope labels are specified in {{scope-labels}}.
 
+## Existing Names in MCAST.NET {#mcast-net}
+
+Names in MCAST.NET have been in use for many years, and may appear in
+software and configuration. They continue to resolve, by means of a DNAME
+record {{!RFC6672}} at MCAST.NET whose target is MCAST.ARPA.
+
+For this to work, every name beneath MCAST.NET needs a counterpart in
+MCAST.ARPA. Any that do not correspond to an address label are also
+published in MCAST.ARPA, with the same records, but no new names of that
+kind are added.
+
+New uses of names in MCAST.NET are discouraged. This document does not
+specify a date after which they will stop working.
+
 # Examples {#examples}
 
 ## An IPv4 Address
@@ -214,11 +232,11 @@ The address 224.0.1.1 is assigned for use by the Network Time Protocol.
 With the address label "ntp", the records are:
 
 ~~~ dns-zone
-$ORIGIN mcast.net.
+$ORIGIN mcast.arpa.
 ntp             IN  A     224.0.1.1
 
 $ORIGIN 224.in-addr.arpa.
-1.1.0           IN  PTR   ntp.mcast.net.
+1.1.0           IN  PTR   ntp.mcast.arpa.
 ~~~
 
 ## A Fixed-Scope IPv6 Address
@@ -227,11 +245,11 @@ The link-local address FF02::1:6 is assigned for use by the Babel routing
 protocol. With the address label "babel", the records are:
 
 ~~~ dns-zone
-$ORIGIN mcast6.arpa.
+$ORIGIN mcast.arpa.
 babel.link-local        IN  AAAA  ff02::1:6
 
 $ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa.
-6.0.0.0.1.0.0.0         IN  PTR   babel.link-local.mcast6.arpa.
+6.0.0.0.1.0.0.0         IN  PTR   babel.link-local.mcast.arpa.
 ~~~
 
 ## A Variable-Scope IPv6 Address
@@ -240,7 +258,7 @@ The variable-scope address FF0X::101 is assigned for use by the Network
 Time Protocol. With the address label "ntp", the forward records are:
 
 ~~~ dns-zone
-$ORIGIN mcast6.arpa.
+$ORIGIN mcast.arpa.
 ntp.interface-local     IN  AAAA  ff01::101
 ntp.link-local          IN  AAAA  ff02::101
 ntp.realm-local         IN  AAAA  ff03::101
@@ -255,7 +273,7 @@ site-local address is:
 
 ~~~ dns-zone
 $ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.5.0.f.f.ip6.arpa.
-1.0.1.0.0.0.0.0         IN  PTR   ntp.site-local.mcast6.arpa.
+1.0.1.0.0.0.0.0         IN  PTR   ntp.site-local.mcast.arpa.
 ~~~
 
 # Operational Considerations
@@ -346,41 +364,42 @@ column is empty for scopes that are reserved or unassigned.
 {: title="Scope Labels"}
 
 A document that assigns a new scope must also specify a scope label for
-it, which must be unique in the registry and follow the same syntax as an
-address label.
+it, which must be unique in the registry, follow the same syntax as an
+address label, and differ from every IPv4 address label.
 
-## The MCAST6.ARPA Domain {#mcast6}
+## The MCAST.ARPA Domain {#mcast-arpa}
 
-The IANA is requested to create the MCAST6.ARPA domain, following the
+The IANA is requested to create the MCAST.ARPA domain, following the
 procedures in {{!RFC3172}}. The information required by {{Section 3 of
 RFC3172}} is as follows:
 
 Name of the subdomain:
-: MCAST6.ARPA
+: MCAST.ARPA
 
 Administration:
 : The zone is administered by the IANA, and generated from the registries
-  in {{IANA-IPV6}}.
+  in {{IANA-IPV4}} and {{IANA-IPV6}}.
 
 Criteria for entries:
-: The zone contains the names described in {{naming6}}, and no others
+: The zone contains the names described in {{naming}}, and no others
   except those needed for the operation of the zone.
 
 ## Zones {#zones}
 
 The IANA is requested to:
 
-- sign the MCAST6.ARPA zone, and publish a secure delegation to it in
-  the ARPA zone;
+- sign the MCAST.ARPA zone, and publish a secure delegation to it in the
+  ARPA zone;
+
+- publish PTR records for IPv4 assigned addresses in the reverse mapping
+  zones for multicast addresses beneath IN-ADDR.ARPA, and change the
+  targets of existing PTR records from names in MCAST.NET to the
+  corresponding names in MCAST.ARPA;
 
 - publish PTR records for IPv6 assigned addresses beneath
   0.F.F.IP6.ARPA, which corresponds to FF00::/12 and so to every
   permanently assigned IPv6 multicast address, in such a way that they
-  can be validated using DNSSEC;
-
-- add records to MCAST.NET, and to the reverse mapping zones for IPv4
-  multicast addresses beneath IN-ADDR.ARPA, for IPv4 assigned addresses
-  that do not already have them; and
+  can be validated using DNSSEC; and
 
 - update all of these zones promptly when the corresponding
   registrations are added, changed or removed.
@@ -388,8 +407,19 @@ The IANA is requested to:
 The arrangement of zone cuts, the choice of name servers and the
 selection of DNSSEC parameters are left to the IANA.
 
-Names that already exist in MCAST.NET, and existing PTR records, need not
-be removed if this document does not provide for them.
+## Transition from MCAST.NET {#transition}
+
+Once MCAST.ARPA has been populated, including with the existing names
+described in {{mcast-net}}, the IANA is requested to remove all names
+beneath MCAST.NET and to add this record to the MCAST.NET zone:
+
+~~~ dns-zone
+mcast.net.      IN  DNAME  mcast.arpa.
+~~~
+
+Other records at MCAST.NET itself are not affected. The IANA is requested
+to retain the registration of MCAST.NET, and to continue to sign and
+serve the zone.
 
 --- back
 
@@ -397,26 +427,25 @@ be removed if this document does not provide for them.
 
 This appendix is not normative.
 
-## Why MCAST.NET Is Retained
+## Why MCAST.ARPA
 
-Earlier proposals, including the first version of this document and
-{{?I-D.ietf-mboned-mcast-arpa}}, would have moved the names of IPv4
-multicast addresses from MCAST.NET to MCAST.ARPA. {{RFC3172}} says that
-consideration should be given to moving infrastructure domains into ARPA
-"as and when appropriate".
+The ARPA domain exists for infrastructure of this kind. {{RFC3172}} says
+that infrastructure domains elsewhere in the DNS should be considered for
+migration into ARPA "as and when appropriate", and the move of MCAST.NET
+was proposed in {{?I-D.ietf-mboned-mcast-arpa}} and in the first version
+of this document.
 
-A move would tidy the namespace, but MCAST.NET already works, is operated
-by the IANA and is signed. Existing names would have to continue to
-resolve in any case. The useful part of the earlier proposals was the
-consistent publication of names, and that does not depend on where they
-are.
+Names for IPv6 addresses have to be put somewhere, and this document
+changes how names for IPv4 addresses are managed. This is a good
+opportunity to put them all in the right place, and the DNAME record means
+that nobody has to change anything as a result.
 
-Nothing in this document prevents a later move. If one is wanted, a
-DNAME record {{?RFC6672}} at MCAST.NET would allow the existing names to
-continue to work.
+## Why One Domain for Both Address Families
 
-There are no existing names for IPv6 multicast addresses to be preserved,
-so those names are published beneath ARPA from the outset.
+An earlier version of this document used MCAST6.ARPA for IPv6. A single
+domain needs one addition to the ARPA zone and one zone to be operated,
+and is easier to remember. The cost is that an IPv4 address label cannot
+be the same as a scope label, which is not much of a constraint.
 
 ## Why the Scope Is Part of the Name
 
@@ -463,9 +492,9 @@ This section is intended to be removed before publication.
 
 ## draft-jabley-multicast-ptr-01
 
-Reduced in scope. IPv4 names stay in MCAST.NET, and the proposal to
-replace it with MCAST.ARPA has been removed. MCAST6.ARPA is retained for
-IPv6.
+Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
+and MCAST6.ARPA is no longer proposed. Names in MCAST.NET that do not
+correspond to an address label are preserved.
 
 The IPv6 multicast scope registry that this document proposed was created
 by RFC 7346 in 2014, so this document now adds a column to it. Scope
