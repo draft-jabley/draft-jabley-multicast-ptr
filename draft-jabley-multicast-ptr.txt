@@ -1,0 +1,827 @@
+
+
+
+
+MBONE Deployment                                                J. Abley
+Internet-Draft                                                Cloudflare
+Updates: 3307, 5771, 7346 (if approved)                      T. Wicinski
+Intended status: Standards Track                      Cox Communications
+Expires: 26 June 2027                                            P. Koch
+                                                                DENIC eG
+                                                               L. Vegoda
+                                                        23 December 2026
+
+
+                   DNS Names for Multicast Addresses
+                   draft-jabley-multicast-ptr-latest
+
+Abstract
+
+   Some of the IPv4 multicast addresses assigned by the IANA have names
+   in the Domain Name System (DNS), but many do not, and no IPv6
+   multicast address has one.
+
+   This document adds a DNS label to the IANA's multicast address
+   registries, and specifies how those labels are used to publish names
+   for individually assigned multicast addresses in both address
+   families.  The names are published in a new domain, MCAST.ARPA, which
+   replaces MCAST.NET.  This document updates RFC 3307, RFC 5771 and RFC
+   7346.
+
+About This Document
+
+   This note is to be removed before publishing as an RFC.
+
+   The latest revision of this draft can be found at https://draft-
+   jabley.github.io/draft-jabley-multicast-ptr/draft-jabley-multicast-
+   ptr.html.  Status information for this document may be found at
+   https://datatracker.ietf.org/doc/draft-jabley-multicast-ptr/.
+
+   Discussion of this document takes place on the MBONE Deployment
+   Working Group mailing list (mailto:mboned@ietf.org), which is
+   archived at https://mailarchive.ietf.org/arch/browse/mboned/.
+   Subscribe at https://www.ietf.org/mailman/listinfo/mboned/.
+
+   Source for this draft and an issue tracker can be found at
+   https://github.com/draft-jabley/draft-jabley-multicast-ptr.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 26 June 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.  Code Components
+   extracted from this document must include Revised BSD License text as
+   described in Section 4.e of the Trust Legal Provisions and are
+   provided without warranty as described in the Revised BSD License.
+
+Table of Contents
+
+   1.  Introduction
+   2.  Conventions and Definitions
+   3.  Which Addresses Have Names
+   4.  Address Labels
+     4.1.  Syntax
+     4.2.  Uniqueness
+     4.3.  Choosing a Label
+     4.4.  Aliases
+   5.  Naming Scheme
+     5.1.  IPv4 Multicast Addresses
+     5.2.  IPv6 Multicast Addresses
+     5.3.  Names Constructed from Alias Labels
+     5.4.  Existing Names in MCAST.NET
+   6.  Examples
+     6.1.  An IPv4 Address
+     6.2.  A Fixed-Scope IPv6 Address
+     6.3.  A Variable-Scope IPv6 Address
+   7.  Operational Considerations
+   8.  Security Considerations
+   9.  IANA Considerations
+     9.1.  Address Labels in the Multicast Registries
+     9.2.  Scope Labels
+     9.3.  The MCAST.ARPA Domain
+     9.4.  Zones
+     9.5.  Transition from MCAST.NET
+   10. References
+     10.1.  Normative References
+     10.2.  Informative References
+   Appendix A.  Design Rationale
+     A.1.  Why MCAST.ARPA
+     A.2.  Why One Domain for Both Address Families
+     A.3.  Why the Scope Is Part of the Name
+     A.4.  Why Names Are Not Limited to Particular Blocks
+     A.5.  Why There Are Aliases, but Only a Few
+     A.6.  Why Ranges Have No Names
+     A.7.  Why Labels Are Not Simply Derived from Descriptions
+   Appendix B.  Reverse Mapping in December 2026
+   Appendix C.  Proposed Labels for Existing Assignments
+   Appendix D.  Change History
+     D.1.  draft-jabley-multicast-ptr-01
+   Acknowledgments
+   Authors' Addresses
+
+1.  Introduction
+
+   The DNS [RFC1034] [RFC1035] provides for the mapping of IPv4
+   addresses to names using PTR records under IN-ADDR.ARPA.  The same
+   approach is specified for IPv6 addresses, using IP6.ARPA, in
+   [RFC3596].
+
+   Multicast addresses that are permanently assigned are assigned by the
+   IANA, and recorded in the registries [IANA-IPV4] and [IANA-IPV6].
+   Those addresses turn up in packet captures, router configuration and
+   the output of diagnostic tools, where a name is easier to recognise
+   than a number.
+
+   Some assigned IPv4 multicast addresses have names in the MCAST.NET
+   domain, and corresponding PTR records.  Publication of those names is
+   not part of the assignment process specified in [RFC5771], and many
+   assignments have no name.  No IPv6 multicast address has one.  The
+   situation in December 2026 is described in Appendix B.
+
+   This document makes the name part of the assignment.  Each
+   individually assigned address has a DNS label in the registry, and
+   the DNS is populated from the registry.  Names for both address
+   families are published in a new domain, MCAST.ARPA.  Names in
+   MCAST.NET continue to resolve, as described in Section 5.4.
+
+2.  Conventions and Definitions
+
+   This document uses DNS terminology as defined in [RFC9499].  Domain
+   names that appear in the text without a trailing dot are fully
+   qualified.
+
+   Assigned address:  A single multicast address recorded in [IANA-IPV4]
+      or [IANA-IPV6] as assigned for a particular purpose.  Addresses
+      that are recorded as reserved, unassigned or deprecated are not
+      assigned addresses.
+
+   Address label:  The DNS label recorded in a registry for an assigned
+      address.
+
+   Alias label:  A second DNS label recorded in a registry for an
+      assigned address, as described in Section 4.4.
+
+   Scope label:  The DNS label recorded in a registry for an IPv6
+      multicast scope.
+
+   Fixed-scope address:  An IPv6 assigned address whose registration
+      specifies one scope.
+
+   Variable-scope address:  An IPv6 assigned address whose registration
+      is valid in all scopes, written with an "X" in place of the scope
+      value, as in FF0X::101.
+
+3.  Which Addresses Have Names
+
+   Each assigned address has an address label, and has a name
+   constructed from it as described in Section 5, with the exceptions
+   below.
+
+   The following have no address label, and no name as a result of this
+   document:
+
+   *  registrations of more than one address, whether written as a range
+      or as a prefix;
+
+   *  IPv4 relative addresses used with scoped multicast ranges, which
+      are offsets and not addresses;
+
+   *  IPv6 permanent group identifiers (Section 4.2 of [RFC3307]) and
+      dynamic group identifiers [RFC10028], which are not addresses;
+
+   *  registry entries whose only purpose is to refer to a registration
+      made elsewhere, such as those with the description "variable scope
+      allocation"; and
+
+   *  assigned addresses for which the designated expert has agreed that
+      publishing a name would be undesirable.
+
+4.  Address Labels
+
+4.1.  Syntax
+
+   An address label is between 1 and 63 characters long, and consists
+   only of ASCII letters, digits and hyphens.  It neither begins nor
+   ends with a hyphen, following the syntax for host names in [RFC1123],
+   and does not have hyphens in both the third and fourth positions,
+   since such labels are reserved by [RFC5890].  Address labels are
+   compared without regard to case.
+
+4.2.  Uniqueness
+
+   An IPv4 address label is unique among all the registries in
+   [IANA-IPV4].  It is not the same as any scope label, since IPv4 names
+   and scope labels appear at the same level in MCAST.ARPA, and it does
+   not match an existing name in MCAST.NET that is used for a different
+   address.
+
+   An IPv6 address label is unique within each scope.  The label of a
+   variable-scope address is used in every scope, and so must differ
+   from the label of every other variable-scope address and of every
+   fixed-scope address.  Fixed-scope addresses with different scopes may
+   share a label.
+
+   If a fixed-scope address and a variable-scope address are the same
+   address once the scope of the former is substituted for the "X" in
+   the latter, the two registrations have the same address label.
+
+   Where IPv4 and IPv6 addresses have been assigned for the same
+   purpose, they should have the same address label.  The exceptions are
+   described in Section 4.4.
+
+4.3.  Choosing a Label
+
+   An applicant for a multicast address proposes an address label as
+   part of the application.  The label should be recognisable to
+   somebody who knows the protocol or application concerned, but not the
+   address.  If the applicant proposes no label, or one that does not
+   meet the requirements of this section, the IANA chooses one in
+   consultation with the designated expert.
+
+   The designated expert checks that the label is not misleading.  A
+   label that suggests an association with an unrelated protocol,
+   product or organisation should be refused.
+
+   Some addresses are assigned by Standards Action or IESG Approval
+   rather than by Expert Review.  A document that requests an assignment
+   should include the address label in its request.  In the absence of a
+   designated expert, those checks are part of the review of the
+   document.
+
+   An address label should not be changed once it has been published,
+   since names constructed from it may have been copied into
+   configuration.  When an assignment is removed, its label should not
+   be used for a different purpose for at least a year.  This is the
+   same as the period in Section 12.2 of [RFC5771] for addresses
+   returned when a temporary assignment ends.
+
+4.4.  Aliases
+
+   The IPv4 address 224.0.0.1 and the IPv6 addresses FF01::1 and FF02::1
+   were assigned for the same purpose, but are commonly known by
+   different names: "all-systems" for IPv4 and "all-nodes" for IPv6.
+   Each of these addresses has the name that its users expect as its
+   address label, and the other name as an alias label:
+
+                +===========+===============+=============+
+                | Address   | Address Label | Alias Label |
+                +===========+===============+=============+
+                | 224.0.0.1 | all-systems   | all-nodes   |
+                +-----------+---------------+-------------+
+                | FF01::1   | all-nodes     | all-systems |
+                +-----------+---------------+-------------+
+                | FF02::1   | all-nodes     | all-systems |
+                +-----------+---------------+-------------+
+
+                           Table 1: Alias Labels
+
+   The requirements for syntax and uniqueness in this section apply to
+   alias labels as they do to address labels.
+
+   Alias labels exist only to accommodate current practice when the
+   registries are first populated with labels.  No others are to be
+   assigned.  A new assignment has one label.
+
+5.  Naming Scheme
+
+5.1.  IPv4 Multicast Addresses
+
+   The name of an IPv4 assigned address is its address label followed by
+   MCAST.ARPA.  An A record at that name contains the address, and a PTR
+   record for the address contains the name.
+
+5.2.  IPv6 Multicast Addresses
+
+   The name of an IPv6 assigned address is its address label, followed
+   by the scope label for its scope, followed by MCAST.ARPA.  An AAAA
+   record at that name contains the address, and a PTR record for the
+   address contains the name.
+
+   A variable-scope address has one name for each scope that has a scope
+   label, since addresses that differ only in their scope identify
+   different groups [RFC4291].
+
+   Scope labels are specified in Section 9.2.
+
+5.3.  Names Constructed from Alias Labels
+
+   An alias label is used to construct a name in the same way as an
+   address label.  The A or AAAA record at that name contains the same
+   address.  There is no PTR record whose target is a name constructed
+   from an alias label, so each address maps to exactly one name.
+
+5.4.  Existing Names in MCAST.NET
+
+   Names in MCAST.NET have been in use for many years, and appear in
+   software, configuration and specifications.  For example, SIP user
+   agents can register using the name "sip.mcast.net" (Section 10.2.6 of
+   [RFC3261]).  These names continue to resolve, by means of a DNAME
+   record [RFC6672] at MCAST.NET whose target is MCAST.ARPA.  Software
+   that does not understand DNAME records is given a CNAME record that
+   has been synthesised from it.
+
+   For this to work, every name beneath MCAST.NET needs a counterpart in
+   MCAST.ARPA.  Any that do not correspond to a label in the registry
+   are also published in MCAST.ARPA, with the same records, but no new
+   names of that kind are added.
+
+   New uses of names in MCAST.NET are discouraged.  This document does
+   not specify a date after which they will stop working.
+
+6.  Examples
+
+6.1.  An IPv4 Address
+
+   The address 224.0.1.1 is assigned for use by the Network Time
+   Protocol.  With the address label "ntp", the records are:
+
+   $ORIGIN mcast.arpa.
+   ntp             IN  A     224.0.1.1
+
+   $ORIGIN 224.in-addr.arpa.
+   1.1.0           IN  PTR   ntp.mcast.arpa.
+
+6.2.  A Fixed-Scope IPv6 Address
+
+   The link-local address FF02::1:6 is assigned for use by the Babel
+   routing protocol.  With the address label "babel", the records are:
+
+   $ORIGIN mcast.arpa.
+   babel.link-local        IN  AAAA  ff02::1:6
+
+   $ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa.
+   6.0.0.0.1.0.0.0         IN  PTR   babel.link-local.mcast.arpa.
+
+6.3.  A Variable-Scope IPv6 Address
+
+   The variable-scope address FF0X::101 is assigned for use by the
+   Network Time Protocol.  With the address label "ntp", the forward
+   records are:
+
+   $ORIGIN mcast.arpa.
+   ntp.interface-local     IN  AAAA  ff01::101
+   ntp.link-local          IN  AAAA  ff02::101
+   ntp.realm-local         IN  AAAA  ff03::101
+   ntp.admin-local         IN  AAAA  ff04::101
+   ntp.site-local          IN  AAAA  ff05::101
+   ntp.organization-local  IN  AAAA  ff08::101
+   ntp.global              IN  AAAA  ff0e::101
+
+   There is a PTR record for each of the seven addresses.  The one for
+   the site-local address is:
+
+   $ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.5.0.f.f.ip6.arpa.
+   1.0.1.0.0.0.0.0         IN  PTR   ntp.site-local.mcast.arpa.
+
+7.  Operational Considerations
+
+   The names specified in this document are intended mainly for the
+   convenience of people.  Protocols and applications that use assigned
+   multicast addresses are generally better served by using the
+   addresses directly, since doing so does not depend on the DNS.  Those
+   that already use names in MCAST.NET are not affected.
+
+   Zones generated from the registries should be small.  In December
+   2026 the registries contained around 340 IPv4 addresses and around
+   830 IPv6 addresses, counting variable-scope addresses once for each
+   scope, that would have names according to Section 3.
+
+   Operators who use multicast addresses that are not assigned by the
+   IANA, such as those in 239.0.0.0/8, may want to provide reverse
+   mapping for them locally.  This document does not specify how to do
+   so.
+
+8.  Security Considerations
+
+   A name obtained from a PTR record describes what an address was
+   assigned for.  It says nothing about who is sending traffic to the
+   group, or whether that traffic is what the name suggests, and is not
+   suitable as the basis of a security policy.
+
+   Software that looks up a name to find out which group to join relies
+   on the integrity of the answer.  An attacker who can change the
+   answer can direct the software to a different group.
+
+   The zones involved are signed using DNSSEC [RFC9364], which allows a
+   validating resolver to detect names that have been tampered with.
+
+   Labels are chosen in part by applicants, and might be chosen to
+   mislead.  The review described in Section 4.3 is intended to catch
+   this.  The restricted syntax of labels avoids the problems that arise
+   when software displays arbitrary data received from the DNS.
+
+   Looking up an address in the DNS discloses an interest in that
+   address to the resolver, and possibly to others.  This can reveal
+   which protocols are in use on a network, including those whose
+   traffic never leaves a link.  This is already true of reverse mapping
+   queries for multicast addresses, whether or not the response contains
+   a name.
+
+   The contents of the zones are derived from public registries, and
+   there is no need to protect them from enumeration.
+
+9.  IANA Considerations
+
+9.1.  Address Labels in the Multicast Registries
+
+   This document updates [RFC5771] and [RFC3307] to make an address
+   label part of the registration of an assigned address, as described
+   in Section 3 and Section 4.  The registration policies in those
+   documents are otherwise unchanged.
+
+   The IANA is requested to add a "DNS Label" column to each registry in
+   [IANA-IPV4] and [IANA-IPV6] that contains assigned addresses, and to
+   add a corresponding field to its application forms.  The column is
+   empty for registrations that have no address label.  Where there is
+   also an alias label, it follows the address label in the same column.
+
+   The IANA is requested to choose address labels for existing assigned
+   addresses in consultation with the designated experts, as follows:
+
+   1.  If the address already has a PTR record whose target is a name in
+       MCAST.NET, use the first label of that name, provided that it
+       meets the requirements of Section 4.
+
+   2.  Otherwise, derive a label from the description in the registry.
+       A description that is not a valid label can often be made into
+       one by replacing each sequence of other characters with a hyphen.
+       Shorten or adjust the result where that makes for a better label,
+       or where it is needed to make the label unique.
+
+   There is no need to contact the registrants of existing assignments
+   first.  The IANA is also requested to add the alias labels listed in
+   Section 4.4.  A proposed set of labels is described in Appendix C.
+
+9.2.  Scope Labels
+
+   This document updates [RFC7346] to add a scope label to each assigned
+   scope.  The IANA is requested to add a "DNS Label" column to the
+   "IPv6 Multicast Address Scopes" registry, with the following
+   contents.  The column is empty for scopes that are reserved or
+   unassigned.
+
+         +=======+==========================+====================+
+         | Value | Description              | DNS Label          |
+         +=======+==========================+====================+
+         | 1     | Interface-Local scope    | interface-local    |
+         +-------+--------------------------+--------------------+
+         | 2     | Link-Local scope         | link-local         |
+         +-------+--------------------------+--------------------+
+         | 3     | Realm-Local scope        | realm-local        |
+         +-------+--------------------------+--------------------+
+         | 4     | Admin-Local scope        | admin-local        |
+         +-------+--------------------------+--------------------+
+         | 5     | Site-Local scope         | site-local         |
+         +-------+--------------------------+--------------------+
+         | 8     | Organization-Local scope | organization-local |
+         +-------+--------------------------+--------------------+
+         | E     | Global scope             | global             |
+         +-------+--------------------------+--------------------+
+
+                           Table 2: Scope Labels
+
+   A document that assigns a new scope must also specify a scope label
+   for it, which must be unique in the registry, follow the same syntax
+   as an address label, and differ from every IPv4 address label and
+   alias label.
+
+9.3.  The MCAST.ARPA Domain
+
+   The IANA is requested to create the MCAST.ARPA domain, following the
+   procedures in [RFC3172].  The information required by Section 3 of
+   [RFC3172] is as follows:
+
+   Name of the subdomain:  MCAST.ARPA
+
+   Administration:  The zone is administered by the IANA, and generated
+      from the registries in [IANA-IPV4] and [IANA-IPV6].
+
+   Criteria for entries:  The zone contains the names described in
+      Section 5, and no others except those needed for the operation of
+      the zone.
+
+9.4.  Zones
+
+   The IANA is requested to:
+
+   *  sign the MCAST.ARPA zone, and publish a secure delegation to it in
+      the ARPA zone;
+
+   *  publish PTR records for IPv4 assigned addresses in the reverse
+      mapping zones for multicast addresses beneath IN-ADDR.ARPA, and
+      change the targets of existing PTR records from names in MCAST.NET
+      to the corresponding names in MCAST.ARPA;
+
+   *  publish PTR records for IPv6 assigned addresses beneath
+      0.F.F.IP6.ARPA, which corresponds to FF00::/12 and so to every
+      permanently assigned IPv6 multicast address, in such a way that
+      they can be validated using DNSSEC;
+
+   *  leave in place any delegations beneath 233.IN-ADDR.ARPA for
+      reverse mapping of GLOP addresses [RFC3180], which are the
+      responsibility of the operators to whom those addresses belong;
+      and
+
+   *  update all of these zones promptly when the corresponding
+      registrations are added, changed or removed.
+
+   The arrangement of zone cuts, the choice of name servers and the
+   selection of DNSSEC parameters are left to the IANA.
+
+9.5.  Transition from MCAST.NET
+
+   Once MCAST.ARPA has been populated, including with the existing names
+   described in Section 5.4, the IANA is requested to remove all names
+   beneath MCAST.NET and to add this record to the MCAST.NET zone:
+
+   mcast.net.      IN  DNAME  mcast.arpa.
+
+   Other records at MCAST.NET itself are not affected.  The IANA is
+   requested to retain the registration of MCAST.NET, and to continue to
+   sign and serve the zone.
+
+   The IANA is also requested to change the note in [IANA-IPV4] that
+   says that addresses are listed in the DNS under MCAST.NET, so that it
+   refers to MCAST.ARPA and to this document.
+
+10.  References
+
+10.1.  Normative References
+
+   [RFC1034]  Mockapetris, P., "Domain names - concepts and facilities",
+              STD 13, RFC 1034, DOI 10.17487/RFC1034, November 1987,
+              <https://www.rfc-editor.org/rfc/rfc1034>.
+
+   [RFC1035]  Mockapetris, P., "Domain names - implementation and
+              specification", STD 13, RFC 1035, DOI 10.17487/RFC1035,
+              November 1987, <https://www.rfc-editor.org/rfc/rfc1035>.
+
+   [RFC1123]  Braden, R., Ed., "Requirements for Internet Hosts -
+              Application and Support", STD 3, RFC 1123,
+              DOI 10.17487/RFC1123, October 1989,
+              <https://www.rfc-editor.org/rfc/rfc1123>.
+
+   [RFC3172]  Huston, G., Ed., "Management Guidelines & Operational
+              Requirements for the Address and Routing Parameter Area
+              Domain ("arpa")", BCP 52, RFC 3172, DOI 10.17487/RFC3172,
+              September 2001, <https://www.rfc-editor.org/rfc/rfc3172>.
+
+   [RFC3307]  Haberman, B., "Allocation Guidelines for IPv6 Multicast
+              Addresses", RFC 3307, DOI 10.17487/RFC3307, September
+              2002, <https://www.rfc-editor.org/rfc/rfc3307>.
+
+   [RFC3596]  Thomson, S., Huitema, C., Ksinant, V., and M. Souissi,
+              "DNS Extensions to Support IP Version 6", STD 88,
+              RFC 3596, DOI 10.17487/RFC3596, October 2003,
+              <https://www.rfc-editor.org/rfc/rfc3596>.
+
+   [RFC4291]  Hinden, R. and S. Deering, "IP Version 6 Addressing
+              Architecture", RFC 4291, DOI 10.17487/RFC4291, February
+              2006, <https://www.rfc-editor.org/rfc/rfc4291>.
+
+   [RFC5771]  Cotton, M., Vegoda, L., and D. Meyer, "IANA Guidelines for
+              IPv4 Multicast Address Assignments", BCP 51, RFC 5771,
+              DOI 10.17487/RFC5771, March 2010,
+              <https://www.rfc-editor.org/rfc/rfc5771>.
+
+   [RFC5890]  Klensin, J., "Internationalized Domain Names for
+              Applications (IDNA): Definitions and Document Framework",
+              RFC 5890, DOI 10.17487/RFC5890, August 2010,
+              <https://www.rfc-editor.org/rfc/rfc5890>.
+
+   [RFC6672]  Rose, S. and W. Wijngaards, "DNAME Redirection in the
+              DNS", RFC 6672, DOI 10.17487/RFC6672, June 2012,
+              <https://www.rfc-editor.org/rfc/rfc6672>.
+
+   [RFC7346]  Droms, R., "IPv6 Multicast Address Scopes", RFC 7346,
+              DOI 10.17487/RFC7346, August 2014,
+              <https://www.rfc-editor.org/rfc/rfc7346>.
+
+10.2.  Informative References
+
+   [I-D.ietf-mboned-mcast-arpa]
+              Koch, P. and L. Vegoda, "Moving MCAST.NET into the ARPA
+              infrastructure top level domain", Work in Progress,
+              Internet-Draft, draft-ietf-mboned-mcast-arpa-03, 5 July
+              2011, <https://datatracker.ietf.org/doc/html/draft-ietf-
+              mboned-mcast-arpa-03>.
+
+   [IANA-IPV4]
+              IANA, "IPv4 Multicast Address Space Registry", n.d.,
+              <https://www.iana.org/assignments/multicast-addresses>.
+
+   [IANA-IPV6]
+              IANA, "IPv6 Multicast Address Space Registry", n.d.,
+              <https://www.iana.org/assignments/ipv6-multicast-
+              addresses>.
+
+   [RFC3180]  Meyer, D. and P. Lothberg, "GLOP Addressing in 233/8",
+              BCP 53, RFC 3180, DOI 10.17487/RFC3180, September 2001,
+              <https://www.rfc-editor.org/rfc/rfc3180>.
+
+   [RFC3261]  Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston,
+              A., Peterson, J., Sparks, R., Handley, M., and E.
+              Schooler, "SIP: Session Initiation Protocol", RFC 3261,
+              DOI 10.17487/RFC3261, July 2002,
+              <https://www.rfc-editor.org/rfc/rfc3261>.
+
+   [RFC3678]  Thaler, D., Fenner, B., and B. Quinn, "Socket Interface
+              Extensions for Multicast Source Filters", RFC 3678,
+              DOI 10.17487/RFC3678, January 2004,
+              <https://www.rfc-editor.org/rfc/rfc3678>.
+
+   [RFC9364]  Hoffman, P., "DNS Security Extensions (DNSSEC)", BCP 237,
+              RFC 9364, DOI 10.17487/RFC9364, February 2023,
+              <https://www.rfc-editor.org/rfc/rfc9364>.
+
+   [RFC9499]  Hoffman, P. and K. Fujiwara, "DNS Terminology", BCP 219,
+              RFC 9499, DOI 10.17487/RFC9499, March 2024,
+              <https://www.rfc-editor.org/rfc/rfc9499>.
+
+   [RFC10028] Karstens, N., Farinacci, D., and M. McBride, "Updates to
+              Dynamic IPv6 Multicast Address Group IDs", RFC 10028,
+              DOI 10.17487/RFC10028, August 2026,
+              <https://www.rfc-editor.org/rfc/rfc10028>.
+
+Appendix A.  Design Rationale
+
+   This appendix is not normative.
+
+A.1.  Why MCAST.ARPA
+
+   The ARPA domain exists for infrastructure of this kind.  [RFC3172]
+   says that infrastructure domains elsewhere in the DNS should be
+   considered for migration into ARPA "as and when appropriate", and the
+   move of MCAST.NET was proposed in [I-D.ietf-mboned-mcast-arpa] and in
+   the first version of this document.
+
+   Names for IPv6 addresses have to be put somewhere, and this document
+   changes how names for IPv4 addresses are managed.  This is a good
+   opportunity to put them all in the right place, and the DNAME record
+   means that nobody has to change anything as a result.
+
+A.2.  Why One Domain for Both Address Families
+
+   An earlier version of this document used MCAST6.ARPA for IPv6.  A
+   single domain needs one addition to the ARPA zone and one zone to be
+   operated, and is easier to remember.  The cost is that an IPv4
+   address label cannot be the same as a scope label, which is not much
+   of a constraint.
+
+A.3.  Why the Scope Is Part of the Name
+
+   If the scope were left out, one name would have an address record for
+   every scope, and anybody who used the name would be given addresses
+   in scopes that they did not want.  PTR records for addresses in
+   different scopes would also have the same target, hiding a
+   distinction that matters to somebody trying to work out where a
+   packet might go.
+
+   One consequence is that a name for an IPv4 address does not also have
+   an AAAA record, even if an IPv6 address has been assigned for the
+   same purpose.  [I-D.ietf-mboned-mcast-arpa] allowed a name to have
+   both, and [RFC3678] suggests that an application might use such a
+   name to choose a group.  An application that does this for IPv6 has
+   to choose a scope, and the choice is better made in the name than
+   left to the order of records in a response.
+
+A.4.  Why Names Are Not Limited to Particular Blocks
+
+   [I-D.ietf-mboned-mcast-arpa] limited names to addresses in
+   224.0.0.0/24 and 224.0.1.0/24 for IPv4, and in FF01::/16 and
+   FF02::/16 for IPv6.  This document has no such limit.  The IANA
+   registries contain individually assigned addresses in other blocks,
+   including every variable-scope IPv6 address, and those are no less
+   useful to somebody reading a packet capture.  The registration is
+   what matters, not the block it is in.
+
+A.5.  Why There Are Aliases, but Only a Few
+
+   Somebody who knows the IPv6 all-nodes address by that name should not
+   be surprised by what the DNS calls it, and nor should somebody who
+   knows that 224.0.0.1 is called "all-systems", which is the name that
+   it already has.  Publishing both names in both address families lets
+   either be used.
+
+   More than one name for an address makes it less obvious that two
+   people are talking about the same thing, and invites arguments about
+   which name should be the target of the PTR record.  New assignments
+   have no existing practice to accommodate, and so no need for an
+   alias.
+
+A.6.  Why Ranges Have No Names
+
+   Some registrations cover tens of thousands of addresses, or more, and
+   in the case of variable-scope registrations each of those is repeated
+   in every scope.  Wildcard records could give every address in a range
+   the same name, but that name could not usefully be mapped back to an
+   address, and wildcards cannot represent a range that does not end on
+   a convenient boundary.
+
+A.7.  Why Labels Are Not Simply Derived from Descriptions
+
+   The descriptions in the registries were written for people.  Many
+   contain spaces and punctuation, some are long, and a few are used for
+   more than one address.  Automatic conversion would produce some poor
+   names that could not easily be changed later.
+
+Appendix B.  Reverse Mapping in December 2026
+
+   These observations were made on 23 December 2026.
+
+   The zones MCAST.NET and 224.IN-ADDR.ARPA are signed, and can be
+   validated from the root zone.  The Local Network Control Block,
+   224.0.0.0/24, had 65 registrations of single addresses, of which 23
+   had PTR records: 224.0.0.0 to 224.0.0.2, 224.0.0.4 to 224.0.0.22, and
+   224.0.0.251.  Among those with no PTR record were 224.0.0.102 (HSRP),
+   224.0.0.111 (Babel), 224.0.0.252 (Link-local Multicast Name
+   Resolution) and 224.0.0.121 (ALL_V4_RIFT_ROUTERS).
+
+   The name F.F.IP6.ARPA did not exist, and so there was no reverse
+   mapping for any IPv6 multicast address.
+
+Appendix C.  Proposed Labels for Existing Assignments
+
+   This section is intended to be removed before publication.
+
+   A proposed address label for each existing assigned address, chosen
+   according to Section 9.1, can be found in the "labels" directory of
+   https://github.com/draft-jabley/draft-jabley-multicast-ptr
+   (https://github.com/draft-jabley/draft-jabley-multicast-ptr).  The
+   list is intended to show that the request is practical and to save
+   the IANA some work.  Comments on it are welcome, especially from
+   registrants.
+
+Appendix D.  Change History
+
+   This section is intended to be removed before publication.
+
+D.1.  draft-jabley-multicast-ptr-01
+
+   Changed the title, which was "DNS Reverse Mapping for Multicast
+   Addresses", and rewrote most of the text to make it shorter.
+
+   Names for IPv6 addresses are now in MCAST.ARPA, along with those for
+   IPv4, and MCAST6.ARPA is no longer proposed.  Names in MCAST.NET now
+   continue to resolve by means of a DNAME record, and those that do not
+   correspond to a label in the registry are preserved.
+
+   The IPv6 multicast scope registry that this document proposed was
+   created by RFC 7346 in 2014, so this document now adds a column to
+   it.  Scope labels follow the names in that registry.
+
+   Specified which registrations have names, and that ranges do not.
+   Added rules for the syntax, uniqueness and choice of labels, which
+   had been left to the discretion of the IANA.  The all-systems and
+   all-nodes addresses have aliases, but no others do.  Added a pointer
+   to a list of proposed labels for existing assignments.
+
+   Now updates RFC 3307, RFC 5771 and RFC 7346.  Changed the intended
+   status to Standards Track, since RFC 3172 expects a Standards Track
+   document for a new domain under ARPA.
+
+   Added Operational Considerations, Security Considerations with some
+   content, a design rationale and a description of the current state of
+   the DNS.
+
+   Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.
+
+Acknowledgments
+
+   This document follows [I-D.ietf-mboned-mcast-arpa], which made names
+   in the DNS a mandatory part of some IPv4 multicast address
+   assignments, and left reverse mapping for IPv6 to a separate
+   document.  Michael Richardson contributed to a revision of this
+   document in 2014.
+
+   This document was prepared with the help of two AI tools.  Claude
+   Code (Claude Opus 5.6, Anthropic) was used to explore ideas, to
+   research prior work, to check statements about other documents and
+   IANA registries, and to check the document for internal consistency.
+   Lumo (Lumo Max 2.0, Proton) was used for an independent review of the
+   document before submission.  The text was written and edited by the
+   authors and by both tools, and it is difficult to assess precisely
+   how much each contributed.  The authors reviewed the final text and
+   are responsible for its content.
+
+Authors' Addresses
+
+   Joe Abley
+   Cloudflare
+   Email: jabley@cloudflare.com
+
+
+   Tim Wicinski
+   Cox Communications
+   Email: tjw.ietf@gmail.com
+
+
+   Peter Koch
+   DENIC eG
+   Email: pk@DENIC.DE
+
+
+   Leo Vegoda
+   Email: leo@vegoda.org

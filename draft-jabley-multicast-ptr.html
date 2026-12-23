@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="Common,Latin" name="scripts">
+<meta content="initial-scale=1.0" name="viewport">
+<title>DNS Names for Multicast Addresses</title>
+<meta content="Joe Abley" name="author">
+<meta content="Tim Wicinski" name="author">
+<meta content="Peter Koch" name="author">
+<meta content="Leo Vegoda" name="author">
+<meta content="
+       Some of the IPv4 multicast addresses assigned by the IANA have names in
+the Domain Name System (DNS), but many do not, and no IPv6 multicast
+address has one. 
+       This document adds a DNS label to the IANA's multicast address
+registries, and specifies how those labels are used to publish names for
+individually assigned multicast addresses in both address families. The
+names are published in a new domain, MCAST.ARPA, which replaces MCAST.NET.
+This document updates RFC 3307, RFC 5771 and RFC 7346. 
+    " name="description">
+<meta content="xml2rfc 3.35.0" name="generator">
+<meta content="dns" name="keyword">
+<meta content="multicast" name="keyword">
+<meta content="mcast.arpa" name="keyword">
+<meta content="reverse mapping" name="keyword">
+<meta content="draft-jabley-multicast-ptr-latest" name="ietf.draft">
+<!-- Generator version information:
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
+    google-i18n-address 3.1.1
+    intervaltree 3.2.1
+    Jinja2 3.1.6
+    lxml 6.2.1
+    natsort 8.4.0
+    platformdirs 4.14.9
+    pycountry 24.6.1
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
+-->
+<link href="draft-jabley-multicast-ptr.xml" rel="alternate" type="application/rfc+xml">
+<link href="#copyright" rel="license">
+<style type="text/css">@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('Lora SemiBold'), local('Lora-SemiBold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-semibold-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Oxygen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Oxygen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --background-color: #fff;
+  --text-color: #222;
+  --title-color: #191919;
+  --link-color: #2a6496;
+  --highlight-color: #f9f9f9;
+  --line-color: #eee;
+  --pilcrow-weak: #ddd;
+  --pilcrow-strong: #bbb;
+  --small-font-size: 14.5px;
+  --font-mono: 'Oxygen Mono', monospace;
+  --font-title: "Sofia Sans Semi Condensed", sans-serif;
+  scrollbar-color: #bbb #eee;
+}
+body {
+  max-width: 600px;
+  margin: 75px auto;
+  padding: 0 5px;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  font: 16px/22px "Lora", serif;
+  scroll-behavior: smooth;
+}
+
+.ears {
+  display: none;
+}
+
+/* headings */
+section {
+  clear: both;
+}
+.section-number {
+  padding-right: 0.5em;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  font-weight: 680;
+  margin: 0.8em 0 0.3em;
+  font-size-adjust: 0.5;
+  color: var(--title-color);
+}
+h1 {
+  &#title {
+    font-size: 32px;
+    line-height: 40px;
+    clear: both;
+    margin: 1.5em 0 0.2em;
+  }
+  &#rfcnum {
+    margin: 1.5em 0 0.2em;
+    & + h1#title {
+      margin: 0.2em 0;
+    }
+  }
+}
+
+h1, h2, h3 {
+  font-size: 22px;
+  line-height: 27px;
+}
+h4, h5, h6 {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+/* general structure */
+.author {
+  padding-bottom: 0.3em;
+  vertical-align: top;
+}
+#abstract+p {
+  font-size: 18px;
+  line-height: 24px;
+  & code, & samp, & tt {
+    font-size: 16px;
+    line-height: 0;
+  }
+}
+
+p {
+  padding: 0;
+  margin: 0.5em 0;
+  text-align: left;
+}
+div {
+  margin: 0;
+}
+.alignRight {
+  margin: 1em 0;
+  &.art-text {
+    background-color: var(--highlight-color);
+    border: 1px solid var(--line-color);
+    border-radius: 3px;
+    padding: 0.5em 1em 0;
+    margin-bottom: 0.5em;
+    & pre {
+      padding: 0;
+      width: auto;
+    }
+  }
+  & > *:first-child {
+    border: none;
+    margin: 0;
+    float: right;
+    clear: both;
+  }
+  & > *:nth-child(2) {
+    clear: both;
+    display: block;
+    border: none;
+  }
+}
+svg {
+  display: block;
+  /* font-family isn't space-separated, but =~ will have to do */
+  &[font-family~="monospace" i], & [font-family~="monospace" i] {
+    font-family: var(--font-mono);
+  }
+}
+.alignCenter {
+  margin: 1em 0;
+  &.art-text {
+    background-color: var(--highlight-color);
+    border: 1px solid var(--line-color);
+    border-radius: 3px;
+    padding: 0.5em 1em 0;
+    margin-bottom: 0.5em;
+    & pre {
+      padding: 0;
+      width: auto;
+    }
+  }
+  & > *:first-child {
+    border: none;
+    /* this isn't optimal, but it's an existence proof.  PrinceXML doesn't
+       support flexbox yet.
+    */
+    display: table;
+    margin: 0 auto;
+  }
+}
+
+/* lists */
+ol, ul {
+  padding: 0;
+  margin: 0 0 0.5em 2em;
+  & :is(ol, ul) {
+    margin-left: 1em;
+  }
+}
+li {
+  margin: 0 0 0.25em 0;
+}
+ul.empty, .ulEmpty {
+  list-style-type: none;
+  & li {
+    margin-top: 0.5em;
+  }
+}
+:is(ul, ol).compact, .ulCompact, .olCompact {
+  margin: 0 0 0 2em;
+  & li {
+    margin: 0;
+    & :first-child { margin-top: 0; }
+    & :last-child { margin-bottom: 0; }
+  }
+}
+
+/* definition lists */
+dl {
+  clear: left;
+  --indent: 3ch;
+  /* --indent: attr(indent ch); not supported in any browser, but we can dream */
+  &.olPercent {
+    --indent: 5ch;
+    & > dt {
+      min-width: calc(var(--indent) - 2ch);
+      float: none;
+    }
+  }
+
+  dl > dd > & {
+    margin-top: 0.5em;
+    margin-bottom: 0;
+  }
+
+  &:not(.dlNewline) > dt {
+    float: left;
+    margin-right: 2ch;
+    min-width: 8ch;
+  }
+  & > dd {
+    margin-bottom: .8em;
+    margin-left: var(--indent) !important; /* stupid element overrides */
+    min-height: 2ex;
+  }
+}
+:is(dl.compact, .dlCompact) > dd {
+  margin-bottom: 0;
+  & > :is(:first-child, .break:first-child + *) {
+    margin-top: 0;
+  }
+  & > :is(:last-child) {
+    margin-bottom: 0;
+  }
+}
+:is(dd, span).break {
+  display: none;
+}
+
+/* links */
+a {
+  text-decoration: none;
+  &[href] {
+    color: var(--link-color);
+    &:hover { text-decoration: underline; }
+    &.selfRef {
+      color: var(--text-color);
+      &:hover {
+        text-decoration: none;
+        background-color: var(--highlight-color);
+      }
+    }
+  }
+}
+.iref + a[href].internal {
+  color: var(--text-color);
+}
+a.xref:is(.cite, .auto), :is(#status-of-memo, #copyright) a {
+  white-space: nowrap;
+}
+
+/* Figures */
+tt, code, pre {
+  background-color: var(--highlight-color);
+  font: 14px/22px var(--font-mono);
+}
+tt, code {
+  /* changing the font for inline elements leads to different ascender
+     and descender heights; as we want to retain baseline alignment,
+     remove leading to avoid altering the final height of lines
+     note: this fails if these blocks take an entire line,
+     a different solution would be great */
+  line-height: 0;
+}
+:is(h1, h2, h3, h4, h5, h6) :is(tt, code) {
+  font-size: 84%;
+}
+pre {
+  border: 1px solid var(--line-color);
+  font-size: 13.5px;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+  margin: 5px;
+  padding: 5px;
+}
+img {
+  max-width: 100%;
+}
+figure {
+  margin: 0.5em 0;
+  padding: 0;
+  & blockquote {
+    margin: 0.8em 0.4em 0.4em;
+  }
+}
+figcaption, caption {
+  font-style: italic;
+  margin: 0.5em 1.5em;
+  text-align: left;
+  caption-side: bottom;
+}
+@media screen {
+  /* Auto-collapse boilerplate. */
+  :is(#status-of-memo, #copyright) {
+    & p {
+      margin: -2px 0;
+      max-height: 0;
+      transition: max-height 2s ease, margin 0.5s ease 0.5s;
+      overflow: hidden;
+    }
+    &:hover p,
+    & h2:target ~ p {
+      margin: 0.5em 0;
+      max-height: 500px;
+      overflow: auto;
+    }
+  }
+  pre, svg {
+    display: inline-block;
+    /* In the horizontal direction, sometimes people make over-sized figures.
+       Scrollbars for those is therefore necessary: auto adds them as necessary..
+       In the vertical direction, the line-height can combine with the font
+       asender/descender height to produce scrollbars: hidden avoids that. */
+    overflow: auto hidden;
+  }
+  pre {
+    max-width: 100%;
+    width: calc(100% - 22px - 1em);
+  }
+  svg {
+    max-width: calc(100% - 22px - 1em);
+  }
+  figure pre {
+    display: block;
+    width: calc(100% - 25px);
+  }
+  :is(pre, svg) + .pilcrow {
+    display: inline-block;
+    vertical-align: text-bottom;
+    padding-bottom: 8px;
+  }
+}
+
+/* aside, blockquote */
+aside, blockquote {
+  margin-left: 0;
+  padding: 0 2em;
+  font-style: italic;
+}
+blockquote {
+  margin: 1em 0;
+  border-left: 2px var(--pilcrow-strong) solid;
+}
+cite {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+
+/* tables */
+table {
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  &.right { margin-left: auto; }
+  &.center { margin-left: auto; margin-right: auto; }
+  &.left { margin-right: auto; }
+  & .text-left { text-align: left; }
+  & .text-center { text-align: center; }
+  & .text-right { text-align: right; }
+  & caption {
+    margin: 0;
+    padding: 3px 0 3px 1em;
+  }
+  & p { margin: 0; }
+}
+
+thead, tbody {
+  border: 1px solid var(--line-color);
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 10px;
+}
+th {
+  background-color: var(--line-color);
+}
+:is(tr:nth-child(2n), thead+tbody > tr:nth-child(2n+1)) > td {
+  background-color: var(--background-color);
+}
+:is(tr:nth-child(2n+1), thead+tbody > tr:nth-child(2n)) > td {
+  background-color: var(--highlight-color);
+}
+
+/* pilcrow */
+a.pilcrow {
+  margin-left: 3px;
+  opacity: 0.2;
+  user-select: none;
+  &[href] {
+    color: var(--pilcrow-weak);
+    &:hover { text-decoration: none; }
+  }
+  @media not print {
+    :hover > &, &:focus {
+      opacity: 1;
+    }
+    &[href]:hover {
+      color: var(--pilcrow-strong);
+      background-color: transparent;
+    }
+  }
+  @media print {
+    display: none;
+  }
+}
+
+/* misc */
+hr {
+  border: 0;
+  border-top: 1px solid var(--line-color);
+}
+.bcp14 {
+  font-variant: small-caps;
+  font-weight: 600;
+  font-size: var(--small-font-size);
+}
+.role {
+  font-variant: all-small-caps;
+}
+sub, sup {
+  line-height: 1;
+  font-size: 80%;
+}
+
+/* info block */
+#identifiers {
+  margin: 0;
+  font-size: var(--small-font-size);
+  line-height: 18px;
+  --identifier-width: 15ch;
+  & dt {
+    width: var(--identifier-width);
+    min-width: var(--identifier-width);
+    clear: left;
+    float: left;
+    text-align: right;
+    margin-right: 1ch;
+  }
+  & dd {
+    margin: 0;
+    margin-left: calc(1em + var(--identifier-width)) !important;
+    min-width: 5em;
+  }
+  & .authors {
+    & .author {
+      display: inline-block;
+      margin-right: 1.5em;
+    }
+    & .org {
+      font-style: italic;
+    }
+  }
+}
+
+/* The prepared/rendered info at the very bottom of the page */
+.docInfo {
+  color: #999;
+  font-size: 0.9em;
+  font-style: italic;
+  margin-top: 2em;
+  & .prepared {
+    float: right;
+  }
+}
+
+/* table of contents */
+#toc {
+  padding: 0.75em 0 2em 0;
+  margin-bottom: 1em;
+
+  & nav {
+    & ul {
+      margin: 0 0.5em 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    & li {
+      line-height: 1.3em;
+      margin: 2px 0;
+      padding-left: 1.2em;
+      text-indent: -1.2em;
+    }
+  }
+  & a.xref {
+    white-space: normal;
+  }
+}
+
+.references {
+  & > dt {
+    text-align: right;
+    font-weight: bold;
+    min-width: 10ch;
+    margin-right: 1.5ch;
+    &:target::before {
+      content: "⇒";
+      margin: 0 10px 0 -25px;
+    }
+  }
+  & > dd {
+    margin-left: 12ch !important;
+    overflow: visible;
+    & .refInstance {
+      margin-bottom: 0.8em;
+    }
+    & .ascii {
+      margin-bottom: 0.25em;
+    }
+  }
+}
+
+#rfc\.index\.index + ul {
+  margin-left: 0;
+}
+
+/* authors */
+address.vcard {
+  font-style: normal;
+  max-width: 20em;
+  margin: 1em auto 1em 0;
+
+  & .nameRole {
+    font-weight: 700;
+    margin-left: 0;
+  }
+  & .label {
+    margin: 0.5em 0;
+  }
+  & .type {
+    display: none;
+  }
+  & .alternative-contact {
+    margin: 0.5em 0 0.25em 0;
+  }
+  & .non-ascii {
+    margin: 0 0 0 2em;
+  }
+  & div.left {
+    text-align: left;
+  }
+  & div.right {
+    text-align: right;
+  }
+}
+
+hr.addr {
+  border-top: 1px dashed;
+  margin: 0;
+  color: #ddd;
+  max-width: calc(100% - 16px);
+}
+@media (min-width: 500px) {
+  #authors-addresses {
+    & > section {
+      column-count: 2;
+      column-gap: 20px;
+    }
+    & > section > h2 {
+      column-span: all;
+    }
+    /* hack for break-inside: avoid-column */
+    & address {
+      display: inline-block;
+      break-inside: avoid-column;
+    }
+  }
+}
+
+/* Comments */
+.rfcEditorRemove {
+  & p:first-of-type {
+    font-style: italic;
+  }
+}
+.cref {
+  background-color: rgba(249, 232, 105, 0.3);
+  padding: 2px 4px;
+}
+.crefSource {
+  font-style: italic;
+}
+
+@media screen {
+  #toc {
+    & nav {
+      font-family: var(--font-title);
+      font-weight: 360;
+      & > ul { margin-bottom: 2em; }
+      & ul {
+        margin: 0 0 0 4px;
+        & :is(p, li) {
+          margin: 2px 0;
+        }
+      }
+    }
+    & a.toplink {
+      float: right;
+    }
+  }
+}
+@media not screen {
+  #toc a.toplink {
+    display: none;
+  }
+}
+
+
+/* TOC layout for smaller screens */
+@media screen and (max-width: 929px) {
+  #toc {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    padding: 1px 0 0 0;
+    margin: 0;
+    border-bottom: 1px solid #ccc;
+    opacity: 0.6;
+    & h2 {
+      margin: 0;
+      padding: 2px 0 2px 6px;
+      padding-right: 1em;
+      font-size: 18px;
+      line-height: 24px;
+      min-width: 190px;
+      text-align: right;
+      background-color: #444;
+      color: white;
+      cursor: pointer;
+      &::before { /* css hamburger */
+        float: right;
+        position: relative;
+        width: 1em;
+        height: 1px;
+        left: -164px;
+        margin: 8px 0 0 0;
+        background: white none repeat scroll 0 0;
+        box-shadow: 0 4px 0 0 white, 0 8px 0 0 white;
+        content: "";
+      }
+    }
+    & nav {
+      display: none;
+      background-color: var(--background-color);
+      padding: 0.5em 1em 1em;
+      overflow: auto;
+      overscroll-behavior: contain;
+      height: calc(100vh - 48px);
+      border-left: 1px solid #ddd;
+    }
+    &.active {
+      opacity: 1;
+      & nav { display: block; }
+    }
+    /* Make the collapsed ToC header render white on gray also when it's a link */
+    & h2 a,
+    & h2 a:is(:link, :focus, :hover),
+    & a.toplink,
+    & a.toplink:hover {
+      color: white;
+      background-color: #444;
+      text-decoration: none;
+    }
+    & a.toplink {
+      margin: 2px 0.5em 0;
+    }
+  }
+}
+
+/* TOC layout for wide screens */
+@media screen and (min-width: 930px) {
+  body {
+    padding-right: 360px;
+    padding-right: calc(min(180px + 20%, 500px));
+  }
+  #toc {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    right: calc(50vw - 480px);
+    width: 312px;
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+    & h2 {
+      margin: 0;
+      padding: 0.25em 1em 1em 0;
+    }
+    & nav {
+      display: block;
+      height: calc(90vh - 84px);
+      bottom: 0;
+      padding: 0.5em 0 2em;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    & a.toplink {
+      margin: 8px 0.5em 0;
+    }
+  }
+  img { /* future proofing */
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* pagination */
+@media print {
+  body {
+    width: 100%;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  #n-copyright-notice {
+    border-bottom: none;
+  }
+  #toc {
+    page-break-before: always;
+    border-top: none;
+    padding-top: 0;
+  }
+  #n-introduction {
+    page-break-before: always;
+  }
+  figure, pre, .vcard {
+    page-break-inside: avoid;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  :is(h2, h3, h4, h5, h6)+*, dd {
+    page-break-before: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 10pt;
+  }
+  table {
+    border: 1px solid #ddd;
+  }
+  td {
+    border-top: 1px solid #ddd;
+  }
+}
+
+@page :first {
+  padding-top: 0;
+  @top-left {
+    content: normal;
+    border: none;
+  }
+  @top-center {
+    content: normal;
+    border: none;
+  }
+  @top-right {
+    content: normal;
+    border: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin-bottom: 45mm;
+  padding-top: 20px;
+}
+
+/* Dark mode. */
+@media (prefers-color-scheme: dark) {
+:root {
+  --background-color: #121212;
+  --text-color: #f0f0f0;
+  --title-color: #fff;
+  --link-color: #4da4f0;
+  --highlight-color: #282828;
+  --line-color: #444;
+  --pilcrow-weak: #444;
+  --pilcrow-strong: #666;
+  scrollbar-color: #777 #333;
+}
+}
+
+/* SVG Trick: a prefix match works because only black and white are allowed */
+svg {
+  & :is([stroke="black"], [stroke^="#000"]) {
+    stroke: var(--text-color);
+  }
+  & :is([stroke="white"], [stroke^="#fff"]) {
+    stroke: var(--background-color);
+  }
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
+    fill: var(--text-color);
+  }
+  & :is([fill="white"], [fill^="#fff"]) {
+    fill: var(--background-color);
+  }
+}
+</style>
+
+</head>
+<body class="xml2rfc">
+<table class="ears">
+<thead><tr>
+<td class="left">Internet-Draft</td>
+<td class="center">DNS Names for Multicast</td>
+<td class="right">December 2026</td>
+</tr></thead>
+<tfoot><tr>
+<td class="left">Abley, et al.</td>
+<td class="center">Expires 26 June 2027</td>
+<td class="right">[Page]</td>
+</tr></tfoot>
+</table>
+<div id="external-metadata" class="document-information"></div>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">Workgroup:</dt>
+<dd class="workgroup">MBONE Deployment</dd>
+<dt class="label-internet-draft">Internet-Draft:</dt>
+<dd class="internet-draft">draft-jabley-multicast-ptr-latest</dd>
+<dt class="label-updates">Updates:</dt>
+<dd class="updates">
+<a href="https://www.rfc-editor.org/rfc/rfc3307" class="eref">3307</a>, <a href="https://www.rfc-editor.org/rfc/rfc5771" class="eref">5771</a>, <a href="https://www.rfc-editor.org/rfc/rfc7346" class="eref">7346</a> (if approved)</dd>
+<dt class="label-published">Published:</dt>
+<dd class="published">
+<time datetime="2026-12-23" class="published">23 December 2026</time>
+    </dd>
+<dt class="label-intended-status">Intended Status:</dt>
+<dd class="intended-status">Standards Track</dd>
+<dt class="label-expires">Expires:</dt>
+<dd class="expires"><time datetime="2027-06-26">26 June 2027</time></dd>
+<dt class="label-authors">Authors:</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">J. Abley</div>
+<div class="org">Cloudflare</div>
+</div>
+<div class="author">
+      <div class="author-name">T. Wicinski</div>
+<div class="org">Cox Communications</div>
+</div>
+<div class="author">
+      <div class="author-name">P. Koch</div>
+<div class="org">DENIC eG</div>
+</div>
+<div class="author">
+      <div class="author-name">L. Vegoda</div>
+</div>
+</dd>
+</dl>
+</div>
+<h1 id="title">DNS Names for Multicast Addresses</h1>
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
+<p id="section-abstract-1">Some of the IPv4 multicast addresses assigned by the IANA have names in
+the Domain Name System (DNS), but many do not, and no IPv6 multicast
+address has one.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">This document adds a DNS label to the IANA's multicast address
+registries, and specifies how those labels are used to publish names for
+individually assigned multicast addresses in both address families. The
+names are published in a new domain, MCAST.ARPA, which replaces MCAST.NET.
+This document updates RFC 3307, RFC 5771 and RFC 7346.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+</section>
+<section class="note rfcEditorRemove" id="section-note.1">
+      <h2 id="name-about-this-document">
+<a href="#name-about-this-document" class="section-name selfRef">About This Document</a>
+      </h2>
+<p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">
+        The latest revision of this draft can be found at <span><a href="https://draft-jabley.github.io/draft-jabley-multicast-ptr/draft-jabley-multicast-ptr.html">https://draft-jabley.github.io/draft-jabley-multicast-ptr/draft-jabley-multicast-ptr.html</a></span>.
+        Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-jabley-multicast-ptr/">https://datatracker.ietf.org/doc/draft-jabley-multicast-ptr/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-3">
+        Discussion of this document takes place on the
+        MBONE Deployment Working Group mailing list (<span><a href="mailto:mboned@ietf.org">mailto:mboned@ietf.org</a></span>),
+        which is archived at <span><a href="https://mailarchive.ietf.org/arch/browse/mboned/">https://mailarchive.ietf.org/arch/browse/mboned/</a></span>.
+        Subscribe at <span><a href="https://www.ietf.org/mailman/listinfo/mboned/">https://www.ietf.org/mailman/listinfo/mboned/</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
+<p id="section-note.1-4">Source for this draft and an issue tracker can be found at
+        <span><a href="https://github.com/draft-jabley/draft-jabley-multicast-ptr">https://github.com/draft-jabley/draft-jabley-multicast-ptr</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
+        </h2>
+<p id="section-boilerplate.1-1">
+        This Internet-Draft is submitted in full conformance with the
+        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">
+        Internet-Drafts are working documents of the Internet Engineering Task
+        Force (IETF). Note that other groups may also distribute working
+        documents as Internet-Drafts. The list of current Internet-Drafts is
+        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">
+        Internet-Drafts are draft documents valid for a maximum of six months
+        and may be updated, replaced, or obsoleted by other documents at any
+        time. It is inappropriate to use Internet-Drafts as reference
+        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">
+        This Internet-Draft will expire on 26 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document. Code Components extracted from this
+            document must include Revised BSD License text as described in
+            Section 4.e of the Trust Legal Provisions and are provided without
+            warranty as described in the Revised BSD License.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="toc">
+<section id="section-toc.1">
+        <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">Table of Contents</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-which-addresses-have-names" class="internal xref">Which Addresses Have Names</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-address-labels" class="internal xref">Address Labels</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-syntax" class="internal xref">Syntax</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-uniqueness" class="internal xref">Uniqueness</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-choosing-a-label" class="internal xref">Choosing a Label</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-aliases" class="internal xref">Aliases</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-naming-scheme" class="internal xref">Naming Scheme</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-ipv4-multicast-addresses" class="internal xref">IPv4 Multicast Addresses</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-ipv6-multicast-addresses" class="internal xref">IPv6 Multicast Addresses</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-names-constructed-from-alia" class="internal xref">Names Constructed from Alias Labels</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-existing-names-in-mcastnet" class="internal xref">Existing Names in MCAST.NET</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-examples" class="internal xref">Examples</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-an-ipv4-address" class="internal xref">An IPv4 Address</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-a-fixed-scope-ipv6-address" class="internal xref">A Fixed-Scope IPv6 Address</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-a-variable-scope-ipv6-addre" class="internal xref">A Variable-Scope IPv6 Address</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-operational-considerations" class="internal xref">Operational Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-address-labels-in-the-multi" class="internal xref">Address Labels in the Multicast Registries</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-scope-labels" class="internal xref">Scope Labels</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
+                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-the-mcastarpa-domain" class="internal xref">The MCAST.ARPA Domain</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4">
+                <p id="section-toc.1-1.9.2.4.1"><a href="#section-9.4" class="auto internal xref">9.4</a>.  <a href="#name-zones" class="internal xref">Zones</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.5">
+                <p id="section-toc.1-1.9.2.5.1"><a href="#section-9.5" class="auto internal xref">9.5</a>.  <a href="#name-transition-from-mcastnet" class="internal xref">Transition from MCAST.NET</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
+                <p id="section-toc.1-1.11.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-mcastarpa" class="internal xref">Why MCAST.ARPA</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
+                <p id="section-toc.1-1.11.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-one-domain-for-both-add" class="internal xref">Why One Domain for Both Address Families</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
+                <p id="section-toc.1-1.11.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-the-scope-is-part-of-th" class="internal xref">Why the Scope Is Part of the Name</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4">
+                <p id="section-toc.1-1.11.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-names-are-not-limited-t" class="internal xref">Why Names Are Not Limited to Particular Blocks</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.5">
+                <p id="section-toc.1-1.11.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-there-are-aliases-but-o" class="internal xref">Why There Are Aliases, but Only a Few</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.6">
+                <p id="section-toc.1-1.11.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-ranges-have-no-names" class="internal xref">Why Ranges Have No Names</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.7">
+                <p id="section-toc.1-1.11.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-why-labels-are-not-simply-d" class="internal xref">Why Labels Are Not Simply Derived from Descriptions</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-reverse-mapping-in-december" class="internal xref">Reverse Mapping in December 2026</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-proposed-labels-for-existin" class="internal xref">Proposed Labels for Existing Assignments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1">
+                <p id="section-toc.1-1.14.2.1.1"><a href="#appendix-D.1" class="auto internal xref">D.1</a>.  <a href="#name-draft-jabley-multicast-ptr-" class="internal xref">draft-jabley-multicast-ptr-01</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+<div id="intro">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
+      </h2>
+<p id="section-1-1">The DNS <span>[<a href="#RFC1034" class="cite xref">RFC1034</a>]</span> <span>[<a href="#RFC1035" class="cite xref">RFC1035</a>]</span> provides for the mapping of IPv4
+addresses to names using PTR records under IN-ADDR.ARPA. The same
+approach is specified for IPv6 addresses, using IP6.ARPA, in
+<span>[<a href="#RFC3596" class="cite xref">RFC3596</a>]</span>.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">Multicast addresses that are permanently assigned are assigned by the
+IANA, and recorded in the registries <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> and <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span>.
+Those addresses turn up in packet captures, router configuration and
+the output of diagnostic tools, where a name is easier to recognise
+than a number.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">Some assigned IPv4 multicast addresses have names in the MCAST.NET
+domain, and corresponding PTR records. Publication of those names is not
+part of the assignment process specified in <span>[<a href="#RFC5771" class="cite xref">RFC5771</a>]</span>, and many
+assignments have no name. No IPv6 multicast address has one. The
+situation in December 2026 is described in <a href="#current" class="auto internal xref">Appendix B</a>.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">This document makes the name part of the assignment. Each individually
+assigned address has a DNS label in the registry, and the DNS is
+populated from the registry. Names for both address families are
+published in a new domain, MCAST.ARPA. Names in MCAST.NET continue to
+resolve, as described in <a href="#mcast-net" class="auto internal xref">Section 5.4</a>.<a href="#section-1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="conventions-and-definitions">
+<section id="section-2">
+      <h2 id="name-conventions-and-definitions">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
+      </h2>
+<p id="section-2-1">This document uses DNS terminology as defined in <span>[<a href="#RFC9499" class="cite xref">RFC9499</a>]</span>. Domain
+names that appear in the text without a trailing dot are fully
+qualified.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-2">
+        <dt id="section-2-2.1">Assigned address:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.2">
+          <p id="section-2-2.2.1">A single multicast address recorded in <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> or <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span> as
+assigned for a particular purpose. Addresses that are recorded as
+reserved, unassigned or deprecated are not assigned addresses.<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.3">Address label:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.4">
+          <p id="section-2-2.4.1">The DNS label recorded in a registry for an assigned address.<a href="#section-2-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.5">Alias label:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.6">
+          <p id="section-2-2.6.1">A second DNS label recorded in a registry for an assigned address, as
+described in <a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#section-2-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.7">Scope label:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.8">
+          <p id="section-2-2.8.1">The DNS label recorded in a registry for an IPv6 multicast scope.<a href="#section-2-2.8.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.9">Fixed-scope address:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.10">
+          <p id="section-2-2.10.1">An IPv6 assigned address whose registration specifies one scope.<a href="#section-2-2.10.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-2.11">Variable-scope address:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-2.12">
+          <p id="section-2-2.12.1">An IPv6 assigned address whose registration is valid in all scopes,
+written with an "X" in place of the scope value, as in FF0X::101.<a href="#section-2-2.12.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="eligible">
+<section id="section-3">
+      <h2 id="name-which-addresses-have-names">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-which-addresses-have-names" class="section-name selfRef">Which Addresses Have Names</a>
+      </h2>
+<p id="section-3-1">Each assigned address has an address label, and has a name constructed
+from it as described in <a href="#naming" class="auto internal xref">Section 5</a>, with the exceptions below.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">The following have no address label, and no name as a result of this
+document:<a href="#section-3-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3-3.1">
+          <p id="section-3-3.1.1">registrations of more than one address, whether written as a range or
+as a prefix;<a href="#section-3-3.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-3.2">
+          <p id="section-3-3.2.1">IPv4 relative addresses used with scoped multicast ranges, which are
+offsets and not addresses;<a href="#section-3-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-3.3">
+          <p id="section-3-3.3.1">IPv6 permanent group identifiers (<span><a href="https://rfc-editor.org/rfc/rfc3307#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC3307" class="cite xref">RFC3307</a>]</span>) and
+dynamic group identifiers <span>[<a href="#RFC10028" class="cite xref">RFC10028</a>]</span>, which are not addresses;<a href="#section-3-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-3.4">
+          <p id="section-3-3.4.1">registry entries whose only purpose is to refer to a registration made
+elsewhere, such as those with the description "variable scope
+allocation"; and<a href="#section-3-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-3-3.5">
+          <p id="section-3-3.5.1">assigned addresses for which the designated expert has agreed that
+publishing a name would be undesirable.<a href="#section-3-3.5.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+</section>
+</div>
+<div id="labels">
+<section id="section-4">
+      <h2 id="name-address-labels">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-address-labels" class="section-name selfRef">Address Labels</a>
+      </h2>
+<div id="syntax">
+<section id="section-4.1">
+        <h3 id="name-syntax">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-syntax" class="section-name selfRef">Syntax</a>
+        </h3>
+<p id="section-4.1-1">An address label is between 1 and 63 characters long, and consists only
+of ASCII letters, digits and hyphens. It neither begins nor ends with a
+hyphen, following the syntax for host names in <span>[<a href="#RFC1123" class="cite xref">RFC1123</a>]</span>, and does not
+have hyphens in both the third and fourth positions, since such labels
+are reserved by <span>[<a href="#RFC5890" class="cite xref">RFC5890</a>]</span>. Address labels are compared without regard
+to case.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="uniqueness">
+<section id="section-4.2">
+        <h3 id="name-uniqueness">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-uniqueness" class="section-name selfRef">Uniqueness</a>
+        </h3>
+<p id="section-4.2-1">An IPv4 address label is unique among all the registries in
+<span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span>. It is not the same as any scope label, since IPv4 names and
+scope labels appear at the same level in MCAST.ARPA, and it does not match
+an existing name in MCAST.NET that is used for a different address.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">An IPv6 address label is unique within each scope. The label of a
+variable-scope address is used in every scope, and so must differ from
+the label of every other variable-scope address and of every fixed-scope
+address. Fixed-scope addresses with different scopes may share a label.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-3">If a fixed-scope address and a variable-scope address are the same address
+once the scope of the former is substituted for the "X" in the latter,
+the two registrations have the same address label.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+<p id="section-4.2-4">Where IPv4 and IPv6 addresses have been assigned for the same purpose,
+they should have the same address label. The exceptions are described in
+<a href="#aliases" class="auto internal xref">Section 4.4</a>.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="choosing">
+<section id="section-4.3">
+        <h3 id="name-choosing-a-label">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-choosing-a-label" class="section-name selfRef">Choosing a Label</a>
+        </h3>
+<p id="section-4.3-1">An applicant for a multicast address proposes an address label as part
+of the application. The label should be recognisable to somebody who
+knows the protocol or application concerned, but not the address. If the
+applicant proposes no label, or one that does not meet the requirements
+of this section, the IANA chooses one in consultation with the
+designated expert.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">The designated expert checks that the label is not misleading. A label
+that suggests an association with an unrelated protocol, product or
+organisation should be refused.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+<p id="section-4.3-3">Some addresses are assigned by Standards Action or IESG Approval rather
+than by Expert Review. A document that requests an assignment should
+include the address label in its request. In the absence of a designated
+expert, those checks are part of the review of the document.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
+<p id="section-4.3-4">An address label should not be changed once it has been published, since
+names constructed from it may have been copied into configuration. When an
+assignment is removed, its label should not be used for a different
+purpose for at least a year. This is the same as the period in <span><a href="https://rfc-editor.org/rfc/rfc5771#section-12.2" class="relref">Section 12.2</a> of [<a href="#RFC5771" class="cite xref">RFC5771</a>]</span> for addresses returned when a temporary assignment
+ends.<a href="#section-4.3-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="aliases">
+<section id="section-4.4">
+        <h3 id="name-aliases">
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-aliases" class="section-name selfRef">Aliases</a>
+        </h3>
+<p id="section-4.4-1">The IPv4 address 224.0.0.1 and the IPv6 addresses FF01::1 and FF02::1 were
+assigned for the same purpose, but are commonly known by different names:
+"all-systems" for IPv4 and "all-nodes" for IPv6. Each of these addresses
+has the name that its users expect as its address label, and the other
+name as an alias label:<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<span id="name-alias-labels"></span><table class="center" id="table-1">
+          <caption>
+<a href="#table-1" class="selfRef">Table 1</a>:
+<a href="#name-alias-labels" class="selfRef">Alias Labels</a>
+          </caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Address</th>
+              <th class="text-left" rowspan="1" colspan="1">Address Label</th>
+              <th class="text-left" rowspan="1" colspan="1">Alias Label</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">224.0.0.1</td>
+              <td class="text-left" rowspan="1" colspan="1">all-systems</td>
+              <td class="text-left" rowspan="1" colspan="1">all-nodes</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">FF01::1</td>
+              <td class="text-left" rowspan="1" colspan="1">all-nodes</td>
+              <td class="text-left" rowspan="1" colspan="1">all-systems</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">FF02::1</td>
+              <td class="text-left" rowspan="1" colspan="1">all-nodes</td>
+              <td class="text-left" rowspan="1" colspan="1">all-systems</td>
+            </tr>
+          </tbody>
+        </table>
+<p id="section-4.4-3">The requirements for syntax and uniqueness in this section apply to alias
+labels as they do to address labels.<a href="#section-4.4-3" class="pilcrow">¶</a></p>
+<p id="section-4.4-4">Alias labels exist only to accommodate current practice when the registries
+are first populated with labels. No others are to be assigned. A new
+assignment has one label.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="naming">
+<section id="section-5">
+      <h2 id="name-naming-scheme">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-naming-scheme" class="section-name selfRef">Naming Scheme</a>
+      </h2>
+<div id="ipv4-multicast-addresses">
+<section id="section-5.1">
+        <h3 id="name-ipv4-multicast-addresses">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-ipv4-multicast-addresses" class="section-name selfRef">IPv4 Multicast Addresses</a>
+        </h3>
+<p id="section-5.1-1">The name of an IPv4 assigned address is its address label followed by
+MCAST.ARPA. An A record at that name contains the address, and a PTR
+record for the address contains the name.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="naming6">
+<section id="section-5.2">
+        <h3 id="name-ipv6-multicast-addresses">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-ipv6-multicast-addresses" class="section-name selfRef">IPv6 Multicast Addresses</a>
+        </h3>
+<p id="section-5.2-1">The name of an IPv6 assigned address is its address label, followed by
+the scope label for its scope, followed by MCAST.ARPA. An AAAA record at
+that name contains the address, and a PTR record for the address contains
+the name.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">A variable-scope address has one name for each scope that has a scope
+label, since addresses that differ only in their scope identify different
+groups <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.2-3">Scope labels are specified in <a href="#scope-labels" class="auto internal xref">Section 9.2</a>.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="alias-names">
+<section id="section-5.3">
+        <h3 id="name-names-constructed-from-alia">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-names-constructed-from-alia" class="section-name selfRef">Names Constructed from Alias Labels</a>
+        </h3>
+<p id="section-5.3-1">An alias label is used to construct a name in the same way as an address
+label. The A or AAAA record at that name contains the same address. There
+is no PTR record whose target is a name constructed from an alias label,
+so each address maps to exactly one name.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="mcast-net">
+<section id="section-5.4">
+        <h3 id="name-existing-names-in-mcastnet">
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-existing-names-in-mcastnet" class="section-name selfRef">Existing Names in MCAST.NET</a>
+        </h3>
+<p id="section-5.4-1">Names in MCAST.NET have been in use for many years, and appear in
+software, configuration and specifications. For example, SIP user agents
+can register using the name "sip.mcast.net" (<span><a href="https://rfc-editor.org/rfc/rfc3261#section-10.2.6" class="relref">Section 10.2.6</a> of [<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>). These names continue to resolve, by means of a DNAME record
+<span>[<a href="#RFC6672" class="cite xref">RFC6672</a>]</span> at MCAST.NET whose target is MCAST.ARPA. Software that does
+not understand DNAME records is given a CNAME record that has been
+synthesised from it.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.4-2">For this to work, every name beneath MCAST.NET needs a counterpart in
+MCAST.ARPA. Any that do not correspond to a label in the registry are also
+published in MCAST.ARPA, with the same records, but no new names of that
+kind are added.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.4-3">New uses of names in MCAST.NET are discouraged. This document does not
+specify a date after which they will stop working.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="examples">
+<section id="section-6">
+      <h2 id="name-examples">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-examples" class="section-name selfRef">Examples</a>
+      </h2>
+<div id="an-ipv4-address">
+<section id="section-6.1">
+        <h3 id="name-an-ipv4-address">
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-an-ipv4-address" class="section-name selfRef">An IPv4 Address</a>
+        </h3>
+<p id="section-6.1-1">The address 224.0.1.1 is assigned for use by the Network Time Protocol.
+With the address label "ntp", the records are:<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<div class="lang-dns-zone sourcecode" id="section-6.1-2">
+<pre>
+$ORIGIN mcast.arpa.
+ntp             IN  A     224.0.1.1
+
+$ORIGIN 224.in-addr.arpa.
+1.1.0           IN  PTR   ntp.mcast.arpa.
+</pre><a href="#section-6.1-2" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="a-fixed-scope-ipv6-address">
+<section id="section-6.2">
+        <h3 id="name-a-fixed-scope-ipv6-address">
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-a-fixed-scope-ipv6-address" class="section-name selfRef">A Fixed-Scope IPv6 Address</a>
+        </h3>
+<p id="section-6.2-1">The link-local address FF02::1:6 is assigned for use by the Babel routing
+protocol. With the address label "babel", the records are:<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<div class="lang-dns-zone sourcecode" id="section-6.2-2">
+<pre>
+$ORIGIN mcast.arpa.
+babel.link-local        IN  AAAA  ff02::1:6
+
+$ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa.
+6.0.0.0.1.0.0.0         IN  PTR   babel.link-local.mcast.arpa.
+</pre><a href="#section-6.2-2" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="a-variable-scope-ipv6-address">
+<section id="section-6.3">
+        <h3 id="name-a-variable-scope-ipv6-addre">
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-a-variable-scope-ipv6-addre" class="section-name selfRef">A Variable-Scope IPv6 Address</a>
+        </h3>
+<p id="section-6.3-1">The variable-scope address FF0X::101 is assigned for use by the Network
+Time Protocol. With the address label "ntp", the forward records are:<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<div class="lang-dns-zone sourcecode" id="section-6.3-2">
+<pre>
+$ORIGIN mcast.arpa.
+ntp.interface-local     IN  AAAA  ff01::101
+ntp.link-local          IN  AAAA  ff02::101
+ntp.realm-local         IN  AAAA  ff03::101
+ntp.admin-local         IN  AAAA  ff04::101
+ntp.site-local          IN  AAAA  ff05::101
+ntp.organization-local  IN  AAAA  ff08::101
+ntp.global              IN  AAAA  ff0e::101
+</pre><a href="#section-6.3-2" class="pilcrow">¶</a>
+</div>
+<p id="section-6.3-3">There is a PTR record for each of the seven addresses. The one for the
+site-local address is:<a href="#section-6.3-3" class="pilcrow">¶</a></p>
+<div class="lang-dns-zone sourcecode" id="section-6.3-4">
+<pre>
+$ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.5.0.f.f.ip6.arpa.
+1.0.1.0.0.0.0.0         IN  PTR   ntp.site-local.mcast.arpa.
+</pre><a href="#section-6.3-4" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="operational-considerations">
+<section id="section-7">
+      <h2 id="name-operational-considerations">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-operational-considerations" class="section-name selfRef">Operational Considerations</a>
+      </h2>
+<p id="section-7-1">The names specified in this document are intended mainly for the
+convenience of people. Protocols and applications that use assigned
+multicast addresses are generally better served by using the addresses
+directly, since doing so does not depend on the DNS. Those that already
+use names in MCAST.NET are not affected.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">Zones generated from the registries should be small. In December 2026
+the registries contained around 340 IPv4 addresses and around 830 IPv6
+addresses, counting variable-scope addresses once for each scope, that
+would have names according to <a href="#eligible" class="auto internal xref">Section 3</a>.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">Operators who use multicast addresses that are not assigned by the IANA,
+such as those in 239.0.0.0/8, may want to provide reverse mapping for
+them locally. This document does not specify how to do so.<a href="#section-7-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="security">
+<section id="section-8">
+      <h2 id="name-security-considerations">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-8-1">A name obtained from a PTR record describes what an address was assigned
+for. It says nothing about who is sending traffic to the group, or
+whether that traffic is what the name suggests, and is not suitable as
+the basis of a security policy.<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-8-2">Software that looks up a name to find out which group to join relies on
+the integrity of the answer. An attacker who can change the answer can
+direct the software to a different group.<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-3">The zones involved are signed using DNSSEC <span>[<a href="#RFC9364" class="cite xref">RFC9364</a>]</span>, which allows a
+validating resolver to detect names that have been tampered with.<a href="#section-8-3" class="pilcrow">¶</a></p>
+<p id="section-8-4">Labels are chosen in part by applicants, and might be chosen to mislead.
+The review described in <a href="#choosing" class="auto internal xref">Section 4.3</a> is intended to catch this. The
+restricted syntax of labels avoids the problems that arise when software
+displays arbitrary data received from the DNS.<a href="#section-8-4" class="pilcrow">¶</a></p>
+<p id="section-8-5">Looking up an address in the DNS discloses an interest in that address to
+the resolver, and possibly to others. This can reveal which protocols are
+in use on a network, including those whose traffic never leaves a link.
+This is already true of reverse mapping queries for multicast addresses,
+whether or not the response contains a name.<a href="#section-8-5" class="pilcrow">¶</a></p>
+<p id="section-8-6">The contents of the zones are derived from public registries, and there is
+no need to protect them from enumeration.<a href="#section-8-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="iana">
+<section id="section-9">
+      <h2 id="name-iana-considerations">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<div id="iana-labels">
+<section id="section-9.1">
+        <h3 id="name-address-labels-in-the-multi">
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-address-labels-in-the-multi" class="section-name selfRef">Address Labels in the Multicast Registries</a>
+        </h3>
+<p id="section-9.1-1">This document updates <span>[<a href="#RFC5771" class="cite xref">RFC5771</a>]</span> and <span>[<a href="#RFC3307" class="cite xref">RFC3307</a>]</span> to make an address
+label part of the registration of an assigned address, as described in
+<a href="#eligible" class="auto internal xref">Section 3</a> and <a href="#labels" class="auto internal xref">Section 4</a>. The registration policies in those documents
+are otherwise unchanged.<a href="#section-9.1-1" class="pilcrow">¶</a></p>
+<p id="section-9.1-2">The IANA is requested to add a "DNS Label" column to each registry in
+<span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> and <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span> that contains assigned addresses, and to
+add a corresponding field to its application forms. The column is empty
+for registrations that have no address label. Where there is also an alias
+label, it follows the address label in the same column.<a href="#section-9.1-2" class="pilcrow">¶</a></p>
+<p id="section-9.1-3">The IANA is requested to choose address labels for existing assigned
+addresses in consultation with the designated experts, as follows:<a href="#section-9.1-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-9.1-4">
+<li id="section-9.1-4.1">
+            <p id="section-9.1-4.1.1">If the address already has a PTR record whose target is a name in
+MCAST.NET, use the first label of that name, provided that it meets
+the requirements of <a href="#labels" class="auto internal xref">Section 4</a>.<a href="#section-9.1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-9.1-4.2">
+            <p id="section-9.1-4.2.1">Otherwise, derive a label from the description in the registry. A
+description that is not a valid label can often be made into one by
+replacing each sequence of other characters with a hyphen. Shorten or
+adjust the result where that makes for a better label, or where it is
+needed to make the label unique.<a href="#section-9.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-9.1-5">There is no need to contact the registrants of existing assignments
+first. The IANA is also requested to add the alias labels listed in
+<a href="#aliases" class="auto internal xref">Section 4.4</a>. A proposed set of labels is described in <a href="#proposed" class="auto internal xref">Appendix C</a>.<a href="#section-9.1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="scope-labels">
+<section id="section-9.2">
+        <h3 id="name-scope-labels">
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-scope-labels" class="section-name selfRef">Scope Labels</a>
+        </h3>
+<p id="section-9.2-1">This document updates <span>[<a href="#RFC7346" class="cite xref">RFC7346</a>]</span> to add a scope label to each assigned
+scope. The IANA is requested to add a "DNS Label" column to the "IPv6
+Multicast Address Scopes" registry, with the following contents. The
+column is empty for scopes that are reserved or unassigned.<a href="#section-9.2-1" class="pilcrow">¶</a></p>
+<span id="name-scope-labels-2"></span><table class="center" id="table-2">
+          <caption>
+<a href="#table-2" class="selfRef">Table 2</a>:
+<a href="#name-scope-labels-2" class="selfRef">Scope Labels</a>
+          </caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Value</th>
+              <th class="text-left" rowspan="1" colspan="1">Description</th>
+              <th class="text-left" rowspan="1" colspan="1">DNS Label</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">1</td>
+              <td class="text-left" rowspan="1" colspan="1">Interface-Local scope</td>
+              <td class="text-left" rowspan="1" colspan="1">interface-local</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">2</td>
+              <td class="text-left" rowspan="1" colspan="1">Link-Local scope</td>
+              <td class="text-left" rowspan="1" colspan="1">link-local</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">3</td>
+              <td class="text-left" rowspan="1" colspan="1">Realm-Local scope</td>
+              <td class="text-left" rowspan="1" colspan="1">realm-local</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">4</td>
+              <td class="text-left" rowspan="1" colspan="1">Admin-Local scope</td>
+              <td class="text-left" rowspan="1" colspan="1">admin-local</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">5</td>
+              <td class="text-left" rowspan="1" colspan="1">Site-Local scope</td>
+              <td class="text-left" rowspan="1" colspan="1">site-local</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">8</td>
+              <td class="text-left" rowspan="1" colspan="1">Organization-Local scope</td>
+              <td class="text-left" rowspan="1" colspan="1">organization-local</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">E</td>
+              <td class="text-left" rowspan="1" colspan="1">Global scope</td>
+              <td class="text-left" rowspan="1" colspan="1">global</td>
+            </tr>
+          </tbody>
+        </table>
+<p id="section-9.2-3">A document that assigns a new scope must also specify a scope label for
+it, which must be unique in the registry, follow the same syntax as an
+address label, and differ from every IPv4 address label and alias label.<a href="#section-9.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="mcast-arpa">
+<section id="section-9.3">
+        <h3 id="name-the-mcastarpa-domain">
+<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-the-mcastarpa-domain" class="section-name selfRef">The MCAST.ARPA Domain</a>
+        </h3>
+<p id="section-9.3-1">The IANA is requested to create the MCAST.ARPA domain, following the
+procedures in <span>[<a href="#RFC3172" class="cite xref">RFC3172</a>]</span>. The information required by <span><a href="https://rfc-editor.org/rfc/rfc3172#section-3" class="relref">Section 3</a> of [<a href="#RFC3172" class="cite xref">RFC3172</a>]</span> is as follows:<a href="#section-9.3-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-9.3-2">
+          <dt id="section-9.3-2.1">Name of the subdomain:</dt>
+          <dd style="margin-left: 1.5em" id="section-9.3-2.2">
+            <p id="section-9.3-2.2.1">MCAST.ARPA<a href="#section-9.3-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-9.3-2.3">Administration:</dt>
+          <dd style="margin-left: 1.5em" id="section-9.3-2.4">
+            <p id="section-9.3-2.4.1">The zone is administered by the IANA, and generated from the registries
+in <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> and <span>[<a href="#IANA-IPV6" class="cite xref">IANA-IPV6</a>]</span>.<a href="#section-9.3-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-9.3-2.5">Criteria for entries:</dt>
+          <dd style="margin-left: 1.5em" id="section-9.3-2.6">
+            <p id="section-9.3-2.6.1">The zone contains the names described in <a href="#naming" class="auto internal xref">Section 5</a>, and no others
+except those needed for the operation of the zone.<a href="#section-9.3-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="zones">
+<section id="section-9.4">
+        <h3 id="name-zones">
+<a href="#section-9.4" class="section-number selfRef">9.4. </a><a href="#name-zones" class="section-name selfRef">Zones</a>
+        </h3>
+<p id="section-9.4-1">The IANA is requested to:<a href="#section-9.4-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-9.4-2.1">
+            <p id="section-9.4-2.1.1">sign the MCAST.ARPA zone, and publish a secure delegation to it in the
+ARPA zone;<a href="#section-9.4-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-9.4-2.2">
+            <p id="section-9.4-2.2.1">publish PTR records for IPv4 assigned addresses in the reverse mapping
+zones for multicast addresses beneath IN-ADDR.ARPA, and change the
+targets of existing PTR records from names in MCAST.NET to the
+corresponding names in MCAST.ARPA;<a href="#section-9.4-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-9.4-2.3">
+            <p id="section-9.4-2.3.1">publish PTR records for IPv6 assigned addresses beneath
+0.F.F.IP6.ARPA, which corresponds to FF00::/12 and so to every
+permanently assigned IPv6 multicast address, in such a way that they
+can be validated using DNSSEC;<a href="#section-9.4-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-9.4-2.4">
+            <p id="section-9.4-2.4.1">leave in place any delegations beneath 233.IN-ADDR.ARPA for reverse
+mapping of GLOP addresses <span>[<a href="#RFC3180" class="cite xref">RFC3180</a>]</span>, which are the responsibility of
+the operators to whom those addresses belong; and<a href="#section-9.4-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-9.4-2.5">
+            <p id="section-9.4-2.5.1">update all of these zones promptly when the corresponding
+registrations are added, changed or removed.<a href="#section-9.4-2.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-9.4-3">The arrangement of zone cuts, the choice of name servers and the
+selection of DNSSEC parameters are left to the IANA.<a href="#section-9.4-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="transition">
+<section id="section-9.5">
+        <h3 id="name-transition-from-mcastnet">
+<a href="#section-9.5" class="section-number selfRef">9.5. </a><a href="#name-transition-from-mcastnet" class="section-name selfRef">Transition from MCAST.NET</a>
+        </h3>
+<p id="section-9.5-1">Once MCAST.ARPA has been populated, including with the existing names
+described in <a href="#mcast-net" class="auto internal xref">Section 5.4</a>, the IANA is requested to remove all names
+beneath MCAST.NET and to add this record to the MCAST.NET zone:<a href="#section-9.5-1" class="pilcrow">¶</a></p>
+<div class="lang-dns-zone sourcecode" id="section-9.5-2">
+<pre>
+mcast.net.      IN  DNAME  mcast.arpa.
+</pre><a href="#section-9.5-2" class="pilcrow">¶</a>
+</div>
+<p id="section-9.5-3">Other records at MCAST.NET itself are not affected. The IANA is requested
+to retain the registration of MCAST.NET, and to continue to sign and
+serve the zone.<a href="#section-9.5-3" class="pilcrow">¶</a></p>
+<p id="section-9.5-4">The IANA is also requested to change the note in <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> that says
+that addresses are listed in the DNS under MCAST.NET, so that it refers to
+MCAST.ARPA and to this document.<a href="#section-9.5-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="sec-combined-references">
+<section id="section-10">
+      <h2 id="name-references">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-references" class="section-name selfRef">References</a>
+      </h2>
+<div id="sec-normative-references">
+<section id="section-10.1">
+        <h3 id="name-normative-references">
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
+<dl class="references">
+<dt id="RFC1034">[RFC1034]</dt>
+        <dd>
+<span class="refAuthor">Mockapetris, P.</span>, <span class="refTitle">"Domain names - concepts and facilities"</span>, <span class="seriesInfo">STD 13</span>, <span class="seriesInfo">RFC 1034</span>, <span class="seriesInfo">DOI 10.17487/RFC1034</span>, <time datetime="1987-11" class="refDate">November 1987</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc1034">https://www.rfc-editor.org/rfc/rfc1034</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC1035">[RFC1035]</dt>
+        <dd>
+<span class="refAuthor">Mockapetris, P.</span>, <span class="refTitle">"Domain names - implementation and specification"</span>, <span class="seriesInfo">STD 13</span>, <span class="seriesInfo">RFC 1035</span>, <span class="seriesInfo">DOI 10.17487/RFC1035</span>, <time datetime="1987-11" class="refDate">November 1987</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc1035">https://www.rfc-editor.org/rfc/rfc1035</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC1123">[RFC1123]</dt>
+        <dd>
+<span class="refAuthor">Braden, R., Ed.</span>, <span class="refTitle">"Requirements for Internet Hosts - Application and Support"</span>, <span class="seriesInfo">STD 3</span>, <span class="seriesInfo">RFC 1123</span>, <span class="seriesInfo">DOI 10.17487/RFC1123</span>, <time datetime="1989-10" class="refDate">October 1989</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc1123">https://www.rfc-editor.org/rfc/rfc1123</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3172">[RFC3172]</dt>
+        <dd>
+<span class="refAuthor">Huston, G., Ed.</span>, <span class="refTitle">"Management Guidelines &amp; Operational Requirements for the Address and Routing Parameter Area Domain ("arpa")"</span>, <span class="seriesInfo">BCP 52</span>, <span class="seriesInfo">RFC 3172</span>, <span class="seriesInfo">DOI 10.17487/RFC3172</span>, <time datetime="2001-09" class="refDate">September 2001</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3172">https://www.rfc-editor.org/rfc/rfc3172</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3307">[RFC3307]</dt>
+        <dd>
+<span class="refAuthor">Haberman, B.</span>, <span class="refTitle">"Allocation Guidelines for IPv6 Multicast Addresses"</span>, <span class="seriesInfo">RFC 3307</span>, <span class="seriesInfo">DOI 10.17487/RFC3307</span>, <time datetime="2002-09" class="refDate">September 2002</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3307">https://www.rfc-editor.org/rfc/rfc3307</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3596">[RFC3596]</dt>
+        <dd>
+<span class="refAuthor">Thomson, S.</span>, <span class="refAuthor">Huitema, C.</span>, <span class="refAuthor">Ksinant, V.</span>, and <span class="refAuthor">M. Souissi</span>, <span class="refTitle">"DNS Extensions to Support IP Version 6"</span>, <span class="seriesInfo">STD 88</span>, <span class="seriesInfo">RFC 3596</span>, <span class="seriesInfo">DOI 10.17487/RFC3596</span>, <time datetime="2003-10" class="refDate">October 2003</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3596">https://www.rfc-editor.org/rfc/rfc3596</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4291">[RFC4291]</dt>
+        <dd>
+<span class="refAuthor">Hinden, R.</span> and <span class="refAuthor">S. Deering</span>, <span class="refTitle">"IP Version 6 Addressing Architecture"</span>, <span class="seriesInfo">RFC 4291</span>, <span class="seriesInfo">DOI 10.17487/RFC4291</span>, <time datetime="2006-02" class="refDate">February 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4291">https://www.rfc-editor.org/rfc/rfc4291</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5771">[RFC5771]</dt>
+        <dd>
+<span class="refAuthor">Cotton, M.</span>, <span class="refAuthor">Vegoda, L.</span>, and <span class="refAuthor">D. Meyer</span>, <span class="refTitle">"IANA Guidelines for IPv4 Multicast Address Assignments"</span>, <span class="seriesInfo">BCP 51</span>, <span class="seriesInfo">RFC 5771</span>, <span class="seriesInfo">DOI 10.17487/RFC5771</span>, <time datetime="2010-03" class="refDate">March 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5771">https://www.rfc-editor.org/rfc/rfc5771</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5890">[RFC5890]</dt>
+        <dd>
+<span class="refAuthor">Klensin, J.</span>, <span class="refTitle">"Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework"</span>, <span class="seriesInfo">RFC 5890</span>, <span class="seriesInfo">DOI 10.17487/RFC5890</span>, <time datetime="2010-08" class="refDate">August 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5890">https://www.rfc-editor.org/rfc/rfc5890</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6672">[RFC6672]</dt>
+        <dd>
+<span class="refAuthor">Rose, S.</span> and <span class="refAuthor">W. Wijngaards</span>, <span class="refTitle">"DNAME Redirection in the DNS"</span>, <span class="seriesInfo">RFC 6672</span>, <span class="seriesInfo">DOI 10.17487/RFC6672</span>, <time datetime="2012-06" class="refDate">June 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6672">https://www.rfc-editor.org/rfc/rfc6672</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7346">[RFC7346]</dt>
+      <dd>
+<span class="refAuthor">Droms, R.</span>, <span class="refTitle">"IPv6 Multicast Address Scopes"</span>, <span class="seriesInfo">RFC 7346</span>, <span class="seriesInfo">DOI 10.17487/RFC7346</span>, <time datetime="2014-08" class="refDate">August 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7346">https://www.rfc-editor.org/rfc/rfc7346</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="sec-informative-references">
+<section id="section-10.2">
+        <h3 id="name-informative-references">
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.ietf-mboned-mcast-arpa">[I-D.ietf-mboned-mcast-arpa]</dt>
+        <dd>
+<span class="refAuthor">Koch, P.</span> and <span class="refAuthor">L. Vegoda</span>, <span class="refTitle">"Moving MCAST.NET into the ARPA infrastructure top level domain"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mboned-mcast-arpa-03</span>, <time datetime="2011-07-05" class="refDate">5 July 2011</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mboned-mcast-arpa-03">https://datatracker.ietf.org/doc/html/draft-ietf-mboned-mcast-arpa-03</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="IANA-IPV4">[IANA-IPV4]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"IPv4 Multicast Address Space Registry"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.iana.org/assignments/multicast-addresses">https://www.iana.org/assignments/multicast-addresses</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="IANA-IPV6">[IANA-IPV6]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"IPv6 Multicast Address Space Registry"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.iana.org/assignments/ipv6-multicast-addresses">https://www.iana.org/assignments/ipv6-multicast-addresses</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3180">[RFC3180]</dt>
+        <dd>
+<span class="refAuthor">Meyer, D.</span> and <span class="refAuthor">P. Lothberg</span>, <span class="refTitle">"GLOP Addressing in 233/8"</span>, <span class="seriesInfo">BCP 53</span>, <span class="seriesInfo">RFC 3180</span>, <span class="seriesInfo">DOI 10.17487/RFC3180</span>, <time datetime="2001-09" class="refDate">September 2001</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3180">https://www.rfc-editor.org/rfc/rfc3180</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3261">[RFC3261]</dt>
+        <dd>
+<span class="refAuthor">Rosenberg, J.</span>, <span class="refAuthor">Schulzrinne, H.</span>, <span class="refAuthor">Camarillo, G.</span>, <span class="refAuthor">Johnston, A.</span>, <span class="refAuthor">Peterson, J.</span>, <span class="refAuthor">Sparks, R.</span>, <span class="refAuthor">Handley, M.</span>, and <span class="refAuthor">E. Schooler</span>, <span class="refTitle">"SIP: Session Initiation Protocol"</span>, <span class="seriesInfo">RFC 3261</span>, <span class="seriesInfo">DOI 10.17487/RFC3261</span>, <time datetime="2002-07" class="refDate">July 2002</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3261">https://www.rfc-editor.org/rfc/rfc3261</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3678">[RFC3678]</dt>
+        <dd>
+<span class="refAuthor">Thaler, D.</span>, <span class="refAuthor">Fenner, B.</span>, and <span class="refAuthor">B. Quinn</span>, <span class="refTitle">"Socket Interface Extensions for Multicast Source Filters"</span>, <span class="seriesInfo">RFC 3678</span>, <span class="seriesInfo">DOI 10.17487/RFC3678</span>, <time datetime="2004-01" class="refDate">January 2004</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3678">https://www.rfc-editor.org/rfc/rfc3678</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9364">[RFC9364]</dt>
+        <dd>
+<span class="refAuthor">Hoffman, P.</span>, <span class="refTitle">"DNS Security Extensions (DNSSEC)"</span>, <span class="seriesInfo">BCP 237</span>, <span class="seriesInfo">RFC 9364</span>, <span class="seriesInfo">DOI 10.17487/RFC9364</span>, <time datetime="2023-02" class="refDate">February 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9364">https://www.rfc-editor.org/rfc/rfc9364</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9499">[RFC9499]</dt>
+        <dd>
+<span class="refAuthor">Hoffman, P.</span> and <span class="refAuthor">K. Fujiwara</span>, <span class="refTitle">"DNS Terminology"</span>, <span class="seriesInfo">BCP 219</span>, <span class="seriesInfo">RFC 9499</span>, <span class="seriesInfo">DOI 10.17487/RFC9499</span>, <time datetime="2024-03" class="refDate">March 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9499">https://www.rfc-editor.org/rfc/rfc9499</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10028">[RFC10028]</dt>
+      <dd>
+<span class="refAuthor">Karstens, N.</span>, <span class="refAuthor">Farinacci, D.</span>, and <span class="refAuthor">M. McBride</span>, <span class="refTitle">"Updates to Dynamic IPv6 Multicast Address Group IDs"</span>, <span class="seriesInfo">RFC 10028</span>, <span class="seriesInfo">DOI 10.17487/RFC10028</span>, <time datetime="2026-08" class="refDate">August 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10028">https://www.rfc-editor.org/rfc/rfc10028</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="rationale">
+<section id="appendix-A">
+      <h2 id="name-design-rationale">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-design-rationale" class="section-name selfRef">Design Rationale</a>
+      </h2>
+<p id="appendix-A-1">This appendix is not normative.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="why-mcastarpa">
+<section id="appendix-A.1">
+        <h3 id="name-why-mcastarpa">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-why-mcastarpa" class="section-name selfRef">Why MCAST.ARPA</a>
+        </h3>
+<p id="appendix-A.1-1">The ARPA domain exists for infrastructure of this kind. <span>[<a href="#RFC3172" class="cite xref">RFC3172</a>]</span> says
+that infrastructure domains elsewhere in the DNS should be considered for
+migration into ARPA "as and when appropriate", and the move of MCAST.NET
+was proposed in <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> and in the first version
+of this document.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-2">Names for IPv6 addresses have to be put somewhere, and this document
+changes how names for IPv4 addresses are managed. This is a good
+opportunity to put them all in the right place, and the DNAME record means
+that nobody has to change anything as a result.<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-one-domain-for-both-address-families">
+<section id="appendix-A.2">
+        <h3 id="name-why-one-domain-for-both-add">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-why-one-domain-for-both-add" class="section-name selfRef">Why One Domain for Both Address Families</a>
+        </h3>
+<p id="appendix-A.2-1">An earlier version of this document used MCAST6.ARPA for IPv6. A single
+domain needs one addition to the ARPA zone and one zone to be operated,
+and is easier to remember. The cost is that an IPv4 address label cannot
+be the same as a scope label, which is not much of a constraint.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-the-scope-is-part-of-the-name">
+<section id="appendix-A.3">
+        <h3 id="name-why-the-scope-is-part-of-th">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-why-the-scope-is-part-of-th" class="section-name selfRef">Why the Scope Is Part of the Name</a>
+        </h3>
+<p id="appendix-A.3-1">If the scope were left out, one name would have an address record for
+every scope, and anybody who used the name would be given addresses in
+scopes that they did not want. PTR records for addresses in different
+scopes would also have the same target, hiding a distinction that matters
+to somebody trying to work out where a packet might go.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-2">One consequence is that a name for an IPv4 address does not also have an
+AAAA record, even if an IPv6 address has been assigned for the same
+purpose. <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> allowed a name to have both, and
+<span>[<a href="#RFC3678" class="cite xref">RFC3678</a>]</span> suggests that an application might use such a name to choose
+a group. An application that does this for IPv6 has to choose a scope, and
+the choice is better made in the name than left to the order of records in
+a response.<a href="#appendix-A.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-names-are-not-limited-to-particular-blocks">
+<section id="appendix-A.4">
+        <h3 id="name-why-names-are-not-limited-t">
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-names-are-not-limited-t" class="section-name selfRef">Why Names Are Not Limited to Particular Blocks</a>
+        </h3>
+<p id="appendix-A.4-1"><span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> limited names to addresses in 224.0.0.0/24
+and 224.0.1.0/24 for IPv4, and in FF01::/16 and FF02::/16 for IPv6. This
+document has no such limit. The IANA registries contain individually
+assigned addresses in other blocks, including every variable-scope IPv6
+address, and those are no less useful to somebody reading a packet
+capture. The registration is what matters, not the block it is in.<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-there-are-aliases-but-only-a-few">
+<section id="appendix-A.5">
+        <h3 id="name-why-there-are-aliases-but-o">
+<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-why-there-are-aliases-but-o" class="section-name selfRef">Why There Are Aliases, but Only a Few</a>
+        </h3>
+<p id="appendix-A.5-1">Somebody who knows the IPv6 all-nodes address by that name should not be
+surprised by what the DNS calls it, and nor should somebody who knows that
+224.0.0.1 is called "all-systems", which is the name that it already has.
+Publishing both names in both address families lets either be used.<a href="#appendix-A.5-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-2">More than one name for an address makes it less obvious that two people are
+talking about the same thing, and invites arguments about which name should
+be the target of the PTR record. New assignments have no existing practice
+to accommodate, and so no need for an alias.<a href="#appendix-A.5-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-ranges-have-no-names">
+<section id="appendix-A.6">
+        <h3 id="name-why-ranges-have-no-names">
+<a href="#appendix-A.6" class="section-number selfRef">A.6. </a><a href="#name-why-ranges-have-no-names" class="section-name selfRef">Why Ranges Have No Names</a>
+        </h3>
+<p id="appendix-A.6-1">Some registrations cover tens of thousands of addresses, or more, and in
+the case of variable-scope registrations each of those is repeated in
+every scope. Wildcard records could give every address in a range the same
+name, but that name could not usefully be mapped back to an address, and
+wildcards cannot represent a range that does not end on a convenient
+boundary.<a href="#appendix-A.6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-labels-are-not-simply-derived-from-descriptions">
+<section id="appendix-A.7">
+        <h3 id="name-why-labels-are-not-simply-d">
+<a href="#appendix-A.7" class="section-number selfRef">A.7. </a><a href="#name-why-labels-are-not-simply-d" class="section-name selfRef">Why Labels Are Not Simply Derived from Descriptions</a>
+        </h3>
+<p id="appendix-A.7-1">The descriptions in the registries were written for people. Many contain
+spaces and punctuation, some are long, and a few are used for more than
+one address. Automatic conversion would produce some poor names that could
+not easily be changed later.<a href="#appendix-A.7-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="current">
+<section id="appendix-B">
+      <h2 id="name-reverse-mapping-in-december">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-reverse-mapping-in-december" class="section-name selfRef">Reverse Mapping in December 2026</a>
+      </h2>
+<p id="appendix-B-1">These observations were made on 23 December 2026.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">The zones MCAST.NET and 224.IN-ADDR.ARPA are signed, and can be validated
+from the root zone. The Local Network Control Block, 224.0.0.0/24, had 65
+registrations of single addresses, of which 23 had PTR records: 224.0.0.0
+to 224.0.0.2, 224.0.0.4 to 224.0.0.22, and 224.0.0.251. Among those with
+no PTR record were 224.0.0.102 (HSRP), 224.0.0.111 (Babel), 224.0.0.252
+(Link-local Multicast Name Resolution) and 224.0.0.121
+(ALL_V4_RIFT_ROUTERS).<a href="#appendix-B-2" class="pilcrow">¶</a></p>
+<p id="appendix-B-3">The name F.F.IP6.ARPA did not exist, and so there was no reverse mapping
+for any IPv6 multicast address.<a href="#appendix-B-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="proposed">
+<section id="appendix-C">
+      <h2 id="name-proposed-labels-for-existin">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-proposed-labels-for-existin" class="section-name selfRef">Proposed Labels for Existing Assignments</a>
+      </h2>
+<p id="appendix-C-1">This section is intended to be removed before publication.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">A proposed address label for each existing assigned address, chosen
+according to <a href="#iana-labels" class="auto internal xref">Section 9.1</a>, can be found in the "labels" directory of
+<a href="https://github.com/draft-jabley/draft-jabley-multicast-ptr">https://github.com/draft-jabley/draft-jabley-multicast-ptr</a>.
+The list is intended to show that the request is practical and to save the
+IANA some work. Comments on it are welcome, especially from registrants.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="change-history">
+<section id="appendix-D">
+      <h2 id="name-change-history">
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
+      </h2>
+<p id="appendix-D-1">This section is intended to be removed before publication.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<div id="draft-jabley-multicast-ptr-01">
+<section id="appendix-D.1">
+        <h3 id="name-draft-jabley-multicast-ptr-">
+<a href="#appendix-D.1" class="section-number selfRef">D.1. </a><a href="#name-draft-jabley-multicast-ptr-" class="section-name selfRef">draft-jabley-multicast-ptr-01</a>
+        </h3>
+<p id="appendix-D.1-1">Changed the title, which was "DNS Reverse Mapping for Multicast
+Addresses", and rewrote most of the text to make it shorter.<a href="#appendix-D.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-2">Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
+and MCAST6.ARPA is no longer proposed. Names in MCAST.NET now continue
+to resolve by means of a DNAME record, and those that do not correspond
+to a label in the registry are preserved.<a href="#appendix-D.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-3">The IPv6 multicast scope registry that this document proposed was created
+by RFC 7346 in 2014, so this document now adds a column to it. Scope
+labels follow the names in that registry.<a href="#appendix-D.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-4">Specified which registrations have names, and that ranges do not. Added
+rules for the syntax, uniqueness and choice of labels, which had been left
+to the discretion of the IANA. The all-systems and all-nodes addresses have
+aliases, but no others do. Added a pointer to a list of proposed labels
+for existing assignments.<a href="#appendix-D.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-5">Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
+to Standards Track, since RFC 3172 expects a Standards Track document for
+a new domain under ARPA.<a href="#appendix-D.1-5" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-6">Added Operational Considerations, Security Considerations with some
+content, a design rationale and a description of the current state of the
+DNS.<a href="#appendix-D.1-6" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-7">Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.<a href="#appendix-D.1-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-E">
+      <h2 id="name-acknowledgments">
+<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      </h2>
+<p id="appendix-E-1">This document follows <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span>, which made names
+in the DNS a mandatory part of some IPv4 multicast address assignments,
+and left reverse mapping for IPv6 to a separate document. Michael
+Richardson contributed to a revision of this document in 2014.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
+<p id="appendix-E-2">This document was prepared with the help of two AI tools. Claude Code
+(Claude Opus 5.6, Anthropic) was used to explore ideas, to research prior
+work, to check statements about other documents and IANA registries, and
+to check the document for internal consistency. Lumo (Lumo Max 2.0,
+Proton) was used for an independent review of the document before
+submission. The text was written and edited by the authors and by both
+tools, and it is difficult to assess precisely how much each contributed.
+The authors reviewed the final text and are responsible for its content.<a href="#appendix-E-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-F">
+      <h2 id="name-authors-addresses">
+<a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Joe Abley</span></div>
+<div dir="auto" class="left"><span class="org">Cloudflare</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:jabley@cloudflare.com" class="email">jabley@cloudflare.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Tim Wicinski</span></div>
+<div dir="auto" class="left"><span class="org">Cox Communications</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:tjw.ietf@gmail.com" class="email">tjw.ietf@gmail.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Peter Koch</span></div>
+<div dir="auto" class="left"><span class="org">DENIC eG</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:pk@DENIC.DE" class="email">pk@DENIC.DE</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Leo Vegoda</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:leo@vegoda.org" class="email">leo@vegoda.org</a>
+</div>
+</address>
+</section>
+</div>
+<script>const toc = document.getElementById("toc");
+toc.querySelector("h2").addEventListener("click", e => {
+  toc.classList.toggle("active");
+});
+toc.querySelector("nav").addEventListener("click", e => {
+  toc.classList.remove("active");
+});
+</script>
+</body>
+</html>
