@@ -1278,10 +1278,13 @@ This document updates RFC 3307, RFC 5771 and RFC 7346.<a href="#section-abstract
                 <p id="section-toc.1-1.11.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-the-scope-is-part-of-th" class="internal xref">Why the Scope Is Part of the Name</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4">
-                <p id="section-toc.1-1.11.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-ranges-have-no-names" class="internal xref">Why Ranges Have No Names</a></p>
+                <p id="section-toc.1-1.11.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-names-are-not-limited-t" class="internal xref">Why Names Are Not Limited to Particular Blocks</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.5">
-                <p id="section-toc.1-1.11.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-labels-are-not-simply-d" class="internal xref">Why Labels Are Not Simply Derived from Descriptions</a></p>
+                <p id="section-toc.1-1.11.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-ranges-have-no-names" class="internal xref">Why Ranges Have No Names</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.6">
+                <p id="section-toc.1-1.11.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-labels-are-not-simply-d" class="internal xref">Why Labels Are Not Simply Derived from Descriptions</a></p>
 </li>
             </ul>
 </li>
@@ -1458,8 +1461,15 @@ designated expert.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
 <p id="section-4.3-2">The designated expert checks that the label is not misleading. A label
 that suggests an association with an unrelated protocol, product or
 organisation should be refused.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
-<p id="section-4.3-3">An address label should not be changed once it has been published, since
-names constructed from it may have been copied into configuration.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
+<p id="section-4.3-3">Some addresses are assigned by Standards Action or IESG Approval rather
+than by Expert Review. A document that requests an assignment should
+include the address label in its request. In the absence of a designated
+expert, those checks are part of the review of the document.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
+<p id="section-4.3-4">An address label should not be changed once it has been published, since
+names constructed from it may have been copied into configuration. When an
+assignment is removed, its label should not be used for a different
+purpose for at least a year. This is the same as the period in <span><a href="https://rfc-editor.org/rfc/rfc5771#section-12.2" class="relref">Section 12.2</a> of [<a href="#RFC5771" class="cite xref">RFC5771</a>]</span> for addresses returned when a temporary assignment
+ends.<a href="#section-4.3-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1499,9 +1509,12 @@ groups <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>.<a href="
         <h3 id="name-existing-names-in-mcastnet">
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-existing-names-in-mcastnet" class="section-name selfRef">Existing Names in MCAST.NET</a>
         </h3>
-<p id="section-5.3-1">Names in MCAST.NET have been in use for many years, and may appear in
-software and configuration. They continue to resolve, by means of a DNAME
-record <span>[<a href="#RFC6672" class="cite xref">RFC6672</a>]</span> at MCAST.NET whose target is MCAST.ARPA.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">Names in MCAST.NET have been in use for many years, and appear in
+software, configuration and specifications. For example, SIP user agents
+can register using the name "sip.mcast.net" (<span><a href="https://rfc-editor.org/rfc/rfc3261#section-10.2.6" class="relref">Section 10.2.6</a> of [<a href="#RFC3261" class="cite xref">RFC3261</a>]</span>). These names continue to resolve, by means of a DNAME record
+<span>[<a href="#RFC6672" class="cite xref">RFC6672</a>]</span> at MCAST.NET whose target is MCAST.ARPA. Software that does
+not understand DNAME records is given a CNAME record that has been
+synthesised from it.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <p id="section-5.3-2">For this to work, every name beneath MCAST.NET needs a counterpart in
 MCAST.ARPA. Any that do not correspond to an address label are also
 published in MCAST.ARPA, with the same records, but no new names of that
@@ -1589,9 +1602,11 @@ $ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.5.0.f.f.ip6.arpa.
       <h2 id="name-operational-considerations">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-operational-considerations" class="section-name selfRef">Operational Considerations</a>
       </h2>
-<p id="section-7-1">The names specified in this document are for the convenience of people.
-Protocols and applications that use assigned multicast addresses are
-expected to continue to use the addresses, and not to look them up.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">The names specified in this document are intended mainly for the
+convenience of people. Protocols and applications that use assigned
+multicast addresses are generally better served by using the addresses
+directly, since doing so does not depend on the DNS. Those that already
+use names in MCAST.NET are not affected.<a href="#section-7-1" class="pilcrow">¶</a></p>
 <p id="section-7-2">Zones generated from the registries should be small. In December 2026
 the registries contained around 340 IPv4 addresses and around 830 IPv6
 addresses, counting variable-scope addresses once for each scope, that
@@ -1610,19 +1625,22 @@ them locally. This document does not specify how to do so.<a href="#section-7-3"
 for. It says nothing about who is sending traffic to the group, or
 whether that traffic is what the name suggests, and is not suitable as
 the basis of a security policy.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">The zones involved are signed using DNSSEC <span>[<a href="#RFC9364" class="cite xref">RFC9364</a>]</span>, which allows a
-validating resolver to detect names that have been tampered with.<a href="#section-8-2" class="pilcrow">¶</a></p>
-<p id="section-8-3">Labels are chosen in part by applicants, and might be chosen to mislead.
+<p id="section-8-2">Software that looks up a name to find out which group to join relies on
+the integrity of the answer. An attacker who can change the answer can
+direct the software to a different group.<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-3">The zones involved are signed using DNSSEC <span>[<a href="#RFC9364" class="cite xref">RFC9364</a>]</span>, which allows a
+validating resolver to detect names that have been tampered with.<a href="#section-8-3" class="pilcrow">¶</a></p>
+<p id="section-8-4">Labels are chosen in part by applicants, and might be chosen to mislead.
 The review described in <a href="#choosing" class="auto internal xref">Section 4.3</a> is intended to catch this. The
 restricted syntax of labels avoids the problems that arise when software
-displays arbitrary data received from the DNS.<a href="#section-8-3" class="pilcrow">¶</a></p>
-<p id="section-8-4">Looking up an address in the DNS discloses an interest in that address to
+displays arbitrary data received from the DNS.<a href="#section-8-4" class="pilcrow">¶</a></p>
+<p id="section-8-5">Looking up an address in the DNS discloses an interest in that address to
 the resolver, and possibly to others. This can reveal which protocols are
 in use on a network, including those whose traffic never leaves a link.
 This is already true of reverse mapping queries for multicast addresses,
-whether or not the response contains a name.<a href="#section-8-4" class="pilcrow">¶</a></p>
-<p id="section-8-5">The contents of the zones are derived from public registries, and there is
-no need to protect them from enumeration.<a href="#section-8-5" class="pilcrow">¶</a></p>
+whether or not the response contains a name.<a href="#section-8-5" class="pilcrow">¶</a></p>
+<p id="section-8-6">The contents of the zones are derived from public registries, and there is
+no need to protect them from enumeration.<a href="#section-8-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana">
@@ -1776,11 +1794,16 @@ corresponding names in MCAST.ARPA;<a href="#section-9.4-2.2.1" class="pilcrow">�
             <p id="section-9.4-2.3.1">publish PTR records for IPv6 assigned addresses beneath
 0.F.F.IP6.ARPA, which corresponds to FF00::/12 and so to every
 permanently assigned IPv6 multicast address, in such a way that they
-can be validated using DNSSEC; and<a href="#section-9.4-2.3.1" class="pilcrow">¶</a></p>
+can be validated using DNSSEC;<a href="#section-9.4-2.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-9.4-2.4">
-            <p id="section-9.4-2.4.1">update all of these zones promptly when the corresponding
-registrations are added, changed or removed.<a href="#section-9.4-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-9.4-2.4.1">leave in place any delegations beneath 233.IN-ADDR.ARPA for reverse
+mapping of GLOP addresses <span>[<a href="#RFC3180" class="cite xref">RFC3180</a>]</span>, which are the responsibility of
+the operators to whom those addresses belong; and<a href="#section-9.4-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-9.4-2.5">
+            <p id="section-9.4-2.5.1">update all of these zones promptly when the corresponding
+registrations are added, changed or removed.<a href="#section-9.4-2.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-9.4-3">The arrangement of zone cuts, the choice of name servers and the
@@ -1803,6 +1826,9 @@ mcast.net.      IN  DNAME  mcast.arpa.
 <p id="section-9.5-3">Other records at MCAST.NET itself are not affected. The IANA is requested
 to retain the registration of MCAST.NET, and to continue to sign and
 serve the zone.<a href="#section-9.5-3" class="pilcrow">¶</a></p>
+<p id="section-9.5-4">The IANA is also requested to change the note in <span>[<a href="#IANA-IPV4" class="cite xref">IANA-IPV4</a>]</span> that says
+that addresses are listed in the DNS under MCAST.NET, so that it refers to
+MCAST.ARPA and to this document.<a href="#section-9.5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1883,6 +1909,18 @@ serve the zone.<a href="#section-9.5-3" class="pilcrow">¶</a></p>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"IPv6 Multicast Address Space Registry"</span>, <span>n.d.</span>, <span>&lt;<a href="https://www.iana.org/assignments/ipv6-multicast-addresses">https://www.iana.org/assignments/ipv6-multicast-addresses</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC3180">[RFC3180]</dt>
+        <dd>
+<span class="refAuthor">Meyer, D.</span> and <span class="refAuthor">P. Lothberg</span>, <span class="refTitle">"GLOP Addressing in 233/8"</span>, <span class="seriesInfo">BCP 53</span>, <span class="seriesInfo">RFC 3180</span>, <span class="seriesInfo">DOI 10.17487/RFC3180</span>, <time datetime="2001-09" class="refDate">September 2001</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3180">https://www.rfc-editor.org/rfc/rfc3180</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3261">[RFC3261]</dt>
+        <dd>
+<span class="refAuthor">Rosenberg, J.</span>, <span class="refAuthor">Schulzrinne, H.</span>, <span class="refAuthor">Camarillo, G.</span>, <span class="refAuthor">Johnston, A.</span>, <span class="refAuthor">Peterson, J.</span>, <span class="refAuthor">Sparks, R.</span>, <span class="refAuthor">Handley, M.</span>, and <span class="refAuthor">E. Schooler</span>, <span class="refTitle">"SIP: Session Initiation Protocol"</span>, <span class="seriesInfo">RFC 3261</span>, <span class="seriesInfo">DOI 10.17487/RFC3261</span>, <time datetime="2002-07" class="refDate">July 2002</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3261">https://www.rfc-editor.org/rfc/rfc3261</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3678">[RFC3678]</dt>
+        <dd>
+<span class="refAuthor">Thaler, D.</span>, <span class="refAuthor">Fenner, B.</span>, and <span class="refAuthor">B. Quinn</span>, <span class="refTitle">"Socket Interface Extensions for Multicast Source Filters"</span>, <span class="seriesInfo">RFC 3678</span>, <span class="seriesInfo">DOI 10.17487/RFC3678</span>, <time datetime="2004-01" class="refDate">January 2004</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3678">https://www.rfc-editor.org/rfc/rfc3678</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9364">[RFC9364]</dt>
         <dd>
 <span class="refAuthor">Hoffman, P.</span>, <span class="refTitle">"DNS Security Extensions (DNSSEC)"</span>, <span class="seriesInfo">BCP 237</span>, <span class="seriesInfo">RFC 9364</span>, <span class="seriesInfo">DOI 10.17487/RFC9364</span>, <time datetime="2023-02" class="refDate">February 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9364">https://www.rfc-editor.org/rfc/rfc9364</a>&gt;</span>. </dd>
@@ -1943,30 +1981,50 @@ every scope, and anybody who used the name would be given addresses in
 scopes that they did not want. PTR records for addresses in different
 scopes would also have the same target, hiding a distinction that matters
 to somebody trying to work out where a packet might go.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-2">One consequence is that a name for an IPv4 address does not also have an
+AAAA record, even if an IPv6 address has been assigned for the same
+purpose. <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> allowed a name to have both, and
+<span>[<a href="#RFC3678" class="cite xref">RFC3678</a>]</span> suggests that an application might use such a name to choose
+a group. An application that does this for IPv6 has to choose a scope, and
+the choice is better made in the name than left to the order of records in
+a response.<a href="#appendix-A.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-names-are-not-limited-to-particular-blocks">
+<section id="appendix-A.4">
+        <h3 id="name-why-names-are-not-limited-t">
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-names-are-not-limited-t" class="section-name selfRef">Why Names Are Not Limited to Particular Blocks</a>
+        </h3>
+<p id="appendix-A.4-1"><span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span> limited names to addresses in 224.0.0.0/24
+and 224.0.1.0/24 for IPv4, and in FF01::/16 and FF02::/16 for IPv6. This
+document has no such limit. The IANA registries contain individually
+assigned addresses in other blocks, including every variable-scope IPv6
+address, and those are no less useful to somebody reading a packet
+capture. The registration is what matters, not the block it is in.<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-ranges-have-no-names">
-<section id="appendix-A.4">
+<section id="appendix-A.5">
         <h3 id="name-why-ranges-have-no-names">
-<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-ranges-have-no-names" class="section-name selfRef">Why Ranges Have No Names</a>
+<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-why-ranges-have-no-names" class="section-name selfRef">Why Ranges Have No Names</a>
         </h3>
-<p id="appendix-A.4-1">Some registrations cover tens of thousands of addresses, or more, and in
+<p id="appendix-A.5-1">Some registrations cover tens of thousands of addresses, or more, and in
 the case of variable-scope registrations each of those is repeated in
 every scope. Wildcard records could give every address in a range the same
 name, but that name could not usefully be mapped back to an address, and
 wildcards cannot represent a range that does not end on a convenient
-boundary.<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
+boundary.<a href="#appendix-A.5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-labels-are-not-simply-derived-from-descriptions">
-<section id="appendix-A.5">
+<section id="appendix-A.6">
         <h3 id="name-why-labels-are-not-simply-d">
-<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-why-labels-are-not-simply-d" class="section-name selfRef">Why Labels Are Not Simply Derived from Descriptions</a>
+<a href="#appendix-A.6" class="section-number selfRef">A.6. </a><a href="#name-why-labels-are-not-simply-d" class="section-name selfRef">Why Labels Are Not Simply Derived from Descriptions</a>
         </h3>
-<p id="appendix-A.5-1">The descriptions in the registries were written for people. Many contain
+<p id="appendix-A.6-1">The descriptions in the registries were written for people. Many contain
 spaces and punctuation, some are long, and a few are used for more than
 one address. Automatic conversion would produce some poor names that could
-not easily be changed later.<a href="#appendix-A.5-1" class="pilcrow">¶</a></p>
+not easily be changed later.<a href="#appendix-A.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
