@@ -1,14 +1,15 @@
-VERSION=01
+LIBDIR := lib
+-include $(LIBDIR)/main.mk
 
-DRAFT=draft-jabley-multicast-ptr
-
-${DRAFT}-${VERSION}.txt: ${DRAFT}.txt
-	cp ${DRAFT}.txt ${DRAFT}-${VERSION}.txt
-	git add ${DRAFT}-${VERSION}.txt ${DRAFT}.txt
-
-%.txt: %.xml
-	unset DISPLAY; XML_LIBRARY=$(XML_LIBRARY):./src xml2rfc $? $@
-
-%.html: %.xml
-	unset DISPLAY; XML_LIBRARY=$(XML_LIBRARY):./src xml2rfc --html -o $@ $?
-
+$(LIBDIR)/main.mk:
+ifneq (,$(shell grep "path *= *$(LIBDIR)" .gitmodules 2>/dev/null))
+	git submodule sync
+	git submodule update --init
+else
+ifneq (,$(wildcard $(ID_TEMPLATE_HOME)))
+	ln -s "$(ID_TEMPLATE_HOME)" $(LIBDIR)
+else
+	git clone -q --depth 10 -b main \
+	    https://github.com/martinthomson/i-d-template $(LIBDIR)
+endif
+endif
