@@ -1,6 +1,6 @@
 ---
-title: "DNS Reverse Mapping for Multicast Addresses"
-abbrev: "Reverse Mapping for Multicast"
+title: "DNS Names for Multicast Addresses"
+abbrev: "DNS Names for Multicast"
 category: std
 
 docname: draft-jabley-multicast-ptr-latest
@@ -15,6 +15,7 @@ workgroup: "MBONE Deployment"
 keyword:
  - dns
  - multicast
+ - mcast.arpa
  - reverse mapping
 venue:
   group: "MBONE Deployment"
@@ -57,10 +58,9 @@ informative:
 
 --- abstract
 
-The mapping of IP addresses to names using the Domain Name System (DNS)
-is commonly known as "reverse mapping". Reverse mapping for the IPv4
-multicast addresses assigned by the IANA is incomplete, and for IPv6
-multicast addresses there is none at all.
+Some of the IPv4 multicast addresses assigned by the IANA have names in
+the Domain Name System (DNS), but many do not, and no IPv6 multicast
+address has one.
 
 This document adds a DNS label to the IANA's multicast address
 registries, and specifies how those labels are used to publish names for
@@ -362,7 +362,7 @@ addresses in consultation with the designated experts, as follows:
    needed to make the label unique.
 
 There is no need to contact the registrants of existing assignments
-first.
+first. A proposed set of labels is described in {{proposed}}.
 
 ## Scope Labels {#scope-labels}
 
@@ -530,11 +530,24 @@ no PTR record were 224.0.0.102 (HSRP), 224.0.0.111 (Babel), 224.0.0.252
 The name F.F.IP6.ARPA did not exist, and so there was no reverse mapping
 for any IPv6 multicast address.
 
+# Proposed Labels for Existing Assignments {#proposed}
+
+This section is intended to be removed before publication.
+
+A proposed address label for each existing assigned address, chosen
+according to {{iana-labels}}, can be found in the "labels" directory of
+<https://github.com/draft-jabley/draft-jabley-multicast-ptr>.
+The list is intended to show that the request is practical and to save the
+IANA some work. Comments on it are welcome, especially from registrants.
+
 # Change History
 
 This section is intended to be removed before publication.
 
 ## draft-jabley-multicast-ptr-01
+
+Changed the title, which was "DNS Reverse Mapping for Multicast
+Addresses".
 
 Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
 and MCAST6.ARPA is no longer proposed. Names in MCAST.NET that do not
