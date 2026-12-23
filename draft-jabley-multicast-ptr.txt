@@ -625,13 +625,6 @@ Table of Contents
 
 10.2.  Informative References
 
-   [I-D.ietf-mboned-mcast-arpa]
-              Koch, P. and L. Vegoda, "Moving MCAST.NET into the ARPA
-              infrastructure top level domain", Work in Progress,
-              Internet-Draft, draft-ietf-mboned-mcast-arpa-03, 5 July
-              2011, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              mboned-mcast-arpa-03>.
-
    [IANA-IPV4]
               IANA, "IPv4 Multicast Address Space Registry", n.d.,
               <https://www.iana.org/assignments/multicast-addresses>.
@@ -678,8 +671,9 @@ A.1.  Why MCAST.ARPA
    The ARPA domain exists for infrastructure of this kind.  [RFC3172]
    says that infrastructure domains elsewhere in the DNS should be
    considered for migration into ARPA "as and when appropriate", and the
-   move of MCAST.NET was proposed in [I-D.ietf-mboned-mcast-arpa] and in
-   the first version of this document.
+   move of MCAST.NET was proposed in the MBONED working group between
+   2007 and 2011.  That proposal, referred to below as the earlier
+   MBONED proposal, was not published as an RFC.
 
    Names for IPv6 addresses have to be put somewhere, and this document
    changes how names for IPv4 addresses are managed.  This is a good
@@ -705,7 +699,7 @@ A.3.  Why the Scope Is Part of the Name
 
    One consequence is that a name for an IPv4 address does not also have
    an AAAA record, even if an IPv6 address has been assigned for the
-   same purpose.  [I-D.ietf-mboned-mcast-arpa] allowed a name to have
+   same purpose.  The earlier MBONED proposal allowed a name to have
    both, and [RFC3678] suggests that an application might use such a
    name to choose a group.  An application that does this for IPv6 has
    to choose a scope, and the choice is better made in the name than
@@ -713,7 +707,7 @@ A.3.  Why the Scope Is Part of the Name
 
 A.4.  Why Names Are Not Limited to Particular Blocks
 
-   [I-D.ietf-mboned-mcast-arpa] limited names to addresses in
+   The earlier MBONED proposal limited names to addresses in
    224.0.0.0/24 and 224.0.1.0/24 for IPv4, and in FF01::/16 and
    FF02::/16 for IPv6.  This document has no such limit.  The IANA
    registries contain individually assigned addresses in other blocks,
@@ -1529,11 +1523,10 @@ E.1.  draft-jabley-multicast-ptr-01
 
 Acknowledgments
 
-   This document follows [I-D.ietf-mboned-mcast-arpa], which made names
-   in the DNS a mandatory part of some IPv4 multicast address
-   assignments, and left reverse mapping for IPv6 to a separate
-   document.  Michael Richardson contributed to a revision of this
-   document in 2014.
+   This document follows earlier work in the MBONED working group by
+   Peter Koch and Leo Vegoda, which proposed the MCAST.ARPA domain, and
+   would have made names in the DNS a mandatory part of some IPv4
+   multicast address assignments.
 
    This document was prepared with the help of two AI tools.  Claude
    Code (Claude Opus 5.6, Anthropic) was used to explore ideas, to
