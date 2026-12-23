@@ -85,10 +85,12 @@ Table of Contents
      4.1.  Syntax
      4.2.  Uniqueness
      4.3.  Choosing a Label
+     4.4.  Aliases
    5.  Naming Scheme
      5.1.  IPv4 Multicast Addresses
      5.2.  IPv6 Multicast Addresses
-     5.3.  Existing Names in MCAST.NET
+     5.3.  Names Constructed from Alias Labels
+     5.4.  Existing Names in MCAST.NET
    6.  Examples
      6.1.  An IPv4 Address
      6.2.  A Fixed-Scope IPv6 Address
@@ -109,8 +111,9 @@ Table of Contents
      A.2.  Why One Domain for Both Address Families
      A.3.  Why the Scope Is Part of the Name
      A.4.  Why Names Are Not Limited to Particular Blocks
-     A.5.  Why Ranges Have No Names
-     A.6.  Why Labels Are Not Simply Derived from Descriptions
+     A.5.  Why There Are Aliases, but Only a Few
+     A.6.  Why Ranges Have No Names
+     A.7.  Why Labels Are Not Simply Derived from Descriptions
    Appendix B.  Reverse Mapping in December 2026
    Appendix C.  Proposed Labels for Existing Assignments
    Appendix D.  Change History
@@ -141,7 +144,7 @@ Table of Contents
    individually assigned address has a DNS label in the registry, and
    the DNS is populated from the registry.  Names for both address
    families are published in a new domain, MCAST.ARPA.  Names in
-   MCAST.NET continue to resolve, as described in Section 5.3.
+   MCAST.NET continue to resolve, as described in Section 5.4.
 
 2.  Conventions and Definitions
 
@@ -156,6 +159,9 @@ Table of Contents
 
    Address label:  The DNS label recorded in a registry for an assigned
       address.
+
+   Alias label:  A second DNS label recorded in a registry for an
+      assigned address, as described in Section 4.4.
 
    Scope label:  The DNS label recorded in a registry for an IPv6
       multicast scope.
@@ -222,10 +228,8 @@ Table of Contents
    the latter, the two registrations have the same address label.
 
    Where IPv4 and IPv6 addresses have been assigned for the same
-   purpose, they should have the same address label, unless the
-   addresses are commonly known by different names.  For example, "all-
-   systems" is a good label for 224.0.0.1, but "all-nodes" is a better
-   one for FF02::1.
+   purpose, they should have the same address label.  The exceptions are
+   described in Section 4.4.
 
 4.3.  Choosing a Label
 
@@ -253,6 +257,33 @@ Table of Contents
    same as the period in Section 12.2 of [RFC5771] for addresses
    returned when a temporary assignment ends.
 
+4.4.  Aliases
+
+   The IPv4 address 224.0.0.1 and the IPv6 addresses FF01::1 and FF02::1
+   were assigned for the same purpose, but are commonly known by
+   different names: "all-systems" for IPv4 and "all-nodes" for IPv6.
+   Each of these addresses has the name that its users expect as its
+   address label, and the other name as an alias label:
+
+                +===========+===============+=============+
+                | Address   | Address Label | Alias Label |
+                +===========+===============+=============+
+                | 224.0.0.1 | all-systems   | all-nodes   |
+                +-----------+---------------+-------------+
+                | FF01::1   | all-nodes     | all-systems |
+                +-----------+---------------+-------------+
+                | FF02::1   | all-nodes     | all-systems |
+                +-----------+---------------+-------------+
+
+                           Table 1: Alias Labels
+
+   The requirements for syntax and uniqueness in this section apply to
+   alias labels as they do to address labels.
+
+   Alias labels exist only to accommodate current practice when the
+   registries are first populated with labels.  No others are to be
+   assigned.  A new assignment has one label.
+
 5.  Naming Scheme
 
 5.1.  IPv4 Multicast Addresses
@@ -274,7 +305,14 @@ Table of Contents
 
    Scope labels are specified in Section 9.2.
 
-5.3.  Existing Names in MCAST.NET
+5.3.  Names Constructed from Alias Labels
+
+   An alias label is used to construct a name in the same way as an
+   address label.  The A or AAAA record at that name contains the same
+   address.  There is no PTR record whose target is a name constructed
+   from an alias label, so each address maps to exactly one name.
+
+5.4.  Existing Names in MCAST.NET
 
    Names in MCAST.NET have been in use for many years, and appear in
    software, configuration and specifications.  For example, SIP user
@@ -285,9 +323,9 @@ Table of Contents
    has been synthesised from it.
 
    For this to work, every name beneath MCAST.NET needs a counterpart in
-   MCAST.ARPA.  Any that do not correspond to an address label are also
-   published in MCAST.ARPA, with the same records, but no new names of
-   that kind are added.
+   MCAST.ARPA.  Any that do not correspond to a label in the registry
+   are also published in MCAST.ARPA, with the same records, but no new
+   names of that kind are added.
 
    New uses of names in MCAST.NET are discouraged.  This document does
    not specify a date after which they will stop working.
@@ -396,7 +434,8 @@ Table of Contents
    The IANA is requested to add a "DNS Label" column to each registry in
    [IANA-IPV4] and [IANA-IPV6] that contains assigned addresses, and to
    add a corresponding field to its application forms.  The column is
-   empty for registrations that have no address label.
+   empty for registrations that have no address label.  Where there is
+   also an alias label, it follows the address label in the same column.
 
    The IANA is requested to choose address labels for existing assigned
    addresses in consultation with the designated experts, as follows:
@@ -412,7 +451,8 @@ Table of Contents
        or where it is needed to make the label unique.
 
    There is no need to contact the registrants of existing assignments
-   first.  A proposed set of labels is described in Appendix C.
+   first.  The IANA is also requested to add the alias labels listed in
+   Section 4.4.  A proposed set of labels is described in Appendix C.
 
 9.2.  Scope Labels
 
@@ -440,11 +480,12 @@ Table of Contents
          | E     | Global scope             | global             |
          +-------+--------------------------+--------------------+
 
-                           Table 1: Scope Labels
+                           Table 2: Scope Labels
 
    A document that assigns a new scope must also specify a scope label
    for it, which must be unique in the registry, follow the same syntax
-   as an address label, and differ from every IPv4 address label.
+   as an address label, and differ from every IPv4 address label and
+   alias label.
 
 9.3.  The MCAST.ARPA Domain
 
@@ -492,7 +533,7 @@ Table of Contents
 9.5.  Transition from MCAST.NET
 
    Once MCAST.ARPA has been populated, including with the existing names
-   described in Section 5.3, the IANA is requested to remove all names
+   described in Section 5.4, the IANA is requested to remove all names
    beneath MCAST.NET and to add this record to the MCAST.NET zone:
 
    mcast.net.      IN  DNAME  mcast.arpa.
@@ -656,7 +697,21 @@ A.4.  Why Names Are Not Limited to Particular Blocks
    useful to somebody reading a packet capture.  The registration is
    what matters, not the block it is in.
 
-A.5.  Why Ranges Have No Names
+A.5.  Why There Are Aliases, but Only a Few
+
+   Somebody who knows the IPv6 all-nodes address by that name should not
+   be surprised by what the DNS calls it, and nor should somebody who
+   knows that 224.0.0.1 is called "all-systems", which is the name that
+   it already has.  Publishing both names in both address families lets
+   either be used.
+
+   More than one name for an address makes it less obvious that two
+   people are talking about the same thing, and invites arguments about
+   which name should be the target of the PTR record.  New assignments
+   have no existing practice to accommodate, and so no need for an
+   alias.
+
+A.6.  Why Ranges Have No Names
 
    Some registrations cover tens of thousands of addresses, or more, and
    in the case of variable-scope registrations each of those is repeated
@@ -665,7 +720,7 @@ A.5.  Why Ranges Have No Names
    address, and wildcards cannot represent a range that does not end on
    a convenient boundary.
 
-A.6.  Why Labels Are Not Simply Derived from Descriptions
+A.7.  Why Labels Are Not Simply Derived from Descriptions
 
    The descriptions in the registries were written for people.  Many
    contain spaces and punctuation, some are long, and a few are used for
@@ -711,7 +766,7 @@ D.1.  draft-jabley-multicast-ptr-01
    Names for IPv6 addresses are now in MCAST.ARPA, along with those for
    IPv4, and MCAST6.ARPA is no longer proposed.  Names in MCAST.NET now
    continue to resolve by means of a DNAME record, and those that do not
-   correspond to an address label are preserved.
+   correspond to a label in the registry are preserved.
 
    The IPv6 multicast scope registry that this document proposed was
    created by RFC 7346 in 2014, so this document now adds a column to
@@ -719,8 +774,9 @@ D.1.  draft-jabley-multicast-ptr-01
 
    Specified which registrations have names, and that ranges do not.
    Added rules for the syntax, uniqueness and choice of labels, which
-   had been left to the discretion of the IANA.  Added a pointer to a
-   list of proposed labels for existing assignments.
+   had been left to the discretion of the IANA.  The all-systems and
+   all-nodes addresses have aliases, but no others do.  Added a pointer
+   to a list of proposed labels for existing assignments.
 
    Now updates RFC 3307, RFC 5771 and RFC 7346.  Changed the intended
    status to Standards Track, since RFC 3172 expects a Standards Track
