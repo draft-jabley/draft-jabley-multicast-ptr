@@ -32,7 +32,6 @@ author:
     email: jabley@cloudflare.com
  -
     fullname: Tim Wicinski
-    organization: Cox Communications
     email: tjw.ietf@gmail.com
  -
     fullname: Peter Koch
