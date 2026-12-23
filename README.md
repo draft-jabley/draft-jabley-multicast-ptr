@@ -37,6 +37,9 @@ The "Source" column says where each label came from:
 * "description": the description in the registry, converted mechanically
 * "adjusted": chosen by hand
 
+[labels/check-label.py](labels/check-label.py) checks a label proposed for
+a new assignment, and is included in the draft as an example.
+
 ## Contributing
 
 See the

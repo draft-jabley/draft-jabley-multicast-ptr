@@ -163,8 +163,9 @@ to case.
 
 An IPv4 address label MUST be unique among all the registries in
 {{IANA-IPV4}}. It MUST NOT be the same as any scope label, since IPv4 names
-and scope labels appear at the same level in MCAST.ARPA, and MUST NOT match
-an existing name in MCAST.NET that is used for a different address.
+and scope labels appear at the same level in MCAST.ARPA. If it matches an
+existing name in MCAST.NET, that name MUST already have the address
+concerned.
 
 An IPv6 address label MUST be unique within each scope. The label of a
 variable-scope address is used in every scope, and so MUST differ from
@@ -179,6 +180,9 @@ the two registrations MUST have the same address label.
 Where IPv4 and IPv6 addresses have been assigned for the same purpose,
 they SHOULD have the same address label. The exceptions are described in
 {{aliases}}.
+
+A program that checks a proposed label against these rules is included in
+{{checker}}.
 
 ## Choosing a Label {#choosing}
 
@@ -589,6 +593,45 @@ according to {{iana-labels}}, can be found in the "labels" directory of
 The list is intended to show that the request is practical and to save the
 IANA some work. Comments on it are welcome, especially from registrants.
 
+# Example Label Checker {#checker}
+
+This appendix is not normative.
+
+The following script, written in Python 3 using only its standard library,
+checks a label proposed for a new assignment. It retrieves the current
+contents of {{IANA-IPV4}} and {{IANA-IPV6}}, including the scopes, and
+applies the rules for syntax and uniqueness in {{labels}}. It uses the DNS
+to find out whether a label for an IPv4 address matches an existing name in
+MCAST.NET.
+
+The script reads labels from the "DNS Label" column described in
+{{iana-labels}}. Until the registries have that column, labels can be read
+from a file instead.
+
+Some of the requirements call for judgement and are not checked: whether a
+label is recognisable, whether it is misleading, and whether addresses that
+share a label were assigned for the same purpose. The script prints a note
+if a label is also used in the other address family. It also has no way of
+knowing about labels of assignments that have been removed.
+
+~~~ python
+{::include labels/check-label.py}
+~~~
+{: sourcecode-markers="true" sourcecode-name="check-label.py"}
+
+For example, using the proposed labels described in {{proposed}}, the
+label "babel" can be used for a new site-local address, but not for a
+variable-scope address:
+
+~~~
+$ check-label.py -l proposed-labels.csv FF05::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+acceptable
+$ check-label.py -l proposed-labels.csv FF0X::200 babel
+note: also used for 224.0.0.111, which should have the same purpose
+not acceptable: already used for FF02:0:0:0:0:0:1:6
+~~~
+
 # Change History
 
 This section is intended to be removed before publication.
@@ -619,6 +662,8 @@ Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for
 a new domain under ARPA.
 
+Added a script that checks a proposed label against the rules.
+
 Added Operational Considerations, Security Considerations with some
 content, a design rationale and a description of the current state of the
 DNS.
@@ -638,6 +683,6 @@ This document was prepared with the help of two AI tools. Claude Code
 work, to check statements about other documents and IANA registries, and
 to check the document for internal consistency. Lumo (Lumo Max 2.0,
 Proton) was used for an independent review of the document before
-submission. The text was written and edited by the authors and by both
+submission. The text and example code were written and edited by the authors and by both
 tools, and it is difficult to assess precisely how much each contributed.
 The authors reviewed the final text and are responsible for its content.
