@@ -388,22 +388,23 @@ add a corresponding field to its application forms. The column is empty
 for registrations that have no address label. Where there is also an alias
 label, it follows the address label in the same column.
 
-The IANA is requested to choose address labels for existing assigned
-addresses in consultation with the designated experts, as follows:
+The IANA is requested to populate the new column for existing assigned
+addresses, as follows:
 
 1. If the address already has a PTR record whose target is a name in
    MCAST.NET, use the first label of that name, provided that it meets
    the requirements of {{labels}}.
 
-2. Otherwise, derive a label from the description in the registry. A
-   description that is not a valid label can often be made into one by
-   replacing each sequence of other characters with a hyphen. Shorten or
-   adjust the result where that makes for a better label, or where it is
-   needed to make the label unique.
+2. Otherwise, choose a label that meets those requirements. The choice is
+   at the discretion of the IANA, which may consult the designated experts.
 
-There is no need to contact the registrants of existing assignments
-first. The IANA is also requested to add the alias labels listed in
-{{aliases}}. A proposed set of labels is described in {{proposed}}.
+3. Add the alias labels listed in {{aliases}}.
+
+{{initial}} lists the existing labels, and suggests labels for the
+remaining addresses. The suggestions are intended to save the IANA some
+work. They are no more than suggestions, and the IANA is free to choose
+different labels. There is no need to contact the registrants of existing
+assignments first.
 
 ## Scope Labels {#scope-labels}
 
@@ -583,15 +584,54 @@ no PTR record were 224.0.0.102 (HSRP), 224.0.0.111 (Babel), 224.0.0.252
 The name F.F.IP6.ARPA did not exist, and so there was no reverse mapping
 for any IPv6 multicast address.
 
-# Proposed Labels for Existing Assignments {#proposed}
+# Initial Address Labels {#initial}
 
-This section is intended to be removed before publication.
+This appendix is not normative.
 
-A proposed address label for each existing assigned address, chosen
-according to {{iana-labels}}, can be found in the "labels" directory of
-<https://github.com/draft-jabley/draft-jabley-multicast-ptr>.
-The list is intended to show that the request is practical and to save the
-IANA some work. Comments on it are welcome, especially from registrants.
+It lists a label for each address that was an assigned address on 23
+December 2026, for use by the IANA as described in {{iana-labels}}. The
+disposition of each label is one of the following:
+
+existing:
+: The address already has this name in MCAST.NET.
+
+matching:
+: The label is suggested because it is the existing label of the IPv4
+  address that was assigned for the same purpose.
+
+proposed:
+: The label is a suggestion, based on the description of the assignment in
+  the registry.
+
+alias:
+: The label is an alias label, specified in {{aliases}}.
+
+In two cases an existing name could not be used. The name "iapp.mcast.net"
+has both 224.0.1.65 and 224.0.1.76 as addresses, and those are separate
+assignments, so a different label is suggested for the second. The name
+"dantz.mcast.net" has the address 224.0.1.38, which is unassigned, and so
+a different label is suggested for 224.1.0.38, which is the address that
+the registry describes as "dantz".
+
+The list is also available as a CSV file, with the description of each
+assignment, in the "labels" directory of
+<https://github.com/draft-jabley/draft-jabley-multicast-ptr>. Comments on
+it are welcome, especially from registrants. This paragraph is intended to
+be removed before publication.
+
+## IPv4 Addresses
+
+~~~
+{::include labels/initial-ipv4.table}
+~~~
+
+## IPv6 Addresses
+
+An "X" in an address stands for each scope that has a scope label.
+
+~~~
+{::include labels/initial-ipv6.table}
+~~~
 
 # Example Label Checker {#checker}
 
@@ -619,8 +659,8 @@ knowing about labels of assignments that have been removed.
 ~~~
 {: sourcecode-markers="true" sourcecode-name="check-label.py"}
 
-For example, using the proposed labels described in {{proposed}}, the
-label "babel" can be used for a new site-local address, but not for a
+For example, using the labels in {{initial}}, the label
+"babel" can be used for a new site-local address, but not for a
 variable-scope address:
 
 ~~~
@@ -655,8 +695,10 @@ labels follow the names in that registry.
 Specified which registrations have names, and that ranges do not. Added
 rules for the syntax, uniqueness and choice of labels, which had been left
 to the discretion of the IANA. The all-systems and all-nodes addresses have
-aliases, but no others do. Added a pointer to a list of proposed labels
-for existing assignments.
+aliases, but no others do.
+
+Added a list of labels for existing assignments. Those that are not already
+in use are suggestions, and the choice is left to the IANA.
 
 Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for
