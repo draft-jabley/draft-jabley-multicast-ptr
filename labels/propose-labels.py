@@ -106,6 +106,8 @@ ADDRESS = {
     "224.0.23.173": "philips-health-1",
     "224.0.23.174": "philips-health-2",
     "224.1.0.38": "dantz-2",
+    "FF01:0:0:0:0:0:0:1": "all-nodes",
+    "FF02:0:0:0:0:0:0:1": "all-nodes",
     "FF02:0:0:0:0:0:0:9": "ripng-routers",
     "FF02:0:0:0:0:0:0:F": "upnp-link",
     "FF0X:0:0:0:0:0:0:12E": "ricoh-device-ctrl-1",

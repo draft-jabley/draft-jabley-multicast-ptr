@@ -171,7 +171,9 @@ once the scope of the former is substituted for the "X" in the latter,
 the two registrations have the same address label.
 
 Where IPv4 and IPv6 addresses have been assigned for the same purpose,
-they should have the same address label.
+they should have the same address label, unless the addresses are commonly
+known by different names. For example, "all-systems" is a good label for
+224.0.0.1, but "all-nodes" is a better one for FF02::1.
 
 ## Choosing a Label {#choosing}
 
