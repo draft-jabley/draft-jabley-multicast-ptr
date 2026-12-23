@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>DNS Reverse Mapping for Multicast Addresses</title>
+<title>DNS Names for Multicast Addresses</title>
 <meta content="Joe Abley" name="author">
 <meta content="Tim Wicinski" name="author">
 <meta content="Peter Koch" name="author">
 <meta content="Leo Vegoda" name="author">
 <meta content="
-       The mapping of IP addresses to names using the Domain Name System (DNS)
-is commonly known as &quot;reverse mapping&quot;. Reverse mapping for the IPv4
-multicast addresses assigned by the IANA is incomplete, and for IPv6
-multicast addresses there is none at all. 
+       Some of the IPv4 multicast addresses assigned by the IANA have names in
+the Domain Name System (DNS), but many do not, and no IPv6 multicast
+address has one. 
        This document adds a DNS label to the IANA's multicast address
 registries, and specifies how those labels are used to publish names for
 individually assigned multicast addresses in both address families. The
@@ -23,6 +22,7 @@ This document updates RFC 3307, RFC 5771 and RFC 7346.
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="dns" name="keyword">
 <meta content="multicast" name="keyword">
+<meta content="mcast.arpa" name="keyword">
 <meta content="reverse mapping" name="keyword">
 <meta content="draft-jabley-multicast-ptr-latest" name="ietf.draft">
 <!-- Generator version information:
@@ -1053,7 +1053,7 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">Reverse Mapping for Multicast</td>
+<td class="center">DNS Names for Multicast</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
@@ -1100,13 +1100,12 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">DNS Reverse Mapping for Multicast Addresses</h1>
+<h1 id="title">DNS Names for Multicast Addresses</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">The mapping of IP addresses to names using the Domain Name System (DNS)
-is commonly known as "reverse mapping". Reverse mapping for the IPv4
-multicast addresses assigned by the IANA is incomplete, and for IPv6
-multicast addresses there is none at all.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">Some of the IPv4 multicast addresses assigned by the IANA have names in
+the Domain Name System (DNS), but many do not, and no IPv6 multicast
+address has one.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">This document adds a DNS label to the IANA's multicast address
 registries, and specifies how those labels are used to publish names for
 individually assigned multicast addresses in both address families. The
@@ -1292,18 +1291,21 @@ This document updates RFC 3307, RFC 5771 and RFC 7346.<a href="#section-abstract
             <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-reverse-mapping-in-december" class="internal xref">Reverse Mapping in December 2026</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-proposed-labels-for-existin" class="internal xref">Proposed Labels for Existing Assignments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-change-history" class="internal xref">Change History</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
-                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-C.1" class="auto internal xref">C.1</a>.  <a href="#name-draft-jabley-multicast-ptr-" class="internal xref">draft-jabley-multicast-ptr-01</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1">
+                <p id="section-toc.1-1.14.2.1.1"><a href="#appendix-D.1" class="auto internal xref">D.1</a>.  <a href="#name-draft-jabley-multicast-ptr-" class="internal xref">draft-jabley-multicast-ptr-01</a></p>
 </li>
             </ul>
 </li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
-</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1678,7 +1680,7 @@ needed to make the label unique.<a href="#section-9.1-4.2.1" class="pilcrow">¶<
 </li>
         </ol>
 <p id="section-9.1-5">There is no need to contact the registrants of existing assignments
-first.<a href="#section-9.1-5" class="pilcrow">¶</a></p>
+first. A proposed set of labels is described in <a href="#proposed" class="auto internal xref">Appendix C</a>.<a href="#section-9.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="scope-labels">
@@ -2046,58 +2048,73 @@ no PTR record were 224.0.0.102 (HSRP), 224.0.0.111 (Babel), 224.0.0.252
 for any IPv6 multicast address.<a href="#appendix-B-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="change-history">
+<div id="proposed">
 <section id="appendix-C">
-      <h2 id="name-change-history">
-<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
+      <h2 id="name-proposed-labels-for-existin">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-proposed-labels-for-existin" class="section-name selfRef">Proposed Labels for Existing Assignments</a>
       </h2>
 <p id="appendix-C-1">This section is intended to be removed before publication.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">A proposed address label for each existing assigned address, chosen
+according to <a href="#iana-labels" class="auto internal xref">Section 9.1</a>, can be found in the "labels" directory of
+<a href="https://github.com/draft-jabley/draft-jabley-multicast-ptr">https://github.com/draft-jabley/draft-jabley-multicast-ptr</a>.
+The list is intended to show that the request is practical and to save the
+IANA some work. Comments on it are welcome, especially from registrants.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="change-history">
+<section id="appendix-D">
+      <h2 id="name-change-history">
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-change-history" class="section-name selfRef">Change History</a>
+      </h2>
+<p id="appendix-D-1">This section is intended to be removed before publication.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
 <div id="draft-jabley-multicast-ptr-01">
-<section id="appendix-C.1">
+<section id="appendix-D.1">
         <h3 id="name-draft-jabley-multicast-ptr-">
-<a href="#appendix-C.1" class="section-number selfRef">C.1. </a><a href="#name-draft-jabley-multicast-ptr-" class="section-name selfRef">draft-jabley-multicast-ptr-01</a>
+<a href="#appendix-D.1" class="section-number selfRef">D.1. </a><a href="#name-draft-jabley-multicast-ptr-" class="section-name selfRef">draft-jabley-multicast-ptr-01</a>
         </h3>
-<p id="appendix-C.1-1">Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
+<p id="appendix-D.1-1">Changed the title, which was "DNS Reverse Mapping for Multicast
+Addresses".<a href="#appendix-D.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-2">Names for IPv6 addresses are now in MCAST.ARPA, along with those for IPv4,
 and MCAST6.ARPA is no longer proposed. Names in MCAST.NET that do not
-correspond to an address label are preserved.<a href="#appendix-C.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-C.1-2">The IPv6 multicast scope registry that this document proposed was created
+correspond to an address label are preserved.<a href="#appendix-D.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-3">The IPv6 multicast scope registry that this document proposed was created
 by RFC 7346 in 2014, so this document now adds a column to it. Scope
-labels follow the names in that registry.<a href="#appendix-C.1-2" class="pilcrow">¶</a></p>
-<p id="appendix-C.1-3">Specified which registrations have names, and that ranges do not. Added
+labels follow the names in that registry.<a href="#appendix-D.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-4">Specified which registrations have names, and that ranges do not. Added
 rules for the syntax, uniqueness and choice of labels, which had been left
-to the discretion of the IANA.<a href="#appendix-C.1-3" class="pilcrow">¶</a></p>
-<p id="appendix-C.1-4">Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
+to the discretion of the IANA.<a href="#appendix-D.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-5">Now updates RFC 3307, RFC 5771 and RFC 7346. Changed the intended status
 to Standards Track, since RFC 3172 expects a Standards Track document for
-a new domain under ARPA.<a href="#appendix-C.1-4" class="pilcrow">¶</a></p>
-<p id="appendix-C.1-5">Added Operational Considerations, Security Considerations with some
+a new domain under ARPA.<a href="#appendix-D.1-5" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-6">Added Operational Considerations, Security Considerations with some
 content, a design rationale and a description of the current state of the
-DNS.<a href="#appendix-C.1-5" class="pilcrow">¶</a></p>
-<p id="appendix-C.1-6">Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.<a href="#appendix-C.1-6" class="pilcrow">¶</a></p>
+DNS.<a href="#appendix-D.1-6" class="pilcrow">¶</a></p>
+<p id="appendix-D.1-7">Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.<a href="#appendix-D.1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="acknowledgments">
-<section id="appendix-D">
+<section id="appendix-E">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-D-1">This document follows <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span>, which made names
+<p id="appendix-E-1">This document follows <span>[<a href="#I-D.ietf-mboned-mcast-arpa" class="cite xref">I-D.ietf-mboned-mcast-arpa</a>]</span>, which made names
 in the DNS a mandatory part of some IPv4 multicast address assignments,
 and left reverse mapping for IPv6 to a separate document. Michael
-Richardson contributed to a revision of this document in 2014.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
-<p id="appendix-D-2">This document was prepared with the help of two AI tools. Claude Code
+Richardson contributed to a revision of this document in 2014.<a href="#appendix-E-1" class="pilcrow">¶</a></p>
+<p id="appendix-E-2">This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.6, Anthropic) was used to explore ideas, to research prior
 work, to check statements about other documents and IANA registries, and
 to check the document for internal consistency. Lumo (Lumo Max 2.0,
 Proton) was used for an independent review of the document before
 submission. The text was written and edited by the authors and by both
 tools, and it is difficult to assess precisely how much each contributed.
-The authors reviewed the final text and are responsible for its content.<a href="#appendix-D-2" class="pilcrow">¶</a></p>
+The authors reviewed the final text and are responsible for its content.<a href="#appendix-E-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-E">
+<section id="appendix-F">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>

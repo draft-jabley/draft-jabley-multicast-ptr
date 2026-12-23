@@ -12,15 +12,14 @@ Expires: 26 June 2027                                            P. Koch
                                                         23 December 2026
 
 
-              DNS Reverse Mapping for Multicast Addresses
+                   DNS Names for Multicast Addresses
                    draft-jabley-multicast-ptr-latest
 
 Abstract
 
-   The mapping of IP addresses to names using the Domain Name System
-   (DNS) is commonly known as "reverse mapping".  Reverse mapping for
-   the IPv4 multicast addresses assigned by the IANA is incomplete, and
-   for IPv6 multicast addresses there is none at all.
+   Some of the IPv4 multicast addresses assigned by the IANA have names
+   in the Domain Name System (DNS), but many do not, and no IPv6
+   multicast address has one.
 
    This document adds a DNS label to the IANA's multicast address
    registries, and specifies how those labels are used to publish names
@@ -113,8 +112,9 @@ Table of Contents
      A.5.  Why Ranges Have No Names
      A.6.  Why Labels Are Not Simply Derived from Descriptions
    Appendix B.  Reverse Mapping in December 2026
-   Appendix C.  Change History
-     C.1.  draft-jabley-multicast-ptr-01
+   Appendix C.  Proposed Labels for Existing Assignments
+   Appendix D.  Change History
+     D.1.  draft-jabley-multicast-ptr-01
    Acknowledgments
    Authors' Addresses
 
@@ -409,7 +409,7 @@ Table of Contents
        or where it is needed to make the label unique.
 
    There is no need to contact the registrants of existing assignments
-   first.
+   first.  A proposed set of labels is described in Appendix C.
 
 9.2.  Scope Labels
 
@@ -684,11 +684,26 @@ Appendix B.  Reverse Mapping in December 2026
    The name F.F.IP6.ARPA did not exist, and so there was no reverse
    mapping for any IPv6 multicast address.
 
-Appendix C.  Change History
+Appendix C.  Proposed Labels for Existing Assignments
 
    This section is intended to be removed before publication.
 
-C.1.  draft-jabley-multicast-ptr-01
+   A proposed address label for each existing assigned address, chosen
+   according to Section 9.1, can be found in the "labels" directory of
+   https://github.com/draft-jabley/draft-jabley-multicast-ptr
+   (https://github.com/draft-jabley/draft-jabley-multicast-ptr).  The
+   list is intended to show that the request is practical and to save
+   the IANA some work.  Comments on it are welcome, especially from
+   registrants.
+
+Appendix D.  Change History
+
+   This section is intended to be removed before publication.
+
+D.1.  draft-jabley-multicast-ptr-01
+
+   Changed the title, which was "DNS Reverse Mapping for Multicast
+   Addresses".
 
    Names for IPv6 addresses are now in MCAST.ARPA, along with those for
    IPv4, and MCAST6.ARPA is no longer proposed.  Names in MCAST.NET that
