@@ -717,8 +717,7 @@ Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.
 
 This document follows {{I-D.ietf-mboned-mcast-arpa}}, which made names
 in the DNS a mandatory part of some IPv4 multicast address assignments,
-and left reverse mapping for IPv6 to a separate document. Michael
-Richardson contributed to a revision of this document in 2014.
+and left reverse mapping for IPv6 to a separate document.
 
 This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.6, Anthropic) was used to explore ideas, to research prior
