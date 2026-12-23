@@ -501,8 +501,9 @@ This appendix is not normative.
 The ARPA domain exists for infrastructure of this kind. {{RFC3172}} says
 that infrastructure domains elsewhere in the DNS should be considered for
 migration into ARPA "as and when appropriate", and the move of MCAST.NET
-was proposed in {{?I-D.ietf-mboned-mcast-arpa}} and in the first version
-of this document.
+was proposed in the MBONED working group between 2007 and 2011. That
+proposal, referred to below as the earlier MBONED proposal, was not
+published as an RFC.
 
 Names for IPv6 addresses have to be put somewhere, and this document
 changes how names for IPv4 addresses are managed. This is a good
@@ -526,7 +527,7 @@ to somebody trying to work out where a packet might go.
 
 One consequence is that a name for an IPv4 address does not also have an
 AAAA record, even if an IPv6 address has been assigned for the same
-purpose. {{I-D.ietf-mboned-mcast-arpa}} allowed a name to have both, and
+purpose. The earlier MBONED proposal allowed a name to have both, and
 {{?RFC3678}} suggests that an application might use such a name to choose
 a group. An application that does this for IPv6 has to choose a scope, and
 the choice is better made in the name than left to the order of records in
@@ -534,7 +535,7 @@ a response.
 
 ## Why Names Are Not Limited to Particular Blocks
 
-{{I-D.ietf-mboned-mcast-arpa}} limited names to addresses in 224.0.0.0/24
+The earlier MBONED proposal limited names to addresses in 224.0.0.0/24
 and 224.0.1.0/24 for IPv4, and in FF01::/16 and FF02::/16 for IPv6. This
 document has no such limit. The IANA registries contain individually
 assigned addresses in other blocks, including every variable-scope IPv6
@@ -715,9 +716,10 @@ Added Tim Wicinski, Peter Koch and Leo Vegoda as authors.
 # Acknowledgments
 {:numbered="false"}
 
-This document follows {{I-D.ietf-mboned-mcast-arpa}}, which made names
-in the DNS a mandatory part of some IPv4 multicast address assignments,
-and left reverse mapping for IPv6 to a separate document.
+This document follows earlier work in the MBONED working group by Peter
+Koch and Leo Vegoda, which proposed the MCAST.ARPA domain, and would have
+made names in the DNS a mandatory part of some IPv4 multicast address
+assignments.
 
 This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.6, Anthropic) was used to explore ideas, to research prior
