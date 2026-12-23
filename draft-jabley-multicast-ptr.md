@@ -42,8 +42,6 @@ author:
     email: leo@vegoda.org
 
 normative:
-
-informative:
   IANA-IPV4:
     title: "IPv4 Multicast Address Space Registry"
     author:
