@@ -53,6 +53,14 @@ normative:
       - org: IANA
     target: https://www.iana.org/assignments/ipv6-multicast-addresses
 
+informative:
+  DNAME-ROOT:
+    title: "Report on the Assessment of Security and Stability Implications of the Use of DNAME Resource Records in the Root Zone of the DNS"
+    author:
+      - org: Bond Internet Systems
+    date: 2011-05
+    target: https://www.icann.org/en/system/files/files/report-bond-internet-systems-24may11-en.pdf
+
 --- abstract
 
 At the time of writing, some of the IPv4 multicast addresses assigned by
@@ -451,7 +459,7 @@ Criteria for entries:
   preserved as described in {{mcast-net}}, and no others except those
   needed for the operation of the zone.
 
-## Zones {#zones}
+## DNS Zones {#zones}
 
 The IANA is requested to:
 
@@ -529,6 +537,22 @@ using MCAST.NET. That avoids the need for a new domain beneath ARPA, but it
 would put new infrastructure for IPv6 in a place that {{RFC3172}} advises
 against, and leave the names for IPv4 there indefinitely. Moving later
 would be more work, since there would be more names to move.
+
+## Why a DNAME Record
+
+A DNAME record at MCAST.NET keeps every existing name working without
+maintaining the same records in two zones. That is only useful if names
+can still be resolved, including by resolvers that do not support DNAME.
+
+A study commissioned by ICANN in 2011 {{DNAME-ROOT}} tested the use of
+DNAME records in the root zone with several resolvers. They differed in
+how they handled DNAME, but names were resolved in every case, and a
+resolver with no support for DNAME used the synthesised CNAME record. An
+experiment in 2013, described in {{Appendix A of ?RFC7535}}, tested more
+than 300,000 clients across the Internet, and found no evidence of a
+consistent failure to resolve names that are redirected using DNAME. There
+is no reason to think that DNAME is less suitable for this purpose now
+than it was then.
 
 ## Why 0.F.F.IP6.ARPA
 
