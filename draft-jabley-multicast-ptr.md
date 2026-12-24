@@ -544,7 +544,7 @@ A DNAME record at MCAST.NET keeps every existing name working without
 maintaining the same records in two zones. That is only useful if names
 can still be resolved, including by resolvers that do not support DNAME.
 
-A study commissioned by ICANN in 2011 {{?DNAME-ROOT}} tested the use of
+A study commissioned by ICANN in 2011 {{DNAME-ROOT}} tested the use of
 DNAME records in the root zone with several resolvers. They differed in
 how they handled DNAME, but names were resolved in every case, and a
 resolver with no support for DNAME used the synthesised CNAME record. An
