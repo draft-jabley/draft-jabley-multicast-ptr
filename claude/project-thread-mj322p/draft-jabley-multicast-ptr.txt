@@ -663,6 +663,13 @@ Table of Contents
 
 10.2.  Informative References
 
+   [I-D.ietf-mboned-mcast-arpa]
+              Koch, P. and L. Vegoda, "Moving MCAST.NET into the ARPA
+              infrastructure top level domain", Work in Progress,
+              Internet-Draft, draft-ietf-mboned-mcast-arpa-03, 5 July
+              2011, <https://datatracker.ietf.org/doc/html/draft-ietf-
+              mboned-mcast-arpa-03>.
+
    [RFC2365]  Meyer, D., "Administratively Scoped IP Multicast", BCP 23,
               RFC 2365, DOI 10.17487/RFC2365, July 1998,
               <https://www.rfc-editor.org/rfc/rfc2365>.
@@ -706,8 +713,9 @@ A.1.  Why MCAST.ARPA
    says that infrastructure domains elsewhere in the DNS should be
    considered for migration into ARPA "as and when appropriate", and the
    move of MCAST.NET was proposed in the MBONED working group between
-   2007 and 2011.  That proposal, referred to below as the earlier
-   MBONED proposal, was not published as an RFC.
+   2007 and 2011 [I-D.ietf-mboned-mcast-arpa].  That proposal, referred
+   to below as the earlier MBONED proposal, has expired and was not
+   published as an RFC.
 
    Names for IPv6 addresses have to be put somewhere, and this document
    changes how names for IPv4 addresses are managed.  This is a good
