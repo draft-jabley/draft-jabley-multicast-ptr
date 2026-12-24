@@ -55,9 +55,9 @@ normative:
 
 --- abstract
 
-Some of the IPv4 multicast addresses assigned by the IANA have names in
-the Domain Name System (DNS), but many do not, and no IPv6 multicast
-address has one.
+At the time of writing, some of the IPv4 multicast addresses assigned by
+the IANA have names in the Domain Name System (DNS), but many do not, and
+no IPv6 multicast address has one.
 
 This document adds a DNS label to the IANA's multicast address
 registries, and specifies how those labels are used to publish names for
@@ -148,7 +148,7 @@ of this document:
 
 # Address Labels {#labels}
 
-## Syntax
+## Syntax {#syntax}
 
 An address label MUST be between 1 and 63 characters long, and MUST consist
 only of ASCII letters, digits and hyphens. It MUST NOT begin or end with a
@@ -157,13 +157,14 @@ have hyphens in both the third and fourth positions, since such labels
 are reserved by {{!RFC5890}}. Address labels are compared without regard
 to case.
 
-## Uniqueness
+## Uniqueness {#unique}
 
 An IPv4 address label MUST be unique among all the registries in
 {{IANA-IPV4}}. It MUST NOT be the same as any scope label, since IPv4 names
-and scope labels appear at the same level in MCAST.ARPA. If it matches an
-existing name in MCAST.NET, that name MUST already have the address
-concerned.
+and scope labels appear at the same level in MCAST.ARPA. If it matches a name
+that already exists beneath MCAST.NET, including one that has been
+preserved as described in {{mcast-net}}, that name MUST already have the
+address concerned.
 
 An IPv6 address label MUST be unique within each scope. The label of a
 variable-scope address is used in every scope, and so MUST differ from
@@ -179,6 +180,11 @@ Where IPv4 and IPv6 addresses have been assigned for the same purpose,
 they SHOULD have the same address label. The exceptions are described in
 {{aliases}}.
 
+The rules in {{syntax}} and in this section apply to alias labels
+({{aliases}}) as well as address labels. In particular, an address label
+for one address MUST NOT be the same as an alias label for another, wherever
+two address labels would not be allowed to be the same.
+
 A program that checks a proposed label against these rules is included in
 {{checker}}.
 
@@ -188,7 +194,7 @@ An applicant for a multicast address SHOULD propose an address label as
 part of the application. The label SHOULD be recognisable to somebody who
 knows the protocol or application concerned, but not the address. If the
 applicant proposes no label, or one that does not meet the requirements
-of this section, the IANA chooses one in consultation with the
+of {{labels}}, the IANA chooses one in consultation with the
 designated expert.
 
 The designated expert checks that the label is not misleading. A label
@@ -203,9 +209,9 @@ expert, those checks are part of the review of the document.
 An address label SHOULD NOT be changed once it has been published, since
 names constructed from it may have been copied into configuration. When an
 assignment is removed, its label MUST NOT be used for a different
-purpose for at least a year. This is the same as the period in {{Section
-12.2 of !RFC5771}} for addresses returned when a temporary assignment
-ends.
+purpose for at least a year. This follows the period in {{Section 12.2 of
+!RFC5771}} during which an address that is returned when a temporary
+assignment ends is not assigned to anybody else.
 
 ## Aliases {#aliases}
 
@@ -221,9 +227,6 @@ name as an alias label:
 | FF01::1   | all-nodes     | all-systems |
 | FF02::1   | all-nodes     | all-systems |
 {: title="Alias Labels"}
-
-The requirements for syntax and uniqueness in this section apply to alias
-labels as they do to address labels.
 
 Alias labels exist only to accommodate current practice when the registries
 are first populated with labels. Others MUST NOT be assigned.
@@ -263,13 +266,15 @@ software, configuration and specifications. For example, SIP user agents
 can register using the name "sip.mcast.net" ({{Section 10.2.6 of
 ?RFC3261}}). These names MUST continue to resolve, by means of a DNAME record
 {{!RFC6672}} at MCAST.NET whose target is MCAST.ARPA. Software that does
-not understand DNAME records is given a CNAME record that has been
-synthesised from it.
+not understand DNAME records can use the CNAME record that a name server
+synthesises when it responds to a query. Those CNAME records are not
+published in the zone.
 
 For this to work, every name beneath MCAST.NET needs a counterpart in
 MCAST.ARPA. Any that do not correspond to a label in the registry MUST also
 be published in MCAST.ARPA, with the same records, but new names of that
-kind MUST NOT be added.
+kind MUST NOT be added. A name constructed from the label of a new
+assignment also resolves beneath MCAST.NET, which does no harm.
 
 New uses of names in MCAST.NET are NOT RECOMMENDED. This document does not
 specify a date after which they will stop working.
@@ -340,7 +345,7 @@ addresses, counting variable-scope addresses once for each scope, that
 would have names according to {{eligible}}.
 
 Operators who use multicast addresses that are not assigned by the IANA,
-such as those in 239.0.0.0/8, may want to provide reverse mapping for
+such as those in 239.0.0.0/8 {{?RFC2365}}, may want to provide reverse mapping for
 them locally. This document does not specify how to do so.
 
 # Security Considerations {#security}
@@ -354,8 +359,9 @@ Software that looks up a name to find out which group to join relies on
 the integrity of the answer. An attacker who can change the answer can
 direct the software to a different group.
 
-The zones involved are signed using DNSSEC {{?RFC9364}}, which allows a
-validating resolver to detect names that have been tampered with.
+The IANA is requested in {{zones}} and {{transition}} to sign the zones
+involved using DNSSEC {{!RFC9364}}, which allows a validating resolver to
+detect names that have been tampered with.
 
 Labels are chosen in part by applicants, and might be chosen to mislead.
 The review described in {{choosing}} is intended to catch this. The
@@ -440,8 +446,10 @@ Administration:
   in {{IANA-IPV4}} and {{IANA-IPV6}}.
 
 Criteria for entries:
-: The zone contains the names described in {{naming}}, and no others
-  except those needed for the operation of the zone.
+: The zone contains the names constructed from labels in the registries as
+  described in {{naming}}, the existing names from MCAST.NET that are
+  preserved as described in {{mcast-net}}, and no others except those
+  needed for the operation of the zone.
 
 ## Zones {#zones}
 
@@ -449,6 +457,10 @@ The IANA is requested to:
 
 - sign the MCAST.ARPA zone, and publish a secure delegation to it in the
   ARPA zone;
+
+- publish the names described in {{naming}} in the MCAST.ARPA zone,
+  including the existing names in MCAST.NET that do not correspond to a
+  label in the registry;
 
 - publish PTR records for IPv4 assigned addresses in the reverse mapping
   zones for multicast addresses beneath IN-ADDR.ARPA, and change the
@@ -480,6 +492,10 @@ beneath MCAST.NET and to add this record to the MCAST.NET zone:
 mcast.net.      IN  DNAME  mcast.arpa.
 ~~~
 
+No records can exist beneath the owner of a DNAME record ({{Section 2.4 of
+RFC6672}}), so both changes need to be made in the same version of the
+zone. Making them separately would cause names to stop resolving.
+
 Other records at MCAST.NET itself are not affected. The IANA is requested
 to retain the registration of MCAST.NET, and to continue to sign and
 serve the zone.
@@ -499,14 +515,32 @@ This appendix is not normative.
 The ARPA domain exists for infrastructure of this kind. {{RFC3172}} says
 that infrastructure domains elsewhere in the DNS should be considered for
 migration into ARPA "as and when appropriate", and the move of MCAST.NET
-was proposed in the MBONED working group between 2007 and 2011. That
-proposal, referred to below as the earlier MBONED proposal, was not
-published as an RFC.
+was proposed in the MBONED working group between 2007 and 2011
+{{?I-D.ietf-mboned-mcast-arpa}}. That proposal, referred to below as the
+earlier MBONED proposal, has expired and was not published as an RFC.
 
 Names for IPv6 addresses have to be put somewhere, and this document
 changes how names for IPv4 addresses are managed. This is a good
 opportunity to put them all in the right place, and the DNAME record means
 that nobody has to change anything as a result.
+
+The alternative would be to add the labels to the registries, and to keep
+using MCAST.NET. That avoids the need for a new domain beneath ARPA, but it
+would put new infrastructure for IPv6 in a place that {{RFC3172}} advises
+against, and leave the names for IPv4 there indefinitely. Moving later
+would be more work, since there would be more names to move.
+
+## Why 0.F.F.IP6.ARPA
+
+An IPv6 multicast address has four flag bits and four scope bits after the
+first octet {{RFC4291}}. In a permanently assigned address the flags are
+all zero, so all such addresses, in every scope, have PTR records beneath
+0.F.F.IP6.ARPA. Transient addresses have at least one flag set. They
+include those based on unicast prefixes {{?RFC3306}} and those that embed
+the address of a rendezvous point {{?RFC3956}}, both of which are derived
+from the addressing of a particular network and are too numerous to list.
+None of those is in the zone, whose contents are limited to what is in the
+registries.
 
 ## Why One Domain for Both Address Families
 
@@ -607,10 +641,12 @@ alias:
 
 In two cases an existing name could not be used. The name "iapp.mcast.net"
 has both 224.0.1.65 and 224.0.1.76 as addresses, and those are separate
-assignments, so a different label is suggested for the second. The name
+assignments, so a different label is suggested for the second. With those
+labels, "iapp.mcast.net" would have only the first address. The name
 "dantz.mcast.net" has the address 224.0.1.38, which is unassigned, and so
 a different label is suggested for 224.1.0.38, which is the address that
-the registry describes as "dantz".
+the registry describes as "dantz". Those two addresses look alike, but are
+different.
 
 The list is also available as a CSV file, with the description of each
 assignment, in the "labels" directory of
@@ -641,7 +677,8 @@ checks a label proposed for a new assignment. It retrieves the current
 contents of {{IANA-IPV4}} and {{IANA-IPV6}}, including the scopes, and
 applies the rules for syntax and uniqueness in {{labels}}. It uses the DNS
 to find out whether a label for an IPv4 address matches an existing name in
-MCAST.NET.
+MCAST.NET. This also works after the transition in {{transition}}, when it
+finds names that have been preserved in MCAST.ARPA.
 
 The script reads labels from the "DNS Label" column described in
 {{iana-labels}}. Until the registries have that column, labels can be read
