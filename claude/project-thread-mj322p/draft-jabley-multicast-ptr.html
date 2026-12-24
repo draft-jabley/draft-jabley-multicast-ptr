@@ -2039,6 +2039,10 @@ MCAST.ARPA and to this document.<a href="#section-9.5-5" class="pilcrow">¶</a><
 <a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="DNAME-ROOT">[DNAME-ROOT]</dt>
+        <dd>
+<span class="refAuthor">Bond Internet Systems</span>, <span class="refTitle">"Report on the Assessment of Security and Stability Implications of the Use of DNAME Resource Records in the Root Zone of the DNS"</span>, <time datetime="2011-05" class="refDate">May 2011</time>, <span>&lt;<a href="https://www.icann.org/en/system/files/files/report-bond-internet-systems-24may11-en.pdf">https://www.icann.org/en/system/files/files/report-bond-internet-systems-24may11-en.pdf</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.ietf-mboned-mcast-arpa">[I-D.ietf-mboned-mcast-arpa]</dt>
         <dd>
 <span class="refAuthor">Koch, P.</span> and <span class="refAuthor">L. Vegoda</span>, <span class="refTitle">"Moving MCAST.NET into the ARPA infrastructure top level domain"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mboned-mcast-arpa-03</span>, <time datetime="2011-07-05" class="refDate">5 July 2011</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mboned-mcast-arpa-03">https://datatracker.ietf.org/doc/html/draft-ietf-mboned-mcast-arpa-03</a>&gt;</span>. </dd>
@@ -2114,11 +2118,17 @@ would be more work, since there would be more names to move.<a href="#appendix-A
 <a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-why-a-dname-record" class="section-name selfRef">Why a DNAME Record</a>
         </h3>
 <p id="appendix-A.2-1">A DNAME record at MCAST.NET keeps every existing name working without
-maintaining the same records in two zones. That is only useful if
-resolvers can follow it. An experiment in 2013, described in <span><a href="https://rfc-editor.org/rfc/rfc7535#appendix-A" class="relref">Appendix A</a> of [<a href="#RFC7535" class="cite xref">RFC7535</a>]</span>, tested this with more than 300,000 clients across the
-Internet, and found no evidence of a consistent failure to resolve names
-that are redirected using DNAME. There is no reason to think that DNAME is
-less suitable for this purpose now than it was then.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+maintaining the same records in two zones. That is only useful if names
+can still be resolved, including by resolvers that do not support DNAME.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-2">A study commissioned by ICANN in 2011 <span>[<a href="#DNAME-ROOT" class="cite xref">DNAME-ROOT</a>]</span> tested the use of
+DNAME records in the root zone with several resolvers. They differed in
+how they handled DNAME, but names were resolved in every case, and a
+resolver with no support for DNAME used the synthesised CNAME record. An
+experiment in 2013, described in <span><a href="https://rfc-editor.org/rfc/rfc7535#appendix-A" class="relref">Appendix A</a> of [<a href="#RFC7535" class="cite xref">RFC7535</a>]</span>, tested more
+than 300,000 clients across the Internet, and found no evidence of a
+consistent failure to resolve names that are redirected using DNAME. There
+is no reason to think that DNAME is less suitable for this purpose now
+than it was then.<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-0ffip6arpa">
