@@ -108,13 +108,14 @@ Table of Contents
      10.2.  Informative References
    Appendix A.  Design Rationale
      A.1.  Why MCAST.ARPA
-     A.2.  Why 0.F.F.IP6.ARPA
-     A.3.  Why One Domain for Both Address Families
-     A.4.  Why the Scope Is Part of the Name
-     A.5.  Why Names Are Not Limited to Particular Blocks
-     A.6.  Why There Are Aliases, but Only a Few
-     A.7.  Why Ranges Have No Names
-     A.8.  Why Labels Are Not Simply Derived from Descriptions
+     A.2.  Why a DNAME Record
+     A.3.  Why 0.F.F.IP6.ARPA
+     A.4.  Why One Domain for Both Address Families
+     A.5.  Why the Scope Is Part of the Name
+     A.6.  Why Names Are Not Limited to Particular Blocks
+     A.7.  Why There Are Aliases, but Only a Few
+     A.8.  Why Ranges Have No Names
+     A.9.  Why Labels Are Not Simply Derived from Descriptions
    Appendix B.  Reverse Mapping in December 2026
    Appendix C.  Initial Address Labels
      C.1.  IPv4 Addresses
@@ -698,6 +699,11 @@ Table of Contents
               RFC 3956, DOI 10.17487/RFC3956, November 2004,
               <https://www.rfc-editor.org/rfc/rfc3956>.
 
+   [RFC7535]  Abley, J., Dickson, B., Kumari, W., and G. Michaelson,
+              "AS112 Redirection Using DNAME", RFC 7535,
+              DOI 10.17487/RFC7535, May 2015,
+              <https://www.rfc-editor.org/rfc/rfc7535>.
+
    [RFC10028] Karstens, N., Farinacci, D., and M. McBride, "Updates to
               Dynamic IPv6 Multicast Address Group IDs", RFC 10028,
               DOI 10.17487/RFC10028, August 2026,
@@ -729,7 +735,18 @@ A.1.  Why MCAST.ARPA
    indefinitely.  Moving later would be more work, since there would be
    more names to move.
 
-A.2.  Why 0.F.F.IP6.ARPA
+A.2.  Why a DNAME Record
+
+   A DNAME record at MCAST.NET keeps every existing name working without
+   maintaining the same records in two zones.  That is only useful if
+   resolvers can follow it.  An experiment in 2013, described in
+   Appendix A of [RFC7535], tested this with more than 300,000 clients
+   across the Internet, and found no evidence of a consistent failure to
+   resolve names that are redirected using DNAME.  There is no reason to
+   think that DNAME is less suitable for this purpose now than it was
+   then.
+
+A.3.  Why 0.F.F.IP6.ARPA
 
    An IPv6 multicast address has four flag bits and four scope bits
    after the first octet [RFC4291].  In a permanently assigned address
@@ -741,7 +758,7 @@ A.2.  Why 0.F.F.IP6.ARPA
    particular network and are too numerous to list.  None of those is in
    the zone, whose contents are limited to what is in the registries.
 
-A.3.  Why One Domain for Both Address Families
+A.4.  Why One Domain for Both Address Families
 
    An earlier version of this document used MCAST6.ARPA for IPv6.  A
    single domain needs one addition to the ARPA zone and one zone to be
@@ -749,7 +766,7 @@ A.3.  Why One Domain for Both Address Families
    address label cannot be the same as a scope label, which is not much
    of a constraint.
 
-A.4.  Why the Scope Is Part of the Name
+A.5.  Why the Scope Is Part of the Name
 
    If the scope were left out, one name would have an address record for
    every scope, and anybody who used the name would be given addresses
@@ -766,7 +783,7 @@ A.4.  Why the Scope Is Part of the Name
    to choose a scope, and the choice is better made in the name than
    left to the order of records in a response.
 
-A.5.  Why Names Are Not Limited to Particular Blocks
+A.6.  Why Names Are Not Limited to Particular Blocks
 
    The earlier MBONED proposal limited names to addresses in
    224.0.0.0/24 and 224.0.1.0/24 for IPv4, and in FF01::/16 and
@@ -776,7 +793,7 @@ A.5.  Why Names Are Not Limited to Particular Blocks
    useful to somebody reading a packet capture.  The registration is
    what matters, not the block it is in.
 
-A.6.  Why There Are Aliases, but Only a Few
+A.7.  Why There Are Aliases, but Only a Few
 
    Somebody who knows the IPv6 all-nodes address by that name should not
    be surprised by what the DNS calls it, and nor should somebody who
@@ -790,7 +807,7 @@ A.6.  Why There Are Aliases, but Only a Few
    have no existing practice to accommodate, and so no need for an
    alias.
 
-A.7.  Why Ranges Have No Names
+A.8.  Why Ranges Have No Names
 
    Some registrations cover tens of thousands of addresses, or more, and
    in the case of variable-scope registrations each of those is repeated
@@ -799,7 +816,7 @@ A.7.  Why Ranges Have No Names
    address, and wildcards cannot represent a range that does not end on
    a convenient boundary.
 
-A.8.  Why Labels Are Not Simply Derived from Descriptions
+A.9.  Why Labels Are Not Simply Derived from Descriptions
 
    The descriptions in the registries were written for people.  Many
    contain spaces and punctuation, some are long, and a few are used for
