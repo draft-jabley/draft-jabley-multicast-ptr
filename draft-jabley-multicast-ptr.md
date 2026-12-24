@@ -530,6 +530,16 @@ would put new infrastructure for IPv6 in a place that {{RFC3172}} advises
 against, and leave the names for IPv4 there indefinitely. Moving later
 would be more work, since there would be more names to move.
 
+## Why a DNAME Record
+
+A DNAME record at MCAST.NET keeps every existing name working without
+maintaining the same records in two zones. That is only useful if
+resolvers can follow it. An experiment in 2013, described in {{Appendix A
+of ?RFC7535}}, tested this with more than 300,000 clients across the
+Internet, and found no evidence of a consistent failure to resolve names
+that are redirected using DNAME. There is no reason to think that DNAME is
+less suitable for this purpose now than it was then.
+
 ## Why 0.F.F.IP6.ARPA
 
 An IPv6 multicast address has four flag bits and four scope bits after the
