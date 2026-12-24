@@ -515,9 +515,9 @@ This appendix is not normative.
 The ARPA domain exists for infrastructure of this kind. {{RFC3172}} says
 that infrastructure domains elsewhere in the DNS should be considered for
 migration into ARPA "as and when appropriate", and the move of MCAST.NET
-was proposed in the MBONED working group between 2007 and 2011. That
-proposal, referred to below as the earlier MBONED proposal, was not
-published as an RFC.
+was proposed in the MBONED working group between 2007 and 2011
+{{?I-D.ietf-mboned-mcast-arpa}}. That proposal, referred to below as the
+earlier MBONED proposal, has expired and was not published as an RFC.
 
 Names for IPv6 addresses have to be put somewhere, and this document
 changes how names for IPv4 addresses are managed. This is a good
