@@ -1,0 +1,272 @@
+{
+  "magic": "E!vIA5L86J2I",
+  "timestamp": "2026-12-24T04:59:37.478032+00:00",
+  "repo": "draft-jabley/draft-jabley-multicast-ptr",
+  "labels": [
+    {
+      "name": "bug",
+      "description": null,
+      "color": "fc2929"
+    },
+    {
+      "name": "duplicate",
+      "description": null,
+      "color": "cccccc"
+    },
+    {
+      "name": "enhancement",
+      "description": null,
+      "color": "84b6eb"
+    },
+    {
+      "name": "help wanted",
+      "description": null,
+      "color": "159818"
+    },
+    {
+      "name": "invalid",
+      "description": null,
+      "color": "e6e6e6"
+    },
+    {
+      "name": "question",
+      "description": null,
+      "color": "cc317c"
+    },
+    {
+      "name": "wontfix",
+      "description": null,
+      "color": "ffffff"
+    }
+  ],
+  "issues": [
+    {
+      "number": 2,
+      "id": "MDU6SXNzdWUzNzcxOTcxMQ==",
+      "title": "Lack of RFC2119 key word requirements",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/issues/2",
+      "state": "OPEN",
+      "author": "moonshiner",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The document fails to address key word requirements.  \n\nFor example,  under 6.1.2 and 6.1.3 , should it not read\n\n\"All existing assignments SHOULD have a DNS Label assigned\"\n",
+      "createdAt": "2014-07-12T13:38:26Z",
+      "updatedAt": "2014-07-12T13:38:26Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
+  "pulls": [
+    {
+      "number": 1,
+      "id": "MDExOlB1bGxSZXF1ZXN0MTgzMTM5NDM=",
+      "title": "minor editorial nits",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/pull/1",
+      "state": "MERGED",
+      "author": "moonshiner",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2014-07-12T13:06:21Z",
+      "updatedAt": "2014-07-14T13:51:00Z",
+      "baseRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "baseRefName": "master",
+      "baseRefOid": "d564f005601435d817e4446881fb22ccce1c94cd",
+      "headRepository": null,
+      "headRefName": "tjw",
+      "headRefOid": "a7931372c332845eaa85cac515fe02d80253f99f",
+      "closedAt": "2014-07-14T13:51:00Z",
+      "mergedAt": "2014-07-14T13:51:00Z",
+      "mergedBy": "mcr",
+      "mergeCommit": {
+        "oid": "03725f8c4a6b897c0691964eb1d4310814b90cd3"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 3,
+      "id": "MDExOlB1bGxSZXF1ZXN0MTgzMTQ1MTM=",
+      "title": "Changed the name of the registry to be more accurate. made the addition",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/pull/3",
+      "state": "MERGED",
+      "author": "moonshiner",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "of Date Created and Last Reviewed columns from a 'should' to a 'SHOULD'\n",
+      "createdAt": "2014-07-12T14:24:47Z",
+      "updatedAt": "2014-07-14T13:51:00Z",
+      "baseRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "baseRefName": "master",
+      "baseRefOid": "d564f005601435d817e4446881fb22ccce1c94cd",
+      "headRepository": null,
+      "headRefName": "scopes",
+      "headRefOid": "fe76bbcb1ecc596b982ae384c228d455fbb08568",
+      "closedAt": "2014-07-14T13:51:00Z",
+      "mergedAt": "2014-07-14T13:51:00Z",
+      "mergedBy": "mcr",
+      "mergeCommit": {
+        "oid": "d12062c2c1fbbbbc24350d185b1d4bc50c4ca145"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 4,
+      "id": "MDExOlB1bGxSZXF1ZXN0MTgzMTUwNzA=",
+      "title": "Changes:",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/pull/4",
+      "state": "MERGED",
+      "author": "moonshiner",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "5dbb00c (Tim Wicinski, 60 seconds ago)\n   updated wicinski info - started a new job 6 months ago\n\n5aa0e3e (Tim Wicinski, 3 minutes ago)\n   updated 0x3 to reflect the new multicast scopes draft\n\nfe76bbc (Tim Wicinski, 68 minutes ago)\n   fixed Registry name and changed value to columns to SHOULD\n\na793137 (Tim Wicinski, 2 hours ago)\n   small editorial updates\n",
+      "createdAt": "2014-07-12T15:31:40Z",
+      "updatedAt": "2014-07-14T13:50:59Z",
+      "baseRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "baseRefName": "master",
+      "baseRefOid": "d564f005601435d817e4446881fb22ccce1c94cd",
+      "headRepository": null,
+      "headRefName": "realm-local",
+      "headRefOid": "75d946a4649662e7206da65e45b3ffec6cd3c66c",
+      "closedAt": "2014-07-14T13:50:59Z",
+      "mergedAt": "2014-07-14T13:50:59Z",
+      "mergedBy": "mcr",
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 5,
+      "id": "PR_kwDOAUvScc8AAAABZlahFA",
+      "title": "Revive the draft, slimmed down, on the shared template",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/pull/5",
+      "state": "MERGED",
+      "author": "ableyjoe",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "ableyjoe"
+      ],
+      "labels": [],
+      "body": "<!-- claude-projects-attribution: {\"github_login\":\"ableyjoe\"} -->\n_Requested by **Joe** \u00b7 [project thread](https://claude.ai/code/project/chan_014Jq873hSmEWQd1AZ61VYri?thread=cmsg_014Jq873hSmEWQd1AZ61VYriKsrrkXXMtdgFQWUs8SyarF)_\n\nRevives the draft in a smaller form, and moves the repository onto the same template as the other draft-jabley drafts.\n\n**Draft (next revision is -01)**\n- Adds a DNS Label column to the IANA multicast registries, and generates forward and PTR records from it for individually assigned addresses. Ranges get no names.\n- Names for both address families go in a new MCAST.ARPA, with the scope as part of the name for IPv6. A DNAME record at MCAST.NET keeps the existing names working.\n- Adds a column to the scopes registry that RFC 7346 created, instead of proposing a new registry.\n- Specifies syntax, uniqueness and choice of labels.\n- Is now called \"DNS Names for Multicast Addresses\", since it covers more than reverse mapping.\n- Gives 224.0.0.1, FF01::1 and FF02::1 both \"all-systems\" and \"all-nodes\" as names. No other address has an alias, and none are to be added.\n- Updates RFCs 3307, 5771 and 7346. Intended status is now Standards Track, because RFC 3172 asks for that for a new domain under ARPA.\n- Lists Tim Wicinski, Peter Koch and Leo Vegoda as co-authors, subject to their agreement before submission.\n\n**Proposed labels**\n- `labels/proposed-labels.csv` has a label for each of the 494 existing assignments: 240 reuse a name already published in MCAST.NET, 193 are converted mechanically from the registry description, and 61 were chosen by hand.\n- `labels/propose-labels.py` regenerates the list from the IANA registries and the DNS, and checks it against the draft's rules for syntax and uniqueness. It uses the public resolver at cloudflare-dns.com.\n\n**Repository**\n- kramdown-rfc source, with the shared Makefile, workflows, licence and contributing files.\n- Removes Travis and SparkleShare files, generated text and slide sources. All of it remains in the history.\n\nBuilds locally, and idnits reports no nits in submission mode.\n\nhttps://claude.ai/code/session_01GY9hRAQCt4EgKhBuXzr3QW\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "createdAt": "2026-12-23T20:42:46Z",
+      "updatedAt": "2026-12-23T21:36:39Z",
+      "baseRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "baseRefName": "master",
+      "baseRefOid": "94cc75afd7b8979c27a8e43635c981923d66cfa3",
+      "headRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "headRefName": "claude/project-thread-mj322p",
+      "headRefOid": "b0e24d712f1dcd933e9c44197410e7d61472d30f",
+      "closedAt": "2026-12-23T21:36:39Z",
+      "mergedAt": "2026-12-23T21:36:39Z",
+      "mergedBy": "ableyjoe",
+      "mergeCommit": {
+        "oid": "2d91f0a53375409090f2be3b14100c9089ae30cd"
+      },
+      "comments": [
+        {
+          "author": "ableyjoe",
+          "authorAssociation": "COLLABORATOR",
+          "body": "The failing \"Update Editor's Copy\" check is the push build. The draft itself builds in both runs; the failure is in the \"Update GitHub Pages\" step, because this repository has no `gh-pages` branch yet. Creating that branch fixes it, and is waiting on the owner's go-ahead.\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+          "createdAt": "2026-12-23T20:43:48Z",
+          "updatedAt": "2026-12-23T20:43:48Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 6,
+      "id": "PR_kwDOAUvScc8AAAABZmaHeQ",
+      "title": "Add key words, a table of initial labels and an example label checker",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/pull/6",
+      "state": "MERGED",
+      "author": "ableyjoe",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "ableyjoe"
+      ],
+      "labels": [],
+      "body": "<!-- claude-projects-attribution: {\"github_login\":\"ableyjoe\"} -->\n_Requested by **Joe** \u00b7 [project thread](https://claude.ai/code/project/chan_014Jq873hSmEWQd1AZ61VYri?thread=cmsg_014Jq873hSmEWQd1AZ61VYriKsrrkXXMtdgFQWUs8SyarF)_\n\n- Uses BCP 14 key words in the rules for labels and for the names constructed from them. Requests to the IANA are still worded as requests.\n- Adds `labels/check-label.py`, also included as an appendix, which checks a label proposed for a new assignment against the current IANA registries. All 494 proposed labels pass.\n- Lists a label for every existing assignment in an appendix, marked as existing, matching, proposed or alias. The IANA is asked to use the existing names, and has discretion over the rest.\n- Clarifies the rule for a label that matches an existing name in MCAST.NET, which was ambiguous for a name with more than one address.\n- Leaves Tim Wicinski's organisation blank for now, as Leo Vegoda's already is.\n\nhttps://claude.ai/code/session_01GY9hRAQCt4EgKhBuXzr3QW\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "createdAt": "2026-12-23T21:39:29Z",
+      "updatedAt": "2026-12-23T22:02:37Z",
+      "baseRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "baseRefName": "master",
+      "baseRefOid": "2d91f0a53375409090f2be3b14100c9089ae30cd",
+      "headRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "headRefName": "claude/project-thread-mj322p",
+      "headRefOid": "66f301c81c8ae6e913a0d1825f0de7c02b83af8f",
+      "closedAt": "2026-12-23T22:02:37Z",
+      "mergedAt": "2026-12-23T22:02:37Z",
+      "mergedBy": "ableyjoe",
+      "mergeCommit": {
+        "oid": "473af70cdd7be9368b2dd02427dbc85faddf4ab8"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 7,
+      "id": "PR_kwDOAUvScc8AAAABZm_yPw",
+      "title": "Remove a citation of an expired draft, and simplify the acknowledgments",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/pull/7",
+      "state": "MERGED",
+      "author": "ableyjoe",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "ableyjoe"
+      ],
+      "labels": [],
+      "body": "<!-- claude-projects-attribution: {\"github_login\":\"ableyjoe\"} -->\n_Requested by **Joe** \u00b7 [project thread](https://claude.ai/code/project/chan_014Jq873hSmEWQd1AZ61VYri?thread=cmsg_014Jq873hSmEWQd1AZ61VYriKsrrkXXMtdgFQWUs8SyarF)_\n\n- Describes the earlier MBONED proposal for MCAST.ARPA in words, instead of citing an expired Internet-Draft.\n- Removes an acknowledgement that no longer applies, since the text has been rewritten and the build files replaced.\n\nhttps://claude.ai/code/session_01GY9hRAQCt4EgKhBuXzr3QW\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "createdAt": "2026-12-23T22:13:33Z",
+      "updatedAt": "2026-12-23T22:15:56Z",
+      "baseRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "baseRefName": "master",
+      "baseRefOid": "473af70cdd7be9368b2dd02427dbc85faddf4ab8",
+      "headRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "headRefName": "claude/project-thread-mj322p",
+      "headRefOid": "112a6d95219be4b72929322139979a7b064d6862",
+      "closedAt": "2026-12-23T22:15:56Z",
+      "mergedAt": "2026-12-23T22:15:56Z",
+      "mergedBy": "ableyjoe",
+      "mergeCommit": {
+        "oid": "13846632345c95f2eaa0039a915cb0e5f898ef52"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 8,
+      "id": "PR_kwDOAUvScc8AAAABZnIwaQ",
+      "title": "Make the IANA registries and RFC 9499 normative references",
+      "url": "https://github.com/draft-jabley/draft-jabley-multicast-ptr/pull/8",
+      "state": "MERGED",
+      "author": "ableyjoe",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "ableyjoe"
+      ],
+      "labels": [],
+      "body": "<!-- claude-projects-attribution: {\"github_login\":\"ableyjoe\"} -->\n_Requested by **Joe** \u00b7 [project thread](https://claude.ai/code/project/chan_014Jq873hSmEWQd1AZ61VYri?thread=cmsg_014Jq873hSmEWQd1AZ61VYriKsrrkXXMtdgFQWUs8SyarF)_\n\nThe definition of an assigned address and the rules for uniqueness both depend on the contents of the two registries, so the references to them are now normative.\n\nThe reference to RFC 9499 for DNS terminology is also normative, as in the other drafts.\n\nhttps://claude.ai/code/session_01GY9hRAQCt4EgKhBuXzr3QW\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "createdAt": "2026-12-23T22:21:51Z",
+      "updatedAt": "2026-12-23T22:23:19Z",
+      "baseRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "baseRefName": "main",
+      "baseRefOid": "13846632345c95f2eaa0039a915cb0e5f898ef52",
+      "headRepository": "draft-jabley/draft-jabley-multicast-ptr",
+      "headRefName": "claude/project-thread-mj322p",
+      "headRefOid": "e7769083b792b7622e3221f4dea44ad64b933ca0",
+      "closedAt": "2026-12-23T22:23:19Z",
+      "mergedAt": "2026-12-23T22:23:19Z",
+      "mergedBy": "ableyjoe",
+      "mergeCommit": {
+        "oid": "758a37a8d7a458303d5e5ce5bb55ac4deb91ee07"
+      },
+      "comments": [],
+      "reviews": []
+    }
+  ]
+}
