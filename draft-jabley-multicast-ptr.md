@@ -358,7 +358,7 @@ them locally. This document does not specify how to do so.
 
 # Security Considerations {#security}
 
-A name obtained from a PTR record describes what an address was assigned
+A name obtained from a PTR record identifies what an address was assigned
 for. It says nothing about who is sending traffic to the group, or
 whether that traffic is what the name suggests, and is not suitable as
 the basis of a security policy.
