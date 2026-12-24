@@ -101,7 +101,7 @@ Table of Contents
      9.1.  Address Labels in the Multicast Registries
      9.2.  Scope Labels
      9.3.  The MCAST.ARPA Domain
-     9.4.  Zones
+     9.4.  DNS Zones
      9.5.  Transition from MCAST.NET
    10. References
      10.1.  Normative References
@@ -530,7 +530,7 @@ Table of Contents
       Section 5.4, and no others except those needed for the operation
       of the zone.
 
-9.4.  Zones
+9.4.  DNS Zones
 
    The IANA is requested to:
 
