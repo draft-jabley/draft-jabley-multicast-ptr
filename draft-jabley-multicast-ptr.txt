@@ -418,7 +418,7 @@ Table of Contents
 
 8.  Security Considerations
 
-   A name obtained from a PTR record describes what an address was
+   A name obtained from a PTR record identifies what an address was
    assigned for.  It says nothing about who is sending traffic to the
    group, or whether that traffic is what the name suggests, and is not
    suitable as the basis of a security policy.
