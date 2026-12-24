@@ -459,7 +459,7 @@ Criteria for entries:
   preserved as described in {{mcast-net}}, and no others except those
   needed for the operation of the zone.
 
-## Zones {#zones}
+## DNS Zones {#zones}
 
 The IANA is requested to:
 
